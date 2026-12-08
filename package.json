@@ -1,11 +1,14 @@
 {
     "private": true,
     "scripts": {
-        "setup": "npm install --prefix . && composer --working-dir=backend install && npm --prefix frontend install && node scripts/setup-backend.mjs",
+        "setup": "npm install --prefix . && composer --working-dir=backend install && npm --prefix frontend install && node setup-backend.mjs",
         "dev:backend": "composer --working-dir=backend run dev",
         "dev:frontend": "npm --prefix frontend run dev",
         "dev": "concurrently -k -n backend,frontend \"npm:dev:backend\" \"npm:dev:frontend\"",
         "db:migrate": "php backend/artisan migrate",
         "db:seed": "php backend/artisan db:seed"
+    },
+    "devDependencies": {
+        "concurrently": "^10.1.0"
     }
 }
