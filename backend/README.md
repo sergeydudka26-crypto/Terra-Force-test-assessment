@@ -18,30 +18,6 @@ npm run setup
 
 For first-time local setup, create `.env` and the SQLite database if they do not exist:
 
-```powershell
-if (!(Test-Path .\backend\.env)) {
-    Copy-Item .\backend\.env.example .\backend\.env
-}
-
-if (!(Test-Path .\backend\database\database.sqlite)) {
-    New-Item -ItemType File .\backend\database\database.sqlite | Out-Null
-}
-```
-
-If `APP_KEY` is empty in `.env`, generate it:
-
-```powershell
-php .\backend\artisan key:generate
-```
-
-Run migrations and seed sample records:
-
-```powershell
-php .\backend\artisan migrate --seed
-```
-
-The database file and `.env` are local and should not be committed.
-
 ## Run
 
 From the project root:
