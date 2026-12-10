@@ -62,7 +62,7 @@ export default function ManufacturerCreatePage() {
                     <select multiple={true} {...register("dealer_id")}>
                         {dealers.map((dealer) => (
                             <option
-                                className="text-white checked:text-blue-400 checked:bg-transparent selection:text-blue-600"
+                                className=" checked:text-blue-400 checked:bg-transparent selection:text-blue-600"
                                 key={dealer.id}
                                 value={dealer.id}
                             >

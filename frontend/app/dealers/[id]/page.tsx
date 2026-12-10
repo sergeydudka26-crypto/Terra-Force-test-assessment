@@ -102,7 +102,7 @@ export default function DealersEditPage() {
                     <select multiple={true} {...register("manufacturer_id")}>
                         {manufacturers.map((manufacturer) => (
                             <option
-                                className="text-white checked:text-blue-400 checked:bg-transparent selection:text-blue-600"
+                                className="checked:text-blue-400 checked:bg-transparent selection:text-blue-600"
                                 key={manufacturer.id}
                                 value={manufacturer.id}
                             >
