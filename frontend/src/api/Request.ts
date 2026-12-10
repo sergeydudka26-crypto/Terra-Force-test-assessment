@@ -24,6 +24,11 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
     });
 
     if (!res.ok) {
+        try {
+            const body = await res.json();
+            alert(body?.message);
+        } catch (_) {}
+
         throw new Error(`Request failed: ${res.status}`);
     }
 
