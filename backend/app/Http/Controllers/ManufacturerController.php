@@ -19,7 +19,7 @@ class ManufacturerController extends Controller
     private const VALIDATE_FIELDS = [
         'name' => ['required', 'string', 'min:2', 'max:255'],
         'country' => ['required', 'string', 'min:2', 'max:255'],
-        'dealer_id' => ['sometimes', 'array'],
+        'dealer_id' => ['required', 'array'],
         'dealer_id.*' => ['integer', 'distinct', 'exists:dealers,id'],
     ];
 

@@ -10,7 +10,7 @@ A full-stack car inventory application with a Laravel API and a Next.js frontend
 
 ## Requirements
 
-- PHP 8.3+
+- PHP 8.4+
 - Composer
 - Node.js and npm
 - PHP SQLite extension (`pdo_sqlite`)

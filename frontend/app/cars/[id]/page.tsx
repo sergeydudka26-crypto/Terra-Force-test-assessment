@@ -109,6 +109,7 @@ export default function CarsEditPage() {
                     <select
                         {...register("manufacturer_id", {
                             valueAsNumber: true,
+                            required: true,
                         })}
                     >
                         {manufacturers.map((manufacturer) => (
@@ -125,7 +126,12 @@ export default function CarsEditPage() {
 
                 <label className="flex gap-4 items-center">
                     <span>Dealer:</span>
-                    <select {...register("dealer_id", { valueAsNumber: true })}>
+                    <select
+                        {...register("dealer_id", {
+                            valueAsNumber: true,
+                            required: true,
+                        })}
+                    >
                         {dealers.map((dealer) => (
                             <option
                                 className="text-black"

@@ -26,7 +26,7 @@ export default function Navbar() {
                         key={href}
                         href={href}
                         aria-current={isActive ? "page" : undefined}
-                        className={isActive ? "font-bold text-blue-400" : ""}
+                        className={isActive ? "font-bold text-blue-700" : ""}
                     >
                         {label}
                     </Link>

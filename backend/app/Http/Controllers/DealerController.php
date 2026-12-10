@@ -22,7 +22,7 @@ class DealerController extends Controller
         'city' => ['required', 'string', 'min:2', 'max:255'],
         'country' => ['required', 'string', 'min:2', 'max:255'],
         'employees_count' => ['required', 'integer', 'min:0'],
-        'manufacturer_id' => ['sometimes', 'array'],
+        'manufacturer_id' => ['required', 'array'],
         'manufacturer_id.*' => ['integer', 'distinct', 'exists:manufacturers,id'],
     ];
 

@@ -86,7 +86,10 @@ export default function ManufacturersEditPage() {
 
                 <label className="flex gap-4 items-center">
                     <span>Dealers:</span>
-                    <select multiple={true} {...register("dealer_id")}>
+                    <select
+                        multiple={true}
+                        {...register("dealer_id", { required: true })}
+                    >
                         {dealers.map((dealer) => (
                             <option
                                 className=" checked:text-blue-400 checked:bg-transparent selection:text-blue-600"
