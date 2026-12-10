@@ -23,7 +23,7 @@ class DealerController extends Controller
         'country' => ['required', 'string', 'min:2', 'max:255'],
         'employees_count' => ['required', 'integer', 'min:0'],
         'manufacturer_id' => ['sometimes', 'array'],
-        'manufacturer_id.*' => ['integer', 'distinct', 'exists:dealers,id'],
+        'manufacturer_id.*' => ['integer', 'distinct', 'exists:manufacturers,id'],
     ];
 
     /**
@@ -73,7 +73,13 @@ class DealerController extends Controller
     {
         $data = $request->validate(self::VALIDATE_FIELDS);
 
-        return response()->json(Dealer::create($data), 201);
+        $manufacturersIds = $data['manufacturer_id'] ?? null;
+        unset($data['manufacturer_id']);
+
+        $dealer = Dealer::create($data);
+        $dealer->manufacturers()->sync($manufacturersIds);
+
+        return response()->json($dealer->load('manufacturers'), 201);
     }
 
     /**
@@ -91,8 +97,13 @@ class DealerController extends Controller
     {
         $data = $request->validate(self::VALIDATE_FIELDS);
 
+        $manufacturersIds = $data['manufacturer_id'] ?? null;
+        unset($data['manufacturer_id']);
+
         $dealer->update($data);
-        return response()->json($dealer);
+        $dealer->manufacturers()->sync($manufacturersIds);
+
+        return response()->json($dealer->load('manufacturers'));
     }
 
     /**

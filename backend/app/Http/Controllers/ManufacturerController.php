@@ -111,10 +111,7 @@ class ManufacturerController extends Controller
         unset($data['dealer_id']);
 
         $manufacturer->update($data);
-
-        if ($dealerIds !== null) {
-            $manufacturer->dealers()->sync($dealerIds);
-        }
+        $manufacturer->dealers()->sync($dealerIds);
 
         return response()->json($manufacturer->load('dealers'));
     }

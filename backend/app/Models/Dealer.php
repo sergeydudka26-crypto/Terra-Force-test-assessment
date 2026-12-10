@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Dealer extends Model
 {
-    protected $fillable = ['name', 'city', 'country', 'employees_count'];
+    protected $fillable = ['name', 'city', 'country', 'employees_count', 'manufacturer_id'];
 
     public function cars(): HasMany
     {

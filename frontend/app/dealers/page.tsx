@@ -30,7 +30,7 @@ export default function DealersPage() {
         };
 
         fetchData();
-    }, [filters, page, limit, sort]);
+    }, [filters, page, limit, sort, refresh]);
 
     return (
         <div className="flex flex-col items-center min-h-screen py-2">

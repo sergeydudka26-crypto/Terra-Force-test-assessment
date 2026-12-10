@@ -4,7 +4,7 @@ Laravel 13 REST API for cars, dealers, and manufacturers.
 
 ## Requirements
 
-- PHP 8.3+
+- PHP 8.4+
 - Composer
 - PHP SQLite extension (`pdo_sqlite`)
 

@@ -23,6 +23,7 @@ export default function DealersEditPage() {
             city: "",
             country: "",
             employees_count: 0,
+            manufacturer_id: [],
         },
     });
 
@@ -31,7 +32,13 @@ export default function DealersEditPage() {
             const dealer = await DealersAPI.get(Number(params.id));
 
             reset({
-                ...dealer,
+                name: dealer.name,
+                country: dealer.country,
+                city: dealer.city,
+                employees_count: dealer.employees_count,
+                manufacturer_id: dealer.manufacturers.map((manufacturer) =>
+                    String(manufacturer.id),
+                ),
             });
 
             setLoading(false);
@@ -99,7 +106,10 @@ export default function DealersEditPage() {
 
                 <label className="flex gap-4 items-center">
                     <span>Manufacturers:</span>
-                    <select multiple={true} {...register("manufacturer_id")}>
+                    <select
+                        multiple={true}
+                        {...register("manufacturer_id", { required: true })}
+                    >
                         {manufacturers.map((manufacturer) => (
                             <option
                                 className="checked:text-blue-400 checked:bg-transparent selection:text-blue-600"

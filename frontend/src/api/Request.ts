@@ -1,5 +1,3 @@
-import { URL } from "url";
-
 export type SortDirection = "asc" | "desc";
 
 type QueryOptions = {
