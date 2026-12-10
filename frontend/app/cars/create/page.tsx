@@ -93,6 +93,7 @@ export default function CarsCreatePage() {
                     >
                         {manufacturers.map((manufacturer) => (
                             <option
+                                className="text-black"
                                 key={manufacturer.id}
                                 value={manufacturer.id}
                             >
@@ -106,7 +107,11 @@ export default function CarsCreatePage() {
                     <span>Dealer:</span>
                     <select {...register("dealer_id", { valueAsNumber: true })}>
                         {dealers.map((dealer) => (
-                            <option key={dealer.id} value={dealer.id}>
+                            <option
+                                className="text-black"
+                                key={dealer.id}
+                                value={dealer.id}
+                            >
                                 {dealer.name}
                             </option>
                         ))}

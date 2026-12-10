@@ -1,14 +1,18 @@
 "use client";
 
+import { DealersAPI } from "@/src/api/Dealers";
 import { ManufacturersAPI } from "@/src/api/Manufacturers";
 import Loading from "@/src/components/Loading";
+import { Dealer } from "@/src/types/Dealer";
 import { ManufacturerInput } from "@/src/types/Manufacturer";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export default function ManufacturersEditPage() {
+    const [dealers, setDealers] = useState<Dealer[]>([]);
     const [loading, setLoading] = useState(true);
+    const [dealersLoading, setDealersLoading] = useState(true);
 
     const params = useParams<{ id: string }>();
     const router = useRouter();
@@ -17,6 +21,7 @@ export default function ManufacturersEditPage() {
         defaultValues: {
             name: "",
             country: "",
+            dealer_id: [],
         },
     });
 
@@ -25,7 +30,11 @@ export default function ManufacturersEditPage() {
             const manufacturer = await ManufacturersAPI.get(Number(params.id));
 
             reset({
-                ...manufacturer,
+                name: manufacturer.name,
+                country: manufacturer.country,
+                dealer_id: manufacturer.dealers.map((dealer) =>
+                    String(dealer.id),
+                ),
             });
 
             setLoading(false);
@@ -39,7 +48,22 @@ export default function ManufacturersEditPage() {
         router.back();
     };
 
-    if (loading) {
+    useEffect(() => {
+        const loadDealers = async () => {
+            const response = await DealersAPI.list(
+                undefined,
+                undefined,
+                undefined,
+                100,
+            );
+            setDealers(response.data);
+            setDealersLoading(false);
+        };
+
+        loadDealers();
+    }, []);
+
+    if (loading || dealersLoading) {
         return <Loading />;
     }
 
@@ -58,6 +82,21 @@ export default function ManufacturersEditPage() {
                 <label className="flex gap-4 items-center">
                     <span>Country:</span>
                     <input {...register("country", { required: true })} />
+                </label>
+
+                <label className="flex gap-4 items-center">
+                    <span>Dealers:</span>
+                    <select multiple={true} {...register("dealer_id")}>
+                        {dealers.map((dealer) => (
+                            <option
+                                className="text-white checked:text-blue-400 checked:bg-transparent selection:text-blue-600"
+                                key={dealer.id}
+                                value={dealer.id}
+                            >
+                                {dealer.name}
+                            </option>
+                        ))}
+                    </select>
                 </label>
 
                 <div className="flex space-x-4 justify-between">

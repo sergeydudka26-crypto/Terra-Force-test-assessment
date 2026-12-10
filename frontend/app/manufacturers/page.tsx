@@ -13,6 +13,7 @@ import Link from "next/link";
 export default function ManufacturersPage() {
     const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
     const [total, setTotal] = useState<number>(0);
+    const [refresh, setRefresh] = useState(false);
 
     const { filters, onFilterModelChange } = useFilters();
     const { page, limit, onPageModelChange } = usePage();
@@ -91,10 +92,15 @@ export default function ManufacturersPage() {
                                 <button
                                     className="bg-red-500 text-white px-4 rounded"
                                     onClick={async () => {
-                                        await ManufacturersAPI.delete(
-                                            params.row.id,
-                                        );
-                                        window.location.reload();
+                                        if (
+                                            confirm("Delete this manufacturer?")
+                                        ) {
+                                            await ManufacturersAPI.delete(
+                                                params.row.id,
+                                            );
+
+                                            setRefresh((current) => !current);
+                                        }
                                     }}
                                 >
                                     Delete

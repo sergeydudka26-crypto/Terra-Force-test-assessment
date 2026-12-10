@@ -1,14 +1,18 @@
 "use client";
 
 import { DealersAPI } from "@/src/api/Dealers";
+import { ManufacturersAPI } from "@/src/api/Manufacturers";
 import Loading from "@/src/components/Loading";
 import { DealerInput } from "@/src/types/Dealer";
+import { Manufacturer } from "@/src/types/Manufacturer";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 
 export default function DealersEditPage() {
+    const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
     const [loading, setLoading] = useState(true);
+    const [manufacturerLoading, setManufacturerLoading] = useState(true);
 
     const params = useParams<{ id: string }>();
     const router = useRouter();
@@ -41,7 +45,23 @@ export default function DealersEditPage() {
         router.back();
     };
 
-    if (loading) {
+    useEffect(() => {
+        const loadManufacturers = async () => {
+            const response = await ManufacturersAPI.list(
+                undefined,
+                undefined,
+                undefined,
+                100,
+            );
+
+            setManufacturers(response.data);
+            setManufacturerLoading(false);
+        };
+
+        loadManufacturers();
+    }, []);
+
+    if (loading || manufacturerLoading) {
         return <Loading />;
     }
 
@@ -75,6 +95,21 @@ export default function DealersEditPage() {
                             valueAsNumber: true,
                         })}
                     />
+                </label>
+
+                <label className="flex gap-4 items-center">
+                    <span>Manufacturers:</span>
+                    <select multiple={true} {...register("manufacturer_id")}>
+                        {manufacturers.map((manufacturer) => (
+                            <option
+                                className="text-white checked:text-blue-400 checked:bg-transparent selection:text-blue-600"
+                                key={manufacturer.id}
+                                value={manufacturer.id}
+                            >
+                                {manufacturer.name}
+                            </option>
+                        ))}
+                    </select>
                 </label>
 
                 <div className="flex space-x-4 justify-between">

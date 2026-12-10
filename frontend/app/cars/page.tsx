@@ -15,6 +15,7 @@ import Link from "next/link";
 export default function CarsPage() {
     const [cars, setCars] = useState<Car[]>([]);
     const [total, setTotal] = useState<number>(0);
+    const [refresh, setRefresh] = useState(false);
 
     const { filters, onFilterModelChange } = useFilters();
     const { page, limit, onPageModelChange } = usePage();
@@ -31,7 +32,7 @@ export default function CarsPage() {
         };
 
         fetchData();
-    }, [filters, page, limit, sort]);
+    }, [filters, page, limit, sort, refresh]);
 
     return (
         <div className="flex flex-col items-center min-h-screen py-2 min-w-full">
@@ -90,8 +91,21 @@ export default function CarsPage() {
                                 <button
                                     className="bg-red-500 text-white px-4 rounded"
                                     onClick={async () => {
-                                        await CarsAPI.delete(params.row.id);
-                                        window.location.reload();
+                                        if (confirm("Delete this Car?")) {
+                                            try {
+                                                await CarsAPI.delete(
+                                                    params.row.id,
+                                                );
+
+                                                setRefresh(
+                                                    (current) => !current,
+                                                );
+                                            } catch (_) {
+                                                alert(
+                                                    "Can't delete Car! Maybe it has relations.",
+                                                );
+                                            }
+                                        }
                                     }}
                                 >
                                     Delete

@@ -19,6 +19,8 @@ class ManufacturerController extends Controller
     private const VALIDATE_FIELDS = [
         'name' => ['required', 'string', 'min:2', 'max:255'],
         'country' => ['required', 'string', 'min:2', 'max:255'],
+        'dealer_id' => ['sometimes', 'array'],
+        'dealer_id.*' => ['integer', 'distinct', 'exists:dealers,id'],
     ];
 
     /**
@@ -81,7 +83,13 @@ class ManufacturerController extends Controller
     {
         $data = $request->validate(self::VALIDATE_FIELDS);
 
-        return response()->json(Manufacturer::create($data), 201);
+        $dealerIds = $data['dealer_id'] ?? null;
+        unset($data['dealer_id']);
+
+        $manufacturer = Manufacturer::create($data);
+        $manufacturer->dealers()->sync($dealerIds);
+
+        return response()->json($manufacturer->load('dealers'), 201);
     }
 
     /**
@@ -89,7 +97,7 @@ class ManufacturerController extends Controller
      */
     public function show(Manufacturer $manufacturer): JsonResponse
     {
-        return response()->json($manufacturer);
+        return response()->json($manufacturer->load('dealers'));
     }
 
     /**
@@ -99,8 +107,16 @@ class ManufacturerController extends Controller
     {
         $data = $request->validate(self::VALIDATE_FIELDS);
 
+        $dealerIds = $data['dealer_id'] ?? null;
+        unset($data['dealer_id']);
+
         $manufacturer->update($data);
-        return response()->json($manufacturer);
+
+        if ($dealerIds !== null) {
+            $manufacturer->dealers()->sync($dealerIds);
+        }
+
+        return response()->json($manufacturer->load('dealers'));
     }
 
     /**
@@ -108,6 +124,12 @@ class ManufacturerController extends Controller
      */
     public function destroy(Manufacturer $manufacturer): JsonResponse
     {
+        if ($manufacturer->cars()->exists()) {
+            return response()->json([
+                'message' => 'You can\'t delete entity with relations.',
+            ], 409);
+        }
+
         $manufacturer->delete();
         return response()->json(null, 204);
     }

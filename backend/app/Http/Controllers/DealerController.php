@@ -22,6 +22,8 @@ class DealerController extends Controller
         'city' => ['required', 'string', 'min:2', 'max:255'],
         'country' => ['required', 'string', 'min:2', 'max:255'],
         'employees_count' => ['required', 'integer', 'min:0'],
+        'manufacturer_id' => ['sometimes', 'array'],
+        'manufacturer_id.*' => ['integer', 'distinct', 'exists:dealers,id'],
     ];
 
     /**
@@ -98,6 +100,12 @@ class DealerController extends Controller
      */
     public function destroy(Dealer $dealer): JsonResponse
     {
+        if ($dealer->cars()->exists()) {
+            return response()->json([
+                'message' => 'You can\'t delete entity with relations.',
+            ], 409);
+        }
+
         $dealer->delete();
         return response()->json(null, 204);
     }
