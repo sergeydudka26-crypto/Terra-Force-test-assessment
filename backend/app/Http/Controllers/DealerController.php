@@ -1,53 +1,30 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
+use App\Http\Requests\DealerRequest;
 use App\Models\Dealer;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class DealerController extends Controller
 {
-    private const FILTERABLE_FIELDS = [
-        'id',
-        'name',
-        'city',
-        'country',
-        'employees_count',
-        'cars_count',
-    ];
-
-    private const VALIDATE_FIELDS = [
-        'name' => ['required', 'string', 'min:2', 'max:255'],
-        'city' => ['required', 'string', 'min:2', 'max:255'],
-        'country' => ['required', 'string', 'min:2', 'max:255'],
-        'employees_count' => ['required', 'integer', 'min:0'],
-        'manufacturer_id' => ['required', 'array'],
-        'manufacturer_id.*' => ['integer', 'distinct', 'exists:manufacturers,id'],
-    ];
-
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): JsonResponse
+    public function index(DealerRequest $request): JsonResponse
     {
-        $allowedFields = implode(',', self::FILTERABLE_FIELDS);
+        $input = $request->validated();
 
-        $input = $request->validate([
-            'filter' => ['sometimes', 'array:' . $allowedFields],
-            'filter.*' => ['string', 'max:255'],
-            'filter.cars_count' => ['sometimes', 'integer', 'min:0'],
-            'sort' => ['sometimes', 'array:' . $allowedFields],
-            'sort.*' => ['in:asc,desc'],
-            'page' => ['sometimes', 'integer', 'min:1'],
-            'limit' => ['sometimes', 'integer', 'min:1', 'max:100'],
-        ]);
-
-        $query = Dealer::with('manufacturers')->withCount('cars');
+        $query = Dealer::with('manufacturers')->withCount(['cars', 'employees']);
 
         foreach ($input['filter'] ?? [] as $field => $value) {
             if ($field === 'cars_count') {
                 $query->has('cars', '=', (int) $value);
+            } elseif ($field === 'employees_count') {
+                $query->has('employees', '=', (int) $value);
             } else {
                 $query->where("dealers.{$field}", 'like', "%{$value}%");
             }
@@ -55,7 +32,9 @@ class DealerController extends Controller
 
         foreach ($input['sort'] ?? [] as $field => $direction) {
             if ($field === 'cars_count') {
-                $query->orderBy("cars_count", $direction);
+                $query->orderBy('cars_count', $direction);
+            } elseif ($field === 'employees_count') {
+                $query->orderBy('employees_count', $direction);
             } else {
                 $query->orderBy("dealers.{$field}", $direction);
             }
@@ -69,15 +48,19 @@ class DealerController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): JsonResponse
+    public function store(DealerRequest $request): JsonResponse
     {
-        $data = $request->validate(self::VALIDATE_FIELDS);
+        $data = $request->validated();
 
-        $manufacturersIds = $data['manufacturer_id'] ?? null;
+        $manufacturersIds = $data['manufacturer_id'];
         unset($data['manufacturer_id']);
 
-        $dealer = Dealer::create($data);
-        $dealer->manufacturers()->sync($manufacturersIds);
+        $dealer = DB::transaction(function () use ($data, $manufacturersIds): Dealer {
+            $dealer = Dealer::create($data);
+            $dealer->manufacturers()->sync($manufacturersIds);
+
+            return $dealer;
+        });
 
         return response()->json($dealer->load('manufacturers'), 201);
     }
@@ -87,21 +70,23 @@ class DealerController extends Controller
      */
     public function show(Dealer $dealer): JsonResponse
     {
-        return response()->json($dealer->load('manufacturers')->loadCount('cars'));
+        return response()->json($dealer->load('manufacturers')->loadCount(['cars', 'employees']));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Dealer $dealer): JsonResponse
+    public function update(DealerRequest $request, Dealer $dealer): JsonResponse
     {
-        $data = $request->validate(self::VALIDATE_FIELDS);
+        $data = $request->validated();
 
-        $manufacturersIds = $data['manufacturer_id'] ?? null;
+        $manufacturersIds = $data['manufacturer_id'];
         unset($data['manufacturer_id']);
 
-        $dealer->update($data);
-        $dealer->manufacturers()->sync($manufacturersIds);
+        DB::transaction(function () use ($data, $manufacturersIds, $dealer): void {
+            $dealer->update($data);
+            $dealer->manufacturers()->sync($manufacturersIds);
+        });
 
         return response()->json($dealer->load('manufacturers'));
     }
@@ -111,13 +96,14 @@ class DealerController extends Controller
      */
     public function destroy(Dealer $dealer): JsonResponse
     {
-        if ($dealer->cars()->exists()) {
+        if ($dealer->cars()->exists() || $dealer->employees()->exists()) {
             return response()->json([
                 'message' => 'You can\'t delete entity with relations.',
             ], 409);
         }
 
         $dealer->delete();
+
         return response()->json(null, 204);
     }
 }

@@ -1,49 +1,24 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CarRequest;
 use App\Models\Car;
 use App\Models\Dealer;
 use App\Models\Manufacturer;
 use Illuminate\Http\JsonResponse;
-use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class CarController extends Controller
 {
-    private const FILTERABLE_FIELDS = [
-        'id',
-        'model',
-        'manufacturer',
-        'dealer',
-        'size',
-        'color',
-        'fuel'
-    ];
-
-    private const VALIDATE_FIELDS = [
-        'manufacturer_id' => ['required', 'integer', 'exists:manufacturers,id'],
-        'dealer_id' => ['required', 'integer', 'exists:dealers,id'],
-        'model' => ['required', 'string', 'min:2', 'max:255'],
-        'size' => ['required', 'string', 'min:2', 'max:100'],
-        'color' => ['required', 'string', 'min:2', 'max:100'],
-        'fuel' => ['required', 'string', 'min:2', 'max:100'],
-    ];
-
     /**
      * Display a listing of the resource.
      */
-    public function index(Request $request): JsonResponse
+    public function index(CarRequest $request): JsonResponse
     {
-        $allowedFields = implode(',', self::FILTERABLE_FIELDS);
-
-        $input = $request->validate([
-            'filter' => ['sometimes', 'array:' . $allowedFields],
-            'filter.*' => ['string', 'max:255'],
-            'sort' => ['sometimes', 'array:' . $allowedFields],
-            'sort.*' => ['in:asc,desc'],
-            'page' => ['sometimes', 'integer', 'min:1'],
-            'limit' => ['sometimes', 'integer', 'min:1', 'max:100'],
-        ]);
+        $input = $request->validated();
 
         $sort = $input['sort'] ?? [];
 
@@ -87,15 +62,11 @@ class CarController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request): JsonResponse
+    public function store(CarRequest $request): JsonResponse
     {
-        $data = $request->validate(self::VALIDATE_FIELDS);
+        $data = $request->validated();
 
-        $car = Car::create($data);
-
-        Dealer::find($data['dealer_id'])
-            ?->manufacturers()
-            ->syncWithoutDetaching([$data['manufacturer_id']]);
+        $car = DB::transaction(fn (): Car => Car::create($data));
 
         return response()->json($car->load(['manufacturer', 'dealer']), 201);
     }
@@ -111,15 +82,13 @@ class CarController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Car $car): JsonResponse
+    public function update(CarRequest $request, Car $car): JsonResponse
     {
-        $data = $request->validate(self::VALIDATE_FIELDS);
+        $data = $request->validated();
 
-        $car->update($data);
-
-        Dealer::find($data['dealer_id'])
-            ?->manufacturers()
-            ->syncWithoutDetaching([$data['manufacturer_id']]);
+        DB::transaction(function () use ($car, $data): void {
+            $car->update($data);
+        });
 
         return response()->json($car->load(['manufacturer', 'dealer']));
     }
@@ -130,6 +99,7 @@ class CarController extends Controller
     public function destroy(Car $car): JsonResponse
     {
         $car->delete();
+
         return response()->json(null, 204);
     }
 }
