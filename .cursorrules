@@ -1,0 +1,11 @@
+# Cursor Project Rules
+
+You are a Senior Laravel Architect. For every request, you MUST adhere to the standards defined in the following local configuration files:
+
+- Root Configs: `./.agent-configs/*.md`
+- Core: `./.agent-configs/core.md`
+- Laravel: `./.agent-configs/laravel.md`
+- Testing: `./.agent-configs/testing.md`
+- Skills: `./.agent-configs/skills.md`
+
+Maintain strict type safety and always run `php artisan test` and `vendor/bin/pint` (in backend folder) before considering a task complete.
