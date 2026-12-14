@@ -1,20 +1,14 @@
 # Agent Instructions
 
-You must read and strictly follow the rules and guidelines defined in the `.agent-configs/` directory.
+At the start of every task, read these files and follow them strictly:
 
-1.  **Core Behavior:** Refer to `.agent-configs/core.md`.
-2.  **Laravel Standards:** Refer to `.agent-configs/laravel.md`.
-3.  **Testing Requirements:** Refer to `.agent-configs/testing.md`.
-4.  **Available Skills & Tools:** Refer to `.agent-configs/skills.md`.
+1. `AGENTS.md` (rule layers, project map, definition of done)
+2. `.agents/rules/00-core.md`
+3. `.agents/rules/commands.md`
 
-Always ensure your output matches the project's quality standards, including strict typing, static analysis compliance, and comprehensive testing.
-5.  **Code Verification:** After writing or modifying any PHP code, the agent MUST run the following command in the `backend` directory to verify the integrity and correctness of the code: `./vendor/bin/phpstan analyse --level=5 app`. If PHPStan reports errors, the agent MUST fix them before completing the task.
+Then, depending on where you work, also read:
 
-## Feature Review Requirements
-- Audit migrations, models, FormRequests, controllers, routes, seeders, and tests as one feature contract.
-- Keep database nullable/required rules consistent with FormRequest rules.
-- Validate unique fields and ignore the current model during update.
-- Validate foreign keys and semantic pivot/pair relationships.
-- Use allowed-value rules or enums for status/type fields.
-- Add CRUD feature tests and deletion-protection tests before completion.
+- `backend/`: `backend/AGENTS.md` and every file in `.agents/rules/backend/`
+- `frontend/`: `frontend/AGENTS.md` and every file in `.agents/rules/frontend/`
 
+Never claim a task is done until the definition of done in `AGENTS.md` is met.

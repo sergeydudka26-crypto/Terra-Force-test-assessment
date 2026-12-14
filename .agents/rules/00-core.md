@@ -1,0 +1,38 @@
+# Core Rules (always loaded)
+
+Each rule has an ID and a status: **[enforced]** (a tool or CI fails on it),
+**[convention]** (review only), **[target]** (desired state, not yet true everywhere).
+Follow [target] rules for all new code. Do not mass-refactor old code unless asked.
+
+## Scope and change discipline
+
+- CORE-1 [convention] Change only what the task requires. No drive-by refactors, renames or formatting of untouched code.
+- CORE-2 [convention] Before editing, read the surrounding feature end to end (see playbooks for the file list per stack).
+- CORE-3 [convention] Do not add a dependency without asking. State what it replaces and why.
+- CORE-4 [convention] Large or multi-file changes: present a short plan first. Ambiguous task: ask one focused question instead of guessing.
+
+## Verification and honesty
+
+- CORE-5 [convention] Verify APIs against installed code (`backend/vendor`, `frontend/node_modules`), not memory. Next.js docs ship in `frontend/node_modules/next/dist/docs/`.
+- CORE-6 [convention] Never report a check, test or build as passing unless you ran it in this session. Quote failures; do not hide them.
+- CORE-7 [convention] No placeholders (`// ...rest of code`, `TODO: implement`). Deliver complete, working code.
+
+## Data and schema safety
+
+- CORE-8 [convention] Never edit a migration that has been committed. Add a new migration.
+- CORE-9 [convention] Destructive behaviour (delete, cascade, truncate) must be explicit in code, in the migration and in a test.
+- CORE-10 [convention] Never commit secrets. Use `.env.example` for new variables.
+
+## Security
+
+- CORE-11 [convention] Treat all request input as untrusted. Validate server-side even if the UI validates.
+- CORE-12 [convention] Never interpolate user input into SQL, shell commands or HTML (`dangerouslySetInnerHTML` needs approval).
+
+## Generated and managed files
+
+- CORE-13 [convention] Do not hand-edit content between `BEGIN:`/`END:` markers (for example in `frontend/AGENTS.md`, rewritten by `next dev`). Put project rules outside the markers.
+- CORE-14 [convention] Do not edit `.cursor/rules/` or `.clinerules/` directly; they are generated from `.agents/rules/`.
+
+## Writing rules
+
+- CORE-15 [convention] A new rule must be checkable, say what enforces it, and live in exactly one file. If a review comment repeats twice, turn it into a rule or a lint check.

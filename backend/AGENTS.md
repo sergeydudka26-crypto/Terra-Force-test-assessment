@@ -1,23 +1,35 @@
-# Agent Rules & Guidelines (Backend)
+# Backend Agent Guide (Laravel API)
 
-Refer to root configs for core rules:
-- `../.agent-configs/core.md`
-- `../.agent-configs/laravel.md`
-- `../.agent-configs/testing.md`
-- `../.agent-configs/skills.md`
+Stack: PHP 8.4, Laravel 13, PHPUnit 12, Larastan (PHPStan), Pint, SQLite, Sanctum installed.
+Namespace `App\`. API prefix `/api/v1`, routes in `routes/api.php`.
 
-## Quality Check Workflow
-1.  **Code:** Write features in `app/`.
-2.  **Test:** Write tests in `tests/`. Run `./vendor/bin/phpunit`.
-3.  **Lint:** Run `./vendor/bin/pint`.
-4.  **Analyze:** Run `./vendor/bin/phpstan analyse --no-progress --memory-limit=1G`.
+Before changing anything under `backend/`, read:
 
-## Feature Completeness Checklist
-- Compare migrations, models, FormRequests, controllers, seeders, routes, and tests as one contract.
-- Verify nullable/required fields match the database.
-- Verify unique fields and update-ignore behavior.
-- Verify foreign keys and pair/pivot constraints.
-- Verify status/type enums or allowed values.
-- Verify delete protection and soft-delete behavior.
-- Do not finish until the full PHPUnit suite passes.
+- `.agents/rules/laravel-api.md`
+- `.agents/rules/validation.md`
+- `.agents/rules/database.md`
+- `.agents/rules/testing.md`
 
+## Feature contract (single source of truth)
+
+A backend feature is one contract spread across these files. Open and check all of them
+before editing, and update every one that the change touches:
+
+migration -> model -> FormRequest(s) -> Resource -> controller -> route -> factory/seeder -> tests
+
+Checklist:
+
+- Nullable/required in the migration matches `nullable`/`required` in the request.
+- Every unique column has `unique` validation (ignoring the current record on update) and a DB unique index.
+- Every foreign key has `exists` validation; related pairs are validated against the pivot or relation table.
+- Status/type fields use a backed enum or `Rule::in`.
+- Delete behaviour is decided per relation (blocked with 409, or detached) and matches the FK `onDelete` rule.
+- List endpoints only accept declared filter and sort fields.
+
+## Done means
+
+Run in `backend/`, in this order, and fix failures before finishing:
+
+1. `./vendor/bin/pint`
+2. `./vendor/bin/phpstan analyse --no-progress --memory-limit=1G`
+3. `php artisan test`

@@ -1,0 +1,26 @@
+# Backend Testing Rules
+
+Framework: PHPUnit 12 (`php artisan test`). Tests that touch the database use `RefreshDatabase`.
+
+## Structure
+
+- TEST-1 [target] One feature test file per resource: `tests/Feature/<Resource>ApiTest.php`. Split the current `CrudApiTest.php` when you next touch it.
+- TEST-2 [target] Build data with model factories, not hand-written inserts. Create missing factories (`Car`, `Dealer`, `Manufacturer`, `Employee`) before writing new tests.
+- TEST-3 [convention] Test names describe behaviour: `test_employee_email_must_be_unique`.
+
+## Required cases per endpoint
+
+- TEST-4 [convention] List: pagination shape; each filter field; each sort field; unknown filter or sort key returns 422; `limit` above 100 returns 422.
+- TEST-5 [convention] Create: 201 with the Resource structure; 422 for each required, unique, enum and foreign-key rule; pair compatibility where one exists.
+- TEST-6 [convention] Show: 200 with structure and loaded relations; 404 for a missing id.
+- TEST-7 [convention] Update: 200; 422 cases; saving the record with its own unchanged unique value succeeds; 404.
+- TEST-8 [convention] Delete: 204 and the row is gone (`assertDatabaseMissing`, or `assertSoftDeleted` where soft deletes apply); 404; 409 for every blocked relation.
+- TEST-9 [convention] Multi-record writes: assert that a failure rolls back (nothing partially saved).
+
+## Quality of tests
+
+- TEST-10 [convention] Assert on response structure (`assertJsonStructure`) and on database state, not on status code alone.
+- TEST-11 [convention] Do not mock Eloquent or the database. Mock only external services.
+- TEST-12 [convention] A bug fix starts with a test that fails for the right reason.
+- TEST-13 [convention] Every branch of controller, request and service logic is exercised by at least one test. There is no coverage tool yet, so check this by reading, not by a percentage target.
+- TEST-14 [convention] Run the full suite (`php artisan test`) before finishing, not just the new tests.
