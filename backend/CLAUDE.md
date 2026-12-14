@@ -14,3 +14,11 @@ Please refer to the root agent configurations for comprehensive rules:
 
 Always run `vendor/bin/pint` and `php artisan test` before completing tasks.
 
+## Feature Completeness Checklist
+- Review migrations, models, FormRequests, controllers, seeders, routes, and tests together.
+- Match nullable/required fields exactly between migrations and validation.
+- Add `unique` validation for unique fields and ignore the current record during update.
+- Validate foreign keys and relation/pivot compatibility.
+- Use enums or explicit allowed values for status/type fields.
+- Test delete protection and soft deletes.
+

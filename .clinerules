@@ -10,3 +10,11 @@ You must read and strictly follow the rules and guidelines defined in the `.agen
 Always ensure your output matches the project's quality standards, including strict typing, static analysis compliance, and comprehensive testing.
 5.  **Code Verification:** After writing or modifying any PHP code, the agent MUST run the following command in the `backend` directory to verify the integrity and correctness of the code: `./vendor/bin/phpstan analyse --level=5 app`. If PHPStan reports errors, the agent MUST fix them before completing the task.
 
+## Feature Review Requirements
+- Audit migrations, models, FormRequests, controllers, routes, seeders, and tests as one feature contract.
+- Keep database nullable/required rules consistent with FormRequest rules.
+- Validate unique fields and ignore the current model during update.
+- Validate foreign keys and semantic pivot/pair relationships.
+- Use allowed-value rules or enums for status/type fields.
+- Add CRUD feature tests and deletion-protection tests before completion.
+

@@ -14,3 +14,12 @@
 - Use `Faker` for generating test data.
 - Mock external services using Laravel's built-in mocking tools.
 - Test names should be descriptive (e.g., `test_user_cannot_access_admin_panel`).
+
+## CRUD Feature Test Requirements
+- Every new or changed CRUD API must have feature tests for list, create, show, update, and delete.
+- Test success responses and critical error responses: `422` validation, `404` missing resources, and `409` blocked deletion.
+- Test unique fields on create and update, including updating the record with its own unchanged unique value.
+- Test every required/nullable field contract and every foreign-key existence rule.
+- Test relation/pivot compatibility when records must be semantically linked.
+- Test transactions and soft-delete behavior when applicable.
+- Do not treat a controller implementation as complete while it has no feature tests.

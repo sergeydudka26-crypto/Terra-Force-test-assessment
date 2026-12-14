@@ -15,3 +15,10 @@
 - Before large changes, present a plan.
 - Use tools in parallel whenever possible to increase efficiency.
 - If a task is ambiguous, ask for clarification instead of assuming.
+
+## Implementation & Review Gates
+- Inspect the whole feature contract before editing: migration, model, FormRequest, controller, routes, seeders, resources, and tests.
+- Do not implement only the visible file: trace external keys, unique constraints, nullable fields, enums/status values, and deletion behavior through the complete data model.
+- Verify every create/update/delete path can fail safely and returns a domain response instead of leaking database exceptions.
+- Do not consider a backend change complete until feature tests cover the changed behavior and Pint, Larastan/PHPStan, and PHPUnit pass.
+- A code review must identify missing tests and schema/request mismatches, not just syntax or style issues.
