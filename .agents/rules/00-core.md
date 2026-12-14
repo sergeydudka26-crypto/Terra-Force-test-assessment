@@ -3,12 +3,13 @@
 Each rule has an ID and a status: **[enforced]** (a tool or CI fails on it),
 **[convention]** (review only), **[target]** (desired state, not yet true everywhere).
 Follow [target] rules for all new code. Do not mass-refactor old code unless asked.
+This is the only place the status tags are defined.
 
 ## Scope and change discipline
 
 - CORE-1 [convention] Change only what the task requires. No drive-by refactors, renames or formatting of untouched code.
-- CORE-2 [convention] Before editing, read the surrounding feature end to end (see playbooks for the file list per stack).
-- CORE-3 [convention] Do not add a dependency without asking. State what it replaces and why.
+- CORE-2 [convention] Before editing, read the surrounding feature end to end. The file list per stack is the feature contract in `backend/AGENTS.md` and the resource contract in `frontend/AGENTS.md`.
+- CORE-3 [convention] Do not add a dependency without asking. State what it replaces and why. Packages that a rule file marks as pre-approved are the exception.
 - CORE-4 [convention] Large or multi-file changes: present a short plan first. Ambiguous task: ask one focused question instead of guessing.
 
 ## Verification and honesty
@@ -31,7 +32,7 @@ Follow [target] rules for all new code. Do not mass-refactor old code unless ask
 ## Generated and managed files
 
 - CORE-13 [convention] Do not hand-edit content between `BEGIN:`/`END:` markers (for example in `frontend/AGENTS.md`, rewritten by `next dev`). Put project rules outside the markers.
-- CORE-14 [convention] Do not edit `.cursor/rules/` or `.clinerules/` directly; they are generated from `.agents/rules/`.
+- CORE-14 [convention] Keep `.clinerules` and `.cursorrules` as thin pointers to `AGENTS.md`. Do not copy rules into them.
 
 ## Writing rules
 

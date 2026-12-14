@@ -1,5 +1,5 @@
 Follow `AGENTS.md`, `.agents/rules/00-core.md` and `.agents/rules/commands.md`
 on every task. For work under `backend/` or `frontend/`, also follow that
-folder's `AGENTS.md` and the matching files in `.agents/rules/backend/` or
-`.agents/rules/frontend/`. The task is not done until the definition of done in
-`AGENTS.md` is met.
+folder's `AGENTS.md` and every file in its `.agents/rules/` folder
+(`backend/.agents/rules/` or `frontend/.agents/rules/`). The task is not done
+until the definition of done in `AGENTS.md` is met.

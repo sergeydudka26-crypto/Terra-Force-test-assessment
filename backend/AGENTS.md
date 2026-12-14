@@ -22,7 +22,7 @@ Checklist:
 - Nullable/required in the migration matches `nullable`/`required` in the request.
 - Every unique column has `unique` validation (ignoring the current record on update) and a DB unique index.
 - Every foreign key has `exists` validation; related pairs are validated against the pivot or relation table.
-- Status/type fields use a backed enum or `Rule::in`.
+- Status/type fields use a backed enum (`Rule::in` only for one-off lists).
 - Delete behaviour is decided per relation (blocked with 409, or detached) and matches the FK `onDelete` rule.
 - List endpoints only accept declared filter and sort fields.
 

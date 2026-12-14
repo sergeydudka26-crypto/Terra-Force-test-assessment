@@ -7,7 +7,6 @@ Run from the stated directory.
 - Install everything: `npm run setup`
 - Run both apps: `npm run dev` (frontend :3000, API :8000)
 - Migrate / seed: `npm run db:migrate`, `npm run db:seed`
-- Sync agent rule copies: `npm run rules:sync`
 
 ## Backend (`backend/`)
 

@@ -2,13 +2,13 @@
 
 At the start of every task, read these files and follow them strictly:
 
-1. `AGENTS.md` (rule layers, project map, definition of done)
+1. `AGENTS.md` (definition of done, rule layers)
 2. `.agents/rules/00-core.md`
 3. `.agents/rules/commands.md`
 
 Then, depending on where you work, also read:
 
-- `backend/`: `backend/AGENTS.md` and every file in `.agents/rules/backend/`
-- `frontend/`: `frontend/AGENTS.md` and every file in `.agents/rules/frontend/`
+- `backend/`: `backend/AGENTS.md` and every file in `backend/.agents/rules/`
+- `frontend/`: `frontend/AGENTS.md` and every file in `frontend/.agents/rules/`
 
 Never claim a task is done until the definition of done in `AGENTS.md` is met.

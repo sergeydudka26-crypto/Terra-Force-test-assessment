@@ -1,7 +1,7 @@
 # Laravel API Rules
 
-Status tags: [enforced] tool/CI fails, [convention] review only, [target] desired state,
-not yet true everywhere. Follow [target] rules in all new code.
+Status tags ([enforced], [convention], [target]) are defined in `.agents/rules/00-core.md` at the repo root.
+Follow [target] rules in all new code.
 
 ## Controllers and requests
 
