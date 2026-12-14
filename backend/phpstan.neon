@@ -1,5 +1,6 @@
 includes:
     - vendor/larastan/larastan/extension.neon
+    - phpstan-baseline.neon
 
 parameters:
     paths:
@@ -8,7 +9,7 @@ parameters:
         - tests/
 
     # Level 9 is the highest level
-    level: 5
+    level: 6
 
     ignoreErrors:
         # - '#PHPDoc tag @var# '
