@@ -19,9 +19,9 @@ class CarRequest extends FormRequest
     {
         if ($this->isMethod('GET')) {
             return [
-                'filter' => ['sometimes', 'array:id,model,manufacturer,dealer,size,color,fuel'],
+                'filter' => ['sometimes', 'array:id,model,manufacturer,dealer,color,vin'],
                 'filter.*' => ['string', 'max:255'],
-                'sort' => ['sometimes', 'array:id,model,manufacturer,dealer,size,color,fuel'],
+                'sort' => ['sometimes', 'array:id,model,manufacturer,dealer,color,vin'],
                 'sort.*' => ['in:asc,desc'],
                 'page' => ['sometimes', 'integer', 'min:1'],
                 'limit' => ['sometimes', 'integer', 'min:1', 'max:100'],
@@ -38,9 +38,8 @@ class CarRequest extends FormRequest
             ],
             'dealer_id' => ['required', 'integer', 'exists:dealers,id'],
             'model' => ['required', 'string', 'min:2', 'max:255'],
-            'size' => ['required', 'string', 'min:2', 'max:100'],
             'color' => ['required', 'string', 'min:2', 'max:100'],
-            'fuel' => ['required', 'string', 'min:2', 'max:100'],
+            'vin' => ['required', 'string', 'min:17', 'max:17', Rule::unique('cars', 'vin')->ignore($this->route('car'))],
         ];
     }
 }

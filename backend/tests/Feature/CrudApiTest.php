@@ -84,9 +84,8 @@ class CrudApiTest extends TestCase
             'manufacturer_id' => $manufacturer->id,
             'dealer_id' => $dealer->id,
             'model' => 'Test Model',
-            'size' => 'sedan',
             'color' => 'blue',
-            'fuel' => 'electric',
+            'vin' => '12345678901234567',
         ])->assertUnprocessable();
 
         $dealer->manufacturers()->attach($manufacturer);
@@ -95,14 +94,14 @@ class CrudApiTest extends TestCase
             'manufacturer_id' => $manufacturer->id,
             'dealer_id' => $dealer->id,
             'model' => 'Test Model',
-            'size' => 'sedan',
             'color' => 'blue',
-            'fuel' => 'electric',
+            'vin' => '12345678901234567',
         ])->assertCreated();
 
         $this->assertDatabaseHas('cars', [
             'manufacturer_id' => $manufacturer->id,
             'dealer_id' => $dealer->id,
+            'vin' => '12345678901234567',
         ]);
     }
 
@@ -123,9 +122,8 @@ class CrudApiTest extends TestCase
             'manufacturer_id' => $manufacturer->id,
             'dealer_id' => $dealer->id,
             'model' => 'Test Model',
-            'size' => 'sedan',
             'color' => 'blue',
-            'fuel' => 'electric',
+            'vin' => '12345678901234567',
         ]);
 
         $this->deleteJson("/api/v1/manufacturers/{$manufacturer->id}")

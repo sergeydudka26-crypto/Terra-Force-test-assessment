@@ -6,16 +6,18 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Car extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'manufacturer_id',
         'dealer_id',
         'model',
-        'size',
         'color',
-        'fuel',
+        'vin',
     ];
 
     public function manufacturer(): BelongsTo
