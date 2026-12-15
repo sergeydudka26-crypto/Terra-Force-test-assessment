@@ -20,16 +20,11 @@ class EmployeeSeeder extends Seeder
     public function run(): void
     {
         $faker = Faker::create();
-        $manufacturers = Manufacturer::all();
         $dealers = Dealer::all();
 
         for ($i = 0; $i < 200; $i++) {
             $isFired = $i < 20;
             $dealer = $dealers->random();
-            $manufacturerIds = $dealer->manufacturers()->pluck('manufacturers.id');
-            $manufacturer = $manufacturerIds->isNotEmpty()
-                ? Manufacturer::findOrFail($manufacturerIds->random())
-                : $manufacturers->random();
 
             $employee = Employee::create([
                 'first_name' => $faker->firstName,
@@ -38,8 +33,8 @@ class EmployeeSeeder extends Seeder
                 'phone' => $faker->phoneNumber,
                 'status' => $isFired ? 'inactive' : 'active',
                 'salary' => $faker->randomFloat(2, 3000, 10000),
-                'manufacturer_id' => $manufacturer->id,
                 'dealer_id' => $dealer->id,
+                'position' => $faker->jobTitle,
                 'hire_date' => $faker->date(),
                 'fired_date' => $isFired ? $faker->date() : null,
                 'department' => $faker->randomElement(['Engineering', 'Sales', 'Marketing', 'HR', 'Support']),

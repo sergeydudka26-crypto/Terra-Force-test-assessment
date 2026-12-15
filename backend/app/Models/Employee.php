@@ -20,21 +20,13 @@ class Employee extends Model
         'phone',
         'status',
         'salary',
-        'manufacturer_id',
         'dealer_id',
+        'position',
         'hire_date',
         'fired_date',
         'department',
         'address',
     ];
-
-    /**
-     * Get the manufacturer that owns the employee.
-     */
-    public function manufacturer(): BelongsTo
-    {
-        return $this->belongsTo(Manufacturer::class);
-    }
 
     /**
      * Get the user associated with the employee (if they are a head of department).

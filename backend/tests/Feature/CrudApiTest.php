@@ -132,23 +132,17 @@ class CrudApiTest extends TestCase
 
     public function test_employee_crud(): void
     {
-        $manufacturer = Manufacturer::create([
-            'name' => 'Employee Manufacturer',
-            'country' => 'Test Country',
-        ]);
         $dealer = Dealer::create([
             'name' => 'Employee Dealer',
             'city' => 'Test City',
             'country' => 'Test Country',
         ]);
-        $dealer->manufacturers()->attach($manufacturer);
 
-        $payload = $this->employeePayload($manufacturer, $dealer);
+        $payload = $this->employeePayload($dealer);
 
         $create = $this->postJson('/api/v1/employees', $payload);
         $create->assertCreated()
             ->assertJsonPath('first_name', 'John')
-            ->assertJsonPath('manufacturer.id', $manufacturer->id)
             ->assertJsonPath('dealer.id', $dealer->id);
 
         $employee = Employee::query()->where('email', 'john.employee@example.com')->firstOrFail();
@@ -175,13 +169,14 @@ class CrudApiTest extends TestCase
 
     public function test_employee_email_must_be_unique(): void
     {
-        $manufacturer = Manufacturer::create([
-            'name' => 'Unique Email Manufacturer',
+        $dealer = Dealer::create([
+            'name' => 'Unique Email Dealer',
+            'city' => 'Test City',
             'country' => 'Test Country',
         ]);
 
-        $existing = $this->createEmployee($manufacturer);
-        $payload = $this->employeePayload($manufacturer);
+        $existing = $this->createEmployee($dealer);
+        $payload = $this->employeePayload($dealer);
         $payload['email'] = $existing->email;
 
         $this->postJson('/api/v1/employees', $payload)
@@ -194,32 +189,23 @@ class CrudApiTest extends TestCase
         ])->assertOk();
     }
 
-    public function test_employee_requires_matching_manufacturer_and_dealer(): void
+    public function test_employee_requires_dealer(): void
     {
-        $manufacturer = Manufacturer::create([
-            'name' => 'Linked Manufacturer',
-            'country' => 'Test Country',
-        ]);
-        $dealer = Dealer::create([
-            'name' => 'Unlinked Dealer',
-            'city' => 'Test City',
-            'country' => 'Test Country',
-        ]);
-
-        $payload = $this->employeePayload($manufacturer, $dealer);
+        $payload = $this->employeePayload(null);
 
         $this->postJson('/api/v1/employees', $payload)
             ->assertUnprocessable()
-            ->assertJsonValidationErrors('manufacturer_id');
+            ->assertJsonValidationErrors('dealer_id');
     }
 
     public function test_employee_linked_to_user_cannot_be_deleted(): void
     {
-        $manufacturer = Manufacturer::create([
-            'name' => 'Head Manufacturer',
+        $dealer = Dealer::create([
+            'name' => 'Head Dealer',
+            'city' => 'Test City',
             'country' => 'Test Country',
         ]);
-        $employee = $this->createEmployee($manufacturer);
+        $employee = $this->createEmployee($dealer);
 
         User::create([
             'name' => 'Department Head',
@@ -235,10 +221,8 @@ class CrudApiTest extends TestCase
     }
 
     /** @return array<string, mixed> */
-    private function employeePayload(
-        Manufacturer $manufacturer,
-        ?Dealer $dealer = null,
-    ): array {
+    private function employeePayload(?Dealer $dealer): array
+    {
         return [
             'first_name' => 'John',
             'last_name' => 'Employee',
@@ -246,8 +230,8 @@ class CrudApiTest extends TestCase
             'phone' => '+1 555 123 4567',
             'status' => 'active',
             'salary' => 5000,
-            'manufacturer_id' => $manufacturer->id,
             'dealer_id' => $dealer?->id,
+            'position' => 'Developer',
             'hire_date' => '2026-01-01',
             'fired_date' => null,
             'department' => 'Sales',
@@ -255,7 +239,7 @@ class CrudApiTest extends TestCase
         ];
     }
 
-    private function createEmployee(Manufacturer $manufacturer): Employee
+    private function createEmployee(Dealer $dealer): Employee
     {
         return Employee::create([
             'first_name' => 'Existing',
@@ -264,8 +248,8 @@ class CrudApiTest extends TestCase
             'phone' => null,
             'status' => 'active',
             'salary' => 4000,
-            'manufacturer_id' => $manufacturer->id,
-            'dealer_id' => null,
+            'dealer_id' => $dealer->id,
+            'position' => 'Manager',
             'hire_date' => '2026-01-01',
             'fired_date' => null,
             'department' => 'Sales',

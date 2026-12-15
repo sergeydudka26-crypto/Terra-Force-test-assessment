@@ -19,12 +19,11 @@ class EmployeeRequest extends FormRequest
     {
         if ($this->isMethod('GET')) {
             return [
-                'filter' => ['sometimes', 'array:id,first_name,last_name,email,status,department,manufacturer_id,dealer_id'],
+                'filter' => ['sometimes', 'array:id,first_name,last_name,email,status,department,dealer_id,position'],
                 'filter.*' => ['string', 'max:255'],
                 'filter.id' => ['sometimes', 'integer', 'min:1'],
-                'filter.manufacturer_id' => ['sometimes', 'integer', 'min:1'],
                 'filter.dealer_id' => ['sometimes', 'integer', 'min:1'],
-                'sort' => ['sometimes', 'array:id,first_name,last_name,email,status,department,manufacturer_id,dealer_id'],
+                'sort' => ['sometimes', 'array:id,first_name,last_name,email,status,department,dealer_id,position'],
                 'sort.*' => ['in:asc,desc'],
                 'page' => ['sometimes', 'integer', 'min:1'],
                 'limit' => ['sometimes', 'integer', 'min:1', 'max:100'],
@@ -43,18 +42,13 @@ class EmployeeRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:20'],
             'status' => ['required', 'string', Rule::in(['active', 'inactive'])],
             'salary' => ['required', 'numeric', 'min:0'],
-            'manufacturer_id' => ['required', 'integer', 'exists:manufacturers,id'],
-            'dealer_id' => ['nullable', 'integer', 'exists:dealers,id'],
+            'dealer_id' => ['required', 'integer', 'exists:dealers,id'],
+            'position' => ['required', 'string', 'max:255'],
             'hire_date' => ['required', 'date'],
             'fired_date' => ['nullable', 'date', 'after:hire_date'],
             'department' => ['required', 'string', 'max:255'],
             'address' => ['nullable', 'string', 'max:255'],
         ];
-
-        if ($this->filled('dealer_id')) {
-            $rules['manufacturer_id'][] = Rule::exists('dealer_manufacturer', 'manufacturer_id')
-                ->where('dealer_id', $this->integer('dealer_id'));
-        }
 
         return $rules;
     }

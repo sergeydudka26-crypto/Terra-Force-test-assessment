@@ -18,10 +18,10 @@ class EmployeeController extends Controller
     {
         $input = $request->validated();
 
-        $query = Employee::with(['manufacturer', 'dealer']);
+        $query = Employee::with(['dealer']);
 
         foreach ($input['filter'] ?? [] as $field => $value) {
-            if ($field === 'manufacturer_id' || $field === 'dealer_id') {
+            if ($field === 'dealer_id') {
                 $query->where($field, (int) $value);
             } else {
                 $query->where("employees.{$field}", 'like', "%{$value}%");
@@ -46,7 +46,7 @@ class EmployeeController extends Controller
 
         $employee = DB::transaction(fn (): Employee => Employee::create($data));
 
-        return response()->json($employee->load(['manufacturer', 'dealer']), 201);
+        return response()->json($employee->load(['dealer']), 201);
     }
 
     /**
@@ -54,7 +54,7 @@ class EmployeeController extends Controller
      */
     public function show(Employee $employee): JsonResponse
     {
-        return response()->json($employee->load(['manufacturer', 'dealer']));
+        return response()->json($employee->load(['dealer']));
     }
 
     /**
@@ -68,7 +68,7 @@ class EmployeeController extends Controller
             $employee->update($data);
         });
 
-        return response()->json($employee->load(['manufacturer', 'dealer']));
+        return response()->json($employee->load(['dealer']));
     }
 
     /**
