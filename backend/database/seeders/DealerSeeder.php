@@ -6,7 +6,6 @@ namespace Database\Seeders;
 
 use App\Models\Dealer;
 use App\Models\Manufacturer;
-use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 
 class DealerSeeder extends Seeder
@@ -16,13 +15,10 @@ class DealerSeeder extends Seeder
      */
     public function run(): void
     {
-        $faker = Faker::create();
-        for ($i = 0; $i < 120; $i++) {
-            $dealer = Dealer::create([
-                'name' => $faker->company.' Dealer',
-                'city' => $faker->city,
-                'country' => $faker->country,
-            ]);
+        $dealers = require __DIR__.'/data/DealerData.php';
+
+        foreach ($dealers as $dealerData) {
+            $dealer = Dealer::create($dealerData);
 
             $manufacturers = Manufacturer::query()->inRandomOrder()->limit(3)->pluck('id');
             $dealer->manufacturers()->sync($manufacturers);

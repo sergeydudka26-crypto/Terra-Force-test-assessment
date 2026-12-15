@@ -5,7 +5,6 @@ declare(strict_types=1);
 namespace Database\Seeders;
 
 use App\Models\Manufacturer;
-use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 
 class ManufacturerSeeder extends Seeder
@@ -15,18 +14,10 @@ class ManufacturerSeeder extends Seeder
      */
     public function run(): void
     {
-        $faker = Faker::create();
-        $brands = ['Ford', 'Maserati', 'Honda', 'Nissan', 'Toyota', 'BMW', 'Tesla', 'Volkswagen', 'Hyundai'];
+        $manufacturers = require __DIR__.'/data/ManufacturerData.php';
 
-        foreach ($brands as $brand) {
-            Manufacturer::create(['name' => $brand, 'country' => $faker->country]);
-        }
-
-        for ($i = 0; $i < 40; $i++) {
-            Manufacturer::create([
-                'name' => $faker->company,
-                'country' => $faker->country,
-            ]);
+        foreach ($manufacturers as $manufacturer) {
+            Manufacturer::create($manufacturer);
         }
     }
 }

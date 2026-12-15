@@ -7,7 +7,6 @@ namespace Database\Seeders;
 use App\Models\Car;
 use App\Models\Dealer;
 use App\Models\Manufacturer;
-use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
 
 class CarSeeder extends Seeder
@@ -17,25 +16,21 @@ class CarSeeder extends Seeder
      */
     public function run(): void
     {
-        $faker = Faker::create();
+        $cars = require __DIR__.'/data/CarData.php';
         $manufacturers = Manufacturer::all();
         $dealers = Dealer::all();
 
-        for ($i = 0; $i < 200; $i++) {
+        foreach ($cars as $carData) {
             $dealer = $dealers->random();
             $manufacturerIds = $dealer->manufacturers()->pluck('manufacturers.id');
             $manufacturer = $manufacturerIds->isNotEmpty()
                 ? Manufacturer::findOrFail($manufacturerIds->random())
                 : $manufacturers->random();
 
-            Car::create([
-                'model' => $faker->word.' '.$faker->numberBetween(100, 999),
-                'size' => $faker->randomElement(['sedan', 'suv', 'hatchback']),
-                'color' => $faker->safeColorName,
-                'fuel' => $faker->randomElement(['petrol', 'diesel', 'electric', 'hybrid']),
-                'manufacturer_id' => $manufacturer->id,
-                'dealer_id' => $dealer->id,
-            ]);
+            $carData['manufacturer_id'] = $manufacturer->id;
+            $carData['dealer_id'] = $dealer->id;
+
+            Car::create($carData);
         }
     }
 }
