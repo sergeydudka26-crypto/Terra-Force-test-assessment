@@ -17,6 +17,16 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property string $model
  * @property string $color
  * @property string $vin
+ * @property int|null $engine_volume
+ * @property string $status
+ * @property string $transmission
+ * @property string $drive_type
+ * @property string $fuel_type
+ * @property string $body_type
+ * @property string $trim_level
+ * @property string $condition
+ * @property int $year
+ * @property int $price
  */
 class Car extends Model
 {
@@ -29,6 +39,16 @@ class Car extends Model
         'model',
         'color',
         'vin',
+        'engine_volume',
+        'status',
+        'transmission',
+        'drive_type',
+        'fuel_type',
+        'body_type',
+        'trim_level',
+        'condition',
+        'year',
+        'price',
     ];
 
     /** @return BelongsTo<Manufacturer, Car> */

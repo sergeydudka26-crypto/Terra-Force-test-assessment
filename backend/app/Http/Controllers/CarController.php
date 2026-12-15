@@ -5,10 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\CarRequest;
+use App\Http\Resources\CarResource;
 use App\Models\Car;
-use App\Models\Dealer;
-use App\Models\Manufacturer;
+use App\Support\ListQuery;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
 
 class CarController extends Controller
@@ -16,73 +17,56 @@ class CarController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(CarRequest $request): JsonResponse
+    public function index(CarRequest $request): AnonymousResourceCollection
     {
-        $input = $request->validated();
-
-        $sort = $input['sort'] ?? [];
-
         $query = Car::with(['manufacturer', 'dealer']);
 
-        foreach ($input['filter'] ?? [] as $field => $value) {
-            if ($field === 'manufacturer' || $field === 'dealer') {
-                $query->whereHas($field, function ($relationQuery) use ($value) {
-                    $relationQuery->where('name', 'like', "%{$value}%");
-                });
-            } else {
-                $query->where("cars.{$field}", 'like', "%{$value}%");
-            }
-        }
+        $allowedFilters = [
+            'model' => 'cars.model',
+            'color' => 'cars.color',
+            'vin' => 'cars.vin',
+            'status' => 'cars.status',
+            'manufacturer' => ['relation' => 'manufacturer', 'column' => 'name'],
+            'dealer' => ['relation' => 'dealer', 'column' => 'name'],
+        ];
 
-        foreach ($sort as $field => $direction) {
-            if ($field === 'manufacturer') {
-                $query->orderBy(
-                    Manufacturer::query()
-                        ->select('name')
-                        ->whereColumn('manufacturers.id', 'cars.manufacturer_id'),
-                    $direction
-                );
-            } elseif ($field === 'dealer') {
-                $query->orderBy(
-                    Dealer::query()
-                        ->select('name')
-                        ->whereColumn('dealers.id', 'cars.dealer_id'),
-                    $direction
-                );
-            } else {
-                $query->orderBy("cars.{$field}", $direction);
-            }
-        }
+        $allowedSorts = [
+            'id',
+            'model',
+            'year',
+            'price',
+        ];
 
-        return response()->json(
-            $query->paginate($input['limit'] ?? 10)
-        );
+        $listQuery = new ListQuery($query, $request, $allowedFilters, $allowedSorts);
+        $paginator = $listQuery->apply();
+
+        return CarResource::collection($paginator);
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(CarRequest $request): JsonResponse
+    public function store(CarRequest $request): CarResource
     {
         $data = $request->validated();
 
         $car = DB::transaction(fn (): Car => Car::create($data));
 
-        return response()->json($car->load(['manufacturer', 'dealer']), 201);
+        return new CarResource($car->load(['manufacturer', 'dealer']));
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Car $car): JsonResponse
+    public function show(Car $car): CarResource
     {
-        return response()->json($car->load(['manufacturer', 'dealer']));
+        return new CarResource($car->load(['manufacturer', 'dealer']));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(CarRequest $request, Car $car): JsonResponse
+    public function update(CarRequest $request, Car $car): CarResource
     {
         $data = $request->validated();
 
@@ -90,7 +74,7 @@ class CarController extends Controller
             $car->update($data);
         });
 
-        return response()->json($car->load(['manufacturer', 'dealer']));
+        return new CarResource($car->load(['manufacturer', 'dealer']));
     }
 
     /**
