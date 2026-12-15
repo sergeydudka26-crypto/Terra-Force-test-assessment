@@ -20,7 +20,7 @@ This is the only place the status tags are defined.
 
 ## Data and schema safety
 
-- CORE-8 [convention] Never edit a migration that has been committed. Add a new migration.
+- CORE-8 [convention] Never edit a committed migration. Add a new one. Only exception: adding `declare(strict_types=1);` to the top (BE-13).
 - CORE-9 [convention] Destructive behaviour (delete, cascade, truncate) must be explicit in code, in the migration and in a test.
 - CORE-10 [convention] Never commit secrets. Use `.env.example` for new variables.
 
@@ -37,3 +37,10 @@ This is the only place the status tags are defined.
 ## Writing rules
 
 - CORE-15 [convention] A new rule must be checkable, say what enforces it, and live in exactly one file. If a review comment repeats twice, turn it into a rule or a lint check.
+
+## Plan tasks and completion
+
+- CORE-16 [convention] A plan task (P*-*) is done only when every clause of its "Готово, когда" is proven. In the report, list per task: clause -> file:line or command output. A partly done task stays unticked; name what is missing.
+- CORE-17 [convention] No dead code. A new class, enum, resource, trait or config must be used by the code in the same change. Before finishing run `grep -rn "<NewName>" app routes tests` and show that it has callers.
+- CORE-18 [convention] If a change removes a column, relation or route, grep the whole repo for its old name and update every use (relations, requests, resources, seeders, tests).
+- CORE-19 [convention] Do not write "tests pass" or "PHPStan green" without the command output from this session (CORE-6). If PHP/composer is unavailable, say so and stop; do not guess.

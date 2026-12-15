@@ -4,7 +4,7 @@ Framework: PHPUnit 12 (`php artisan test`). Tests that touch the database use `R
 
 ## Structure
 
-- TEST-1 [target] One feature test file per resource: `tests/Feature/<Resource>ApiTest.php`. Split the current `CrudApiTest.php` when you next touch it.
+- TEST-1: CrudApiTest is split now (P2-8 is not done until it is).
 - TEST-2 [target] Build data with model factories, not hand-written inserts. Create missing factories (`Car`, `Dealer`, `Manufacturer`, `Employee`) before writing new tests.
 - TEST-3 [convention] Test names describe behaviour: `test_employee_email_must_be_unique`.
 
@@ -14,7 +14,7 @@ Framework: PHPUnit 12 (`php artisan test`). Tests that touch the database use `R
 - TEST-5 [convention] Create: 201 with the Resource structure; 422 for each required, unique, enum and foreign-key rule; pair compatibility where one exists.
 - TEST-6 [convention] Show: 200 with structure and loaded relations; 404 for a missing id.
 - TEST-7 [convention] Update: 200; 422 cases; saving the record with its own unchanged unique value succeeds; 404.
-- TEST-8 [convention] Delete: 204 and the row is gone (`assertDatabaseMissing`, or `assertSoftDeleted` where soft deletes apply); 404; 409 for every blocked relation.
+- TEST-8 [convention] Delete: 204 and the row is gone (`assertDatabaseMissing`, or `assertSoftDeleted` where soft deletes apply); 404; 409 for every blocked relation. Also test the happy-path delete of an entity that HAS a guard (a manufacturer without cars is deleted with 204).
 - TEST-9 [convention] Multi-record writes: assert that a failure rolls back (nothing partially saved).
 
 ## Quality of tests
@@ -24,3 +24,6 @@ Framework: PHPUnit 12 (`php artisan test`). Tests that touch the database use `R
 - TEST-12 [convention] A bug fix starts with a test that fails for the right reason.
 - TEST-13 [convention] Every branch of controller, request and service logic is exercised by at least one test. There is no coverage tool yet, so check this by reading, not by a percentage target.
 - TEST-14 [convention] Run the full suite (`php artisan test`) before finishing, not just the new tests.
+- TEST-15 [convention] For each route in `php artisan route:list --path=api` there is a 401 test without a token; sales/auth routes included.
+- TEST-16 [convention] Sales: tests for each filter, each sort key, unknown key -> 422, `limit` 101 -> 422, relation to a soft-deleted car/dealer/employee still renders.
+- TEST-17 [convention] A test must fail if the feature is removed: assert state (assertSoftDeleted, database values, JSON structure), not only the status code.

@@ -1,6 +1,6 @@
 # Backend Agent Guide (Laravel API)
 
-Stack: PHP 8.4, Laravel 13, PHPUnit 12, Larastan (PHPStan), Pint, SQLite, Sanctum installed.
+Stack: PHP 8.4, Laravel 13, PHPUnit 12, Larastan (PHPStan), Pint, SQLite, Sanctum used (auth:sanctum).
 Namespace `App\`. API prefix `/api/v1`, routes in `routes/api.php`.
 
 Before changing anything under `backend/`, read:
@@ -33,3 +33,4 @@ Run in `backend/`, in this order, and fix failures before finishing:
 1. `./vendor/bin/pint`
 2. `./vendor/bin/phpstan analyse --no-progress --memory-limit=1G`
 3. `php artisan test`
+4. Report per plan task: clause -> evidence (CORE-16/17)
