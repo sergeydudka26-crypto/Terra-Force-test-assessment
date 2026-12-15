@@ -17,6 +17,26 @@ class CrudApiTest extends TestCase
 {
     use RefreshDatabase;
 
+    private string $token;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $employee = Employee::factory()->create();
+        $user = User::create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => Hash::make('password'),
+            'employee_id' => $employee->id,
+        ]);
+        $this->token = $user->createToken('test')->plainTextToken;
+    }
+
+    private function headers(): array
+    {
+        return ['Authorization' => 'Bearer ' . $this->token];
+    }
+
     public function test_manufacturer_crud_and_relation_sync(): void
     {
         $dealer = Dealer::create([
@@ -29,7 +49,7 @@ class CrudApiTest extends TestCase
             'name' => 'Test Manufacturer',
             'country' => 'Test Country',
             'dealer_id' => [$dealer->id],
-        ]);
+        ], $this->headers());
 
         $create->assertCreated()
             ->assertJsonPath('name', 'Test Manufacturer');
@@ -41,7 +61,7 @@ class CrudApiTest extends TestCase
             'name' => 'Updated Manufacturer',
             'country' => 'Updated Country',
             'dealer_id' => [],
-        ])->assertOk()
+        ], $this->headers())->assertOk()
             ->assertJsonPath('name', 'Updated Manufacturer');
 
         $this->assertFalse($manufacturer->fresh()->dealers()->exists());
@@ -59,7 +79,7 @@ class CrudApiTest extends TestCase
             'city' => 'Test City',
             'country' => 'Test Country',
             'manufacturer_id' => [$manufacturer->id],
-        ]);
+        ], $this->headers());
 
         $create->assertCreated()
             ->assertJsonPath('name', 'Test Dealer');
