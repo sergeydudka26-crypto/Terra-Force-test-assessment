@@ -64,7 +64,7 @@ class Employee extends Model
      *
      * @return HasOne<User, Employee>
      */
-    public function headOfDepartment(): HasOne
+    public function employee(): HasOne
     {
         /** @var HasOne<User, Employee> */
         return $this->hasOne(User::class);

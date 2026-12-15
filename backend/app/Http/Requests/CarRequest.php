@@ -43,11 +43,11 @@ class CarRequest extends FormRequest
                 Rule::exists('dealer_manufacturer', 'manufacturer_id')
                     ->where('dealer_id', $this->integer('dealer_id')),
             ],
-            'dealer_id' => ['required', 'integer', 'exists:dealers,id'],
+            'dealer_id' => ['required', 'integer', Rule::exist('dealers', 'id')->whereNull('deleted_at')],
             'model' => ['required', 'string', 'min:2', 'max:255'],
             'color' => ['required', 'string', 'min:2', 'max:100'],
             'vin' => ['required', 'string', 'min:17', 'max:17', Rule::unique('cars', 'vin')->ignore($this->route('car'))],
-            'engine_volume' => ['required', 'integer'],
+            'engine_volume' => ['required', 'decimal(10,2)'],
             'status' => ['required', Rule::enum(CarStatus::class)],
             'transmission' => ['required', Rule::enum(Transmission::class)],
             'drive_type' => ['required', Rule::enum(DriveType::class)],
@@ -56,7 +56,7 @@ class CarRequest extends FormRequest
             'trim_level' => ['required', Rule::enum(CarTrim::class)],
             'condition' => ['required', Rule::enum(CarCondition::class)],
             'year' => ['required', 'integer'],
-            'price' => ['required', 'integer'],
+            'price' => ['required', 'decimal(10,2)'],
         ];
     }
 }

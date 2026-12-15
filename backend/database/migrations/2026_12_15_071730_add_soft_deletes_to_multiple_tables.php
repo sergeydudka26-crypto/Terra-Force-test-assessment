@@ -28,10 +28,6 @@ return new class extends Migration
         Schema::table('sales', function (Blueprint $table) {
             $table->softDeletes();
         });
-
-        Schema::table('dealer_manufacturer', function (Blueprint $table) {
-            $table->softDeletes();
-        });
     }
 
     /**
@@ -52,10 +48,6 @@ return new class extends Migration
         });
 
         Schema::table('sales', function (Blueprint $table) {
-            $table->dropSoftDeletes();
-        });
-
-        Schema::table('dealer_manufacturer', function (Blueprint $table) {
             $table->dropSoftDeletes();
         });
     }

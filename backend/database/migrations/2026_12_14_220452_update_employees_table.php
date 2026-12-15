@@ -16,7 +16,7 @@ return new class extends Migration
         Schema::table('employees', function (Blueprint $table) {
             $table->dropForeign(['manufacturer_id']);
             $table->dropColumn('manufacturer_id');
-            $table->string('position')->nullable();
+            $table->string('position');
             $table->foreignId('dealer_id')->nullable(false)->change();
         });
     }

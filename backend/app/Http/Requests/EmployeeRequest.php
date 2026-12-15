@@ -43,7 +43,7 @@ class EmployeeRequest extends FormRequest
             'phone' => ['nullable', 'string', 'max:20'],
             'status' => ['required', 'string', Rule::enum(EmployeeStatus::class)],
             'salary' => ['required', 'numeric', 'min:0'],
-            'dealer_id' => ['required', 'integer', 'exists:dealers,id'],
+            'dealer_id' => ['required', 'integer', Rule::exist('dealers', 'id')->whereNull('deleted_at')],
             'position' => ['required', 'string', 'max:255'],
             'hire_date' => ['required', 'date'],
             'fired_date' => ['nullable', 'date', 'after:hire_date'],

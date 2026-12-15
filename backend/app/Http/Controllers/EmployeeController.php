@@ -44,7 +44,7 @@ class EmployeeController extends Controller
     {
         $data = $request->validated();
 
-        $employee = DB::transaction(fn (): Employee => Employee::create($data));
+        $employee = DB::transaction(fn(): Employee => Employee::create($data));
 
         return response()->json($employee->load(['dealer']), 201);
     }
@@ -76,7 +76,7 @@ class EmployeeController extends Controller
      */
     public function destroy(Employee $employee): JsonResponse
     {
-        if ($employee->headOfDepartment()->exists()) {
+        if ($employee->employee()->exists()) {
             return response()->json([
                 'message' => 'You can\'t delete an employee linked to a user.',
             ], 409);

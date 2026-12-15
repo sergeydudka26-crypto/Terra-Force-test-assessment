@@ -24,7 +24,7 @@ class UserRequest extends FormRequest
             ],
             'password' => $this->isMethod('POST') ? 'required|string|min:8' : 'nullable|string|min:8',
             'employee_id' => [
-                'required',
+                'sometimes',
                 'integer',
                 Rule::exists('employees', 'id'),
                 Rule::unique('users', 'employee_id')->ignore($userId),
