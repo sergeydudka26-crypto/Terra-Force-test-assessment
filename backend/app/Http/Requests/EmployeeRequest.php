@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Enums\EmployeeStatus;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -40,7 +41,7 @@ class EmployeeRequest extends FormRequest
                 Rule::unique('employees', 'email')->ignore($this->route('employee')),
             ],
             'phone' => ['nullable', 'string', 'max:20'],
-            'status' => ['required', 'string', Rule::in(['active', 'inactive'])],
+            'status' => ['required', 'string', Rule::enum(EmployeeStatus::class)],
             'salary' => ['required', 'numeric', 'min:0'],
             'dealer_id' => ['required', 'integer', 'exists:dealers,id'],
             'position' => ['required', 'string', 'max:255'],

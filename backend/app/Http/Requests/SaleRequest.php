@@ -21,8 +21,10 @@ class SaleRequest extends FormRequest
                 'filter.car_id' => 'sometimes|integer|exists:cars,id',
                 'filter.from' => 'sometimes|date',
                 'filter.to' => 'sometimes|date',
-                'sort' => 'sometimes|array',
-                'sort.*' => 'in:asc,desc',
+                'sort' => [
+                    'sometimes',
+                    'array:id,sold_at,list_price,sold_price'
+                ],
                 'limit' => 'sometimes|integer|min:1|max:100',
             ];
         }

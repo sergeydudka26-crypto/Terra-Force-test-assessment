@@ -104,7 +104,7 @@ class ManufacturerController extends Controller
      */
     public function destroy(Manufacturer $manufacturer): JsonResponse
     {
-        if ($manufacturer->cars()->exists() || $manufacturer->employees()->exists()) {
+        if ($manufacturer->cars()->exists()) {
             return response()->json([
                 'message' => 'You can\'t delete entity with relations.',
             ], 409);

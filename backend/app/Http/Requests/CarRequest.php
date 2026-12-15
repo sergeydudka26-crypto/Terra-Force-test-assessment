@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Requests;
 
+use App\Enums\BodyType;
+use App\Enums\CarCondition;
+use App\Enums\CarStatus;
+use App\Enums\CarTrim;
+use App\Enums\DriveType;
+use App\Enums\FuelType;
+use App\Enums\Transmission;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -41,13 +48,13 @@ class CarRequest extends FormRequest
             'color' => ['required', 'string', 'min:2', 'max:100'],
             'vin' => ['required', 'string', 'min:17', 'max:17', Rule::unique('cars', 'vin')->ignore($this->route('car'))],
             'engine_volume' => ['required', 'integer'],
-            'status' => ['required', 'string'],
-            'transmission' => ['required', 'string'],
-            'drive_type' => ['required', 'string'],
-            'fuel_type' => ['required', 'string'],
-            'body_type' => ['required', 'string'],
-            'trim_level' => ['required', 'string'],
-            'condition' => ['required', 'string'],
+            'status' => ['required', Rule::enum(CarStatus::class)],
+            'transmission' => ['required', Rule::enum(Transmission::class)],
+            'drive_type' => ['required', Rule::enum(DriveType::class)],
+            'fuel_type' => ['required', Rule::enum(FuelType::class)],
+            'body_type' => ['required', Rule::enum(BodyType::class)],
+            'trim_level' => ['required', Rule::enum(CarTrim::class)],
+            'condition' => ['required', Rule::enum(CarCondition::class)],
             'year' => ['required', 'integer'],
             'price' => ['required', 'integer'],
         ];

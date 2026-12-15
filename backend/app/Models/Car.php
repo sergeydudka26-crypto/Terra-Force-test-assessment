@@ -4,6 +4,13 @@ declare(strict_types=1);
 
 namespace App\Models;
 
+use App\Enums\BodyType;
+use App\Enums\CarCondition;
+use App\Enums\CarStatus;
+use App\Enums\CarTrim;
+use App\Enums\DriveType;
+use App\Enums\FuelType;
+use App\Enums\Transmission;
 use Database\Factories\CarFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -50,6 +57,21 @@ class Car extends Model
         'year',
         'price',
     ];
+
+    /** @return array<string, string> */
+    protected function casts(): array
+    {
+        return [
+            'status' => CarStatus::class,
+            'transmission' => Transmission::class,
+            'drive_type' => DriveType::class,
+            'fuel_type' => FuelType::class,
+            'body_type' => BodyType::class,
+            'trim_level' => CarTrim::class,
+            'condition' => CarCondition::class,
+            'price' => 'decimal:2'
+        ];
+    }
 
     /** @return BelongsTo<Manufacturer, Car> */
     public function manufacturer(): BelongsTo
