@@ -27,6 +27,16 @@ class CarFactory extends Factory
             'model' => $this->faker->word(),
             'color' => $this->faker->safeColorName(),
             'vin' => $this->faker->unique()->bothify('#################'),
+            'engine_volume' => $this->faker->numberBetween(1000, 5000),
+            'status' => 'in_stock',
+            'transmission' => 'automatic',
+            'drive_type' => 'awd',
+            'fuel_type' => 'petrol',
+            'body_type' => 'sedan',
+            'trim_level' => 'base',
+            'condition' => 'new',
+            'year' => 2025,
+            'price' => 30000,
         ];
     }
 }

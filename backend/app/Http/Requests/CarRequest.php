@@ -40,6 +40,16 @@ class CarRequest extends FormRequest
             'model' => ['required', 'string', 'min:2', 'max:255'],
             'color' => ['required', 'string', 'min:2', 'max:100'],
             'vin' => ['required', 'string', 'min:17', 'max:17', Rule::unique('cars', 'vin')->ignore($this->route('car'))],
+            'engine_volume' => ['required', 'integer'],
+            'status' => ['required', 'string'],
+            'transmission' => ['required', 'string'],
+            'drive_type' => ['required', 'string'],
+            'fuel_type' => ['required', 'string'],
+            'body_type' => ['required', 'string'],
+            'trim_level' => ['required', 'string'],
+            'condition' => ['required', 'string'],
+            'year' => ['required', 'integer'],
+            'price' => ['required', 'integer'],
         ];
     }
 }

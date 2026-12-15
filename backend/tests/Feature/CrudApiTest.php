@@ -32,9 +32,10 @@ class CrudApiTest extends TestCase
         $this->token = $user->createToken('test')->plainTextToken;
     }
 
+    /** @return array<string, string> */
     private function headers(): array
     {
-        return ['Authorization' => 'Bearer ' . $this->token];
+        return ['Authorization' => 'Bearer '.$this->token];
     }
 
     public function test_manufacturer_crud_and_relation_sync(): void
@@ -106,7 +107,17 @@ class CrudApiTest extends TestCase
             'model' => 'Test Model',
             'color' => 'blue',
             'vin' => '12345678901234567',
-        ])->assertUnprocessable();
+            'engine_volume' => 2000,
+            'status' => 'in_stock',
+            'transmission' => 'automatic',
+            'drive_type' => 'awd',
+            'fuel_type' => 'petrol',
+            'body_type' => 'sedan',
+            'trim_level' => 'base',
+            'condition' => 'new',
+            'year' => 2025,
+            'price' => 30000,
+        ], $this->headers())->assertUnprocessable();
 
         $dealer->manufacturers()->attach($manufacturer);
 
@@ -116,7 +127,17 @@ class CrudApiTest extends TestCase
             'model' => 'Test Model',
             'color' => 'blue',
             'vin' => '12345678901234567',
-        ])->assertCreated();
+            'engine_volume' => 2000,
+            'status' => 'in_stock',
+            'transmission' => 'automatic',
+            'drive_type' => 'awd',
+            'fuel_type' => 'petrol',
+            'body_type' => 'sedan',
+            'trim_level' => 'base',
+            'condition' => 'new',
+            'year' => 2025,
+            'price' => 30000,
+        ], $this->headers())->assertCreated();
 
         $this->assertDatabaseHas('cars', [
             'manufacturer_id' => $manufacturer->id,
@@ -144,9 +165,19 @@ class CrudApiTest extends TestCase
             'model' => 'Test Model',
             'color' => 'blue',
             'vin' => '12345678901234567',
+            'engine_volume' => 2000,
+            'status' => 'in_stock',
+            'transmission' => 'automatic',
+            'drive_type' => 'awd',
+            'fuel_type' => 'petrol',
+            'body_type' => 'sedan',
+            'trim_level' => 'base',
+            'condition' => 'new',
+            'year' => 2025,
+            'price' => 30000,
         ]);
 
-        $this->deleteJson("/api/v1/manufacturers/{$manufacturer->id}")
+        $this->deleteJson("/api/v1/manufacturers/{$manufacturer->id}", [], $this->headers())
             ->assertConflict();
     }
 
@@ -160,28 +191,28 @@ class CrudApiTest extends TestCase
 
         $payload = $this->employeePayload($dealer);
 
-        $create = $this->postJson('/api/v1/employees', $payload);
+        $create = $this->postJson('/api/v1/employees', $payload, $this->headers());
         $create->assertCreated()
             ->assertJsonPath('first_name', 'John')
             ->assertJsonPath('dealer.id', $dealer->id);
 
         $employee = Employee::query()->where('email', 'john.employee@example.com')->firstOrFail();
 
-        $this->getJson("/api/v1/employees/{$employee->id}")
+        $this->getJson("/api/v1/employees/{$employee->id}", $this->headers())
             ->assertOk()
             ->assertJsonPath('email', 'john.employee@example.com');
 
         $this->putJson("/api/v1/employees/{$employee->id}", [
             ...$payload,
             'first_name' => 'Jane',
-        ])->assertOk()
+        ], $this->headers())->assertOk()
             ->assertJsonPath('first_name', 'Jane');
 
-        $this->getJson('/api/v1/employees')
+        $this->getJson('/api/v1/employees', $this->headers())
             ->assertOk()
             ->assertJsonPath('data.0.id', $employee->id);
 
-        $this->deleteJson("/api/v1/employees/{$employee->id}")
+        $this->deleteJson("/api/v1/employees/{$employee->id}", [], $this->headers())
             ->assertNoContent();
 
         $this->assertSoftDeleted('employees', ['id' => $employee->id]);
@@ -199,21 +230,21 @@ class CrudApiTest extends TestCase
         $payload = $this->employeePayload($dealer);
         $payload['email'] = $existing->email;
 
-        $this->postJson('/api/v1/employees', $payload)
+        $this->postJson('/api/v1/employees', $payload, $this->headers())
             ->assertUnprocessable()
             ->assertJsonValidationErrors('email');
 
         $this->putJson("/api/v1/employees/{$existing->id}", [
             ...$payload,
             'email' => $existing->email,
-        ])->assertOk();
+        ], $this->headers())->assertOk();
     }
 
     public function test_employee_requires_dealer(): void
     {
         $payload = $this->employeePayload(null);
 
-        $this->postJson('/api/v1/employees', $payload)
+        $this->postJson('/api/v1/employees', $payload, $this->headers())
             ->assertUnprocessable()
             ->assertJsonValidationErrors('dealer_id');
     }
@@ -234,7 +265,7 @@ class CrudApiTest extends TestCase
             'employee_id' => $employee->id,
         ]);
 
-        $this->deleteJson("/api/v1/employees/{$employee->id}")
+        $this->deleteJson("/api/v1/employees/{$employee->id}", [], $this->headers())
             ->assertConflict();
 
         $this->assertDatabaseHas('employees', ['id' => $employee->id, 'deleted_at' => null]);
