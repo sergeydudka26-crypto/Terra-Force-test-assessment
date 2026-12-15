@@ -35,7 +35,7 @@ class CrudApiTest extends TestCase
     /** @return array<string, string> */
     private function headers(): array
     {
-        return ['Authorization' => 'Bearer '.$this->token];
+        return ['Authorization' => 'Bearer ' . $this->token];
     }
 
     public function test_manufacturer_crud_and_relation_sync(): void
@@ -208,7 +208,7 @@ class CrudApiTest extends TestCase
         ], $this->headers())->assertOk()
             ->assertJsonPath('first_name', 'Jane');
 
-        $this->getJson('/api/v1/employees', $this->headers())
+        $this->getJson('/api/v1/employees?sort[id]=desc', $this->headers())
             ->assertOk()
             ->assertJsonPath('data.0.id', $employee->id);
 
