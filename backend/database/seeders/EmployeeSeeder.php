@@ -6,7 +6,6 @@ namespace Database\Seeders;
 
 use App\Models\Dealer;
 use App\Models\Employee;
-use App\Models\Manufacturer;
 use App\Models\User;
 use Faker\Factory as Faker;
 use Illuminate\Database\Seeder;
