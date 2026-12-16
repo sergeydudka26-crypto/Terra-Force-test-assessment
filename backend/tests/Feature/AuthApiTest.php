@@ -93,7 +93,7 @@ class AuthApiTest extends TestCase
         $token = $user->createToken('test')->plainTextToken;
 
         $this->getJson('/api/v1/auth/me', [
-            'Authorization' => 'Bearer ' . $token,
+            'Authorization' => 'Bearer '.$token,
         ])->assertOk()
             ->assertJsonPath('email', 'test@example.com');
     }

@@ -35,7 +35,7 @@ class CrudApiTest extends TestCase
     /** @return array<string, string> */
     private function headers(): array
     {
-        return ['Authorization' => 'Bearer ' . $this->token];
+        return ['Authorization' => 'Bearer '.$this->token];
     }
 
     public function test_manufacturer_crud_and_relation_sync(): void
