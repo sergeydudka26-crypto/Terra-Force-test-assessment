@@ -1,43 +1,116 @@
 "use client";
 
 import {
-    DataGrid as DataGridMUI,
-    DataGridProps as DataGridMUIProps,
-    GridValidRowModel,
-} from "@mui/x-data-grid";
+    Table,
+    TableBody,
+    TableCell,
+    TableContainer,
+    TableHead,
+    TableRow,
+    Paper,
+    CircularProgress,
+    Typography,
+} from "@mui/material";
+import { DataGridHeader } from "./DataGridHeader";
+import { DataGridPagination } from "./DataGridPagination";
+import React from "react";
 
-type DataGridProps = Omit<DataGridMUIProps, "rows">;
+export interface ColumnDefinition<T> {
+    field: string;
+    headerName: string;
+    width?: number;
+    sortable?: boolean;
+    filterable?: boolean;
+    type?: "text" | "number";
+    valueGetter?: (value: unknown, row: T) => unknown;
+    renderCell?: (params: { row: T }) => React.ReactNode;
+}
 
-export function DataGrid<T extends GridValidRowModel>(
-    props: DataGridProps & { rows: T[] },
-) {
+interface DataGridProps<T> {
+    rows: T[];
+    rowCount: number;
+    columns: ColumnDefinition<T>[];
+    filters: Record<string, string>;
+    sort: Record<string, "asc" | "desc">;
+    page: number;
+    limit: number;
+    onFilterChange: (filters: Record<string, string>) => void;
+    onSortChange: (sort: Record<string, "asc" | "desc">) => void;
+    onPaginationChange: (page: number, limit: number) => void;
+    loading?: boolean;
+    getRowId: (row: T) => string | number;
+}
+
+export function DataGrid<T>({
+    rows,
+    rowCount,
+    columns,
+    filters,
+    sort,
+    page,
+    limit,
+    onFilterChange,
+    onSortChange,
+    onPaginationChange,
+    loading,
+    getRowId,
+}: DataGridProps<T>) {
     return (
-        <div className="min-w-full overflow-x-auto overflow-y-hidden max-w-dvw px-4">
-            <DataGridMUI
-                autoHeight={true}
-                disableMultipleRowSelection={true}
-                disableRowSelectionOnClick={true}
-                filterMode="server"
-                sortingMode="server"
-                pageSizeOptions={[5, 10]}
-                initialState={{
-                    pagination: { paginationModel: { page: 0, pageSize: 5 } },
-                }}
-                slotProps={{
-                    filterPanel: {
-                        filterFormProps: {
-                            columnInputProps: { sx: { display: "none" } },
-                            operatorInputProps: { sx: { display: "none" } },
-                            logicOperatorInputProps: {
-                                sx: { display: "none" },
-                            },
-                        },
-                    },
-                }}
-                filterDebounceMs={500}
-                paginationMode="server"
-                {...props}
-            />
+        <div className="min-w-full overflow-x-auto px-4">
+            <TableContainer component={Paper}>
+                <Table>
+                    <TableHead>
+                        <DataGridHeader
+                            columns={columns}
+                            filters={filters}
+                            sort={sort}
+                            onFilterChange={onFilterChange}
+                            onSortChange={onSortChange}
+                        />
+                    </TableHead>
+                    <TableBody>
+                        {loading ? (
+                            <TableRow>
+                                <TableCell colSpan={columns.length} align="center">
+                                    <CircularProgress />
+                                </TableCell>
+                            </TableRow>
+                        ) : rows.length === 0 ? (
+                            <TableRow>
+                                <TableCell colSpan={columns.length} align="center">
+                                    <Typography>No rows</Typography>
+                                </TableCell>
+                            </TableRow>
+                        ) : (
+                            rows.map((row) => (
+                                <TableRow key={getRowId(row)}>
+                                    {columns.map((column) => (
+                                        <TableCell key={column.field}>
+                                            {column.renderCell
+                                                ? column.renderCell({ row })
+                                                : column.valueGetter
+                                                ? column.valueGetter(
+                                                      (row as Record<string, unknown>)[
+                                                          column.field
+                                                      ],
+                                                      row
+                                                  )
+                                                : (row as Record<string, unknown>)[column.field]}
+                                        </TableCell>
+                                    ))}
+                                </TableRow>
+                            ))
+                        )}
+                    </TableBody>
+                </Table>
+                <DataGridPagination
+                    rowCount={rowCount}
+                    page={page}
+                    limit={limit}
+                    onPaginationChange={onPaginationChange}
+                />
+            </TableContainer>
         </div>
     );
 }
+

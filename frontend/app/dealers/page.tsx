@@ -15,9 +15,9 @@ export default function DealersPage() {
     const [total, setTotal] = useState<number>(0);
     const [refresh, setRefresh] = useState(false);
 
-    const { filters, onFilterModelChange } = useFilters();
-    const { page, limit, onPageModelChange } = usePage();
-    const { sort, onSortModelChange } = useSort();
+    const { filters, setAllFilters } = useFilters();
+    const { page, limit, setPageAndLimit, resetPage } = usePage();
+    const { sort, setAllSort } = useSort();
 
     const router = useRouter();
 
@@ -47,9 +47,21 @@ export default function DealersPage() {
             <DataGrid
                 rows={dealers}
                 rowCount={total}
-                onFilterModelChange={onFilterModelChange}
-                onPaginationModelChange={onPageModelChange}
-                onSortModelChange={onSortModelChange}
+                filters={filters}
+                sort={sort}
+                page={page}
+                limit={limit}
+                onFilterChange={(newFilters) => {
+                    setAllFilters(newFilters);
+                    resetPage();
+                }}
+                onSortChange={(newSort) => {
+                    setAllSort(newSort);
+                    resetPage();
+                }}
+                onPaginationChange={(newPage, newLimit) => {
+                    setPageAndLimit(newPage, newLimit);
+                }}
                 getRowId={(row) => row.id}
                 columns={[
                     { field: "id", headerName: "ID", width: 50 },
@@ -60,18 +72,20 @@ export default function DealersPage() {
                         field: "cars_count",
                         headerName: "Cars",
                         width: 100,
+                        type: "number",
                     },
                     {
                         field: "employees_count",
                         headerName: "Employees",
                         width: 100,
+                        type: "number",
                     },
                     {
                         field: "actions",
                         headerName: "Actions",
                         width: 150,
                         sortable: false,
-                        disableColumnMenu: true,
+                        filterable: false,
                         renderCell: (params) => (
                             <div className="flex space-x-2">
                                 <button
@@ -105,3 +119,4 @@ export default function DealersPage() {
         </div>
     );
 }
+

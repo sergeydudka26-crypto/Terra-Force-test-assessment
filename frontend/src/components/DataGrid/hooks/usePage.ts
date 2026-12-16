@@ -4,13 +4,15 @@ export default function usePage() {
     const [page, setPage] = useState(1);
     const [limit, setLimit] = useState(5);
 
-    const onPageModelChange = useCallback(
-        (pageModel: { page: number; pageSize: number }) => {
-            setPage(pageModel.page + 1);
-            setLimit(pageModel.pageSize);
-        },
-        [],
-    );
+    const setPageAndLimit = useCallback((page: number, limit: number) => {
+        setPage(page);
+        setLimit(limit);
+    }, []);
 
-    return { page, limit, onPageModelChange };
+    const resetPage = useCallback(() => {
+        setPage(1);
+    }, []);
+
+    return { page, limit, setPageAndLimit, resetPage };
 }
+
