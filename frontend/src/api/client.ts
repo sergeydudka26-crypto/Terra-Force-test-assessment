@@ -8,12 +8,14 @@ export class ApiError extends Error {
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000/api/v1";
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
+    const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
     const res = await fetch(`${BASE_URL}${path}`, {
         cache: "no-store",
         ...init,
         headers: {
             Accept: "application/json",
             ...(init?.body ? { "Content-Type": "application/json" } : {}),
+            ...(token ? { Authorization: `Bearer ${token}` } : {}),
             ...init?.headers,
         },
     });

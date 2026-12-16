@@ -2,9 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useAuth } from "@/src/providers/AuthProvider";
+import { Button } from "@mui/material";
 
 export default function Navbar() {
     const pathname = usePathname();
+    const { isAuthenticated, logout } = useAuth();
 
     const links = [
         { href: "/", label: "Home" },
@@ -12,6 +15,8 @@ export default function Navbar() {
         { href: "/dealers", label: "Dealers" },
         { href: "/manufacturers", label: "Manufacturers" },
     ];
+
+    if (!isAuthenticated) return null;
 
     return (
         <nav className="flex items-center justify-center p-2 gap-2">
@@ -32,6 +37,9 @@ export default function Navbar() {
                     </Link>
                 );
             })}
+            <Button onClick={logout} variant="outlined" size="small" sx={{ ml: 2 }}>
+                Logout
+            </Button>
         </nav>
     );
 }
