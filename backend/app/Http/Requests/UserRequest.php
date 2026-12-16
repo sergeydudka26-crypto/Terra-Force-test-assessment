@@ -13,6 +13,15 @@ class UserRequest extends FormRequest
     /** @return array<string, ValidationRule|array<mixed>|string> */
     public function rules(): array
     {
+        if ($this->isMethod('GET')) {
+            return [
+                'filter' => ['sometimes', 'array:name,email'],
+                'filter.*' => ['string', 'max:255'],
+                'sort' => ['sometimes', 'array:id,name,email,created_at'],
+                'sort.*' => ['in:asc,desc'],
+            ];
+        }
+
         $userId = $this->route('user')?->id;
 
         return [

@@ -7,14 +7,13 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SaleRequest;
 use App\Http\Resources\SaleResource;
 use App\Models\Sale;
+use App\Support\ListQuery;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class SaleController extends Controller
 {
     public function index(SaleRequest $request): AnonymousResourceCollection
     {
-        $input = $request->validated();
-
         $query = Sale::query()
             ->with([
                 'car' => fn ($q) => $q->withTrashed(),
@@ -22,27 +21,31 @@ class SaleController extends Controller
                 'employee' => fn ($q) => $q->withTrashed(),
             ]);
 
-        // Filters
-        if (! empty($input['filter'])) {
-            foreach ($input['filter'] as $field => $value) {
-                if (in_array($field, ['dealer_id', 'employee_id', 'car_id'])) {
-                    $query->where($field, (int) $value);
-                } elseif ($field === 'from') {
-                    $query->where('sold_at', '>=', $value);
-                } elseif ($field === 'to') {
-                    $query->where('sold_at', '<=', $value);
-                }
-            }
+        // Manual Filters
+        $filters = $request->input('filter', []);
+        if (isset($filters['dealer_id'])) {
+            $query->where('dealer_id', (int) $filters['dealer_id']);
+        }
+        if (isset($filters['employee_id'])) {
+            $query->where('employee_id', (int) $filters['employee_id']);
+        }
+        if (isset($filters['car_id'])) {
+            $query->where('car_id', (int) $filters['car_id']);
+        }
+        if (isset($filters['from'])) {
+            $query->where('sold_at', '>=', $filters['from']);
+        }
+        if (isset($filters['to'])) {
+            $query->where('sold_at', '<=', $filters['to']);
         }
 
-        // Sort
-        if (! empty($input['sort'])) {
-            foreach ($input['sort'] as $field => $direction) {
-                $query->orderBy($field, $direction);
-            }
-        }
+        $allowedFilters = [];
+        $allowedSorts = ['id', 'sold_at', 'price'];
 
-        return SaleResource::collection($query->paginate($input['limit'] ?? 10));
+        $listQuery = new ListQuery($query, $request, $allowedFilters, $allowedSorts);
+        $paginator = $listQuery->apply();
+
+        return SaleResource::collection($paginator);
     }
 
     public function show(Sale $sale): SaleResource

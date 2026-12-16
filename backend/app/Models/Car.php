@@ -69,7 +69,7 @@ class Car extends Model
             'body_type' => BodyType::class,
             'trim_level' => CarTrim::class,
             'condition' => CarCondition::class,
-            'price' => 'decimal:2'
+            'price' => 'decimal:2',
         ];
     }
 

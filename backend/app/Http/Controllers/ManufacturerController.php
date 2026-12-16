@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\ManufacturerRequest;
+use App\Http\Resources\ManufacturerResource;
 use App\Models\Manufacturer;
+use App\Support\ListQuery;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
 
 class ManufacturerController extends Controller
@@ -14,43 +17,29 @@ class ManufacturerController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(ManufacturerRequest $request): JsonResponse
+    public function index(ManufacturerRequest $request): AnonymousResourceCollection
     {
-        $input = $request->validated();
+        $query = Manufacturer::query()->withCount(['cars', 'dealers']);
 
-        $query = Manufacturer::withCount(['cars', 'dealers']);
-
-        foreach ($input['filter'] ?? [] as $field => $value) {
-            if ($field === 'cars_count') {
-                $query->has(
-                    'cars',
-                    '=',
-                    (int) $value
-                );
-            } elseif ($field === 'dealers_count') {
-                $query->has(
-                    'dealers',
-                    '=',
-                    (int) $value
-                );
-            } else {
-                $query->where("manufacturers.{$field}", 'like', "%{$value}%");
-            }
+        // Manual Filters
+        $filters = $request->input('filter', []);
+        if (isset($filters['cars_count'])) {
+            $query->has('cars', '=', (int) $filters['cars_count']);
+        }
+        if (isset($filters['dealers_count'])) {
+            $query->has('dealers', '=', (int) $filters['dealers_count']);
         }
 
-        foreach ($input['sort'] ?? [] as $field => $direction) {
-            if ($field === 'dealers_count') {
-                $query->orderBy('dealers_count', $direction);
-            } elseif ($field === 'cars_count') {
-                $query->orderBy('cars_count', $direction);
-            } else {
-                $query->orderBy("manufacturers.{$field}", $direction);
-            }
-        }
+        $allowedFilters = [
+            'name' => 'manufacturers.name',
+            'country' => 'manufacturers.country',
+        ];
+        $allowedSorts = ['id', 'name', 'country', 'cars_count', 'dealers_count'];
 
-        return response()->json(
-            $query->paginate($input['limit'] ?? 10)
-        );
+        $listQuery = new ListQuery($query, $request, $allowedFilters, $allowedSorts);
+        $paginator = $listQuery->apply();
+
+        return ManufacturerResource::collection($paginator);
     }
 
     /**

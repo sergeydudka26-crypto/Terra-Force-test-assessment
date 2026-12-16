@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\DealerRequest;
+use App\Http\Resources\DealerResource;
 use App\Models\Dealer;
+use App\Support\ListQuery;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
 
 class DealerController extends Controller
@@ -14,35 +17,29 @@ class DealerController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(DealerRequest $request): JsonResponse
+    public function index(DealerRequest $request): AnonymousResourceCollection
     {
-        $input = $request->validated();
+        $query = Dealer::query()->with('manufacturers')->withCount(['cars', 'employees']);
 
-        $query = Dealer::with('manufacturers')->withCount(['cars', 'employees']);
-
-        foreach ($input['filter'] ?? [] as $field => $value) {
-            if ($field === 'cars_count') {
-                $query->has('cars', '=', (int) $value);
-            } elseif ($field === 'employees_count') {
-                $query->has('employees', '=', (int) $value);
-            } else {
-                $query->where("dealers.{$field}", 'like', "%{$value}%");
-            }
+        // Manual Filters
+        $filters = $request->input('filter', []);
+        if (isset($filters['cars_count'])) {
+            $query->has('cars', '=', (int) $filters['cars_count']);
+        }
+        if (isset($filters['employees_count'])) {
+            $query->has('employees', '=', (int) $filters['employees_count']);
         }
 
-        foreach ($input['sort'] ?? [] as $field => $direction) {
-            if ($field === 'cars_count') {
-                $query->orderBy('cars_count', $direction);
-            } elseif ($field === 'employees_count') {
-                $query->orderBy('employees_count', $direction);
-            } else {
-                $query->orderBy("dealers.{$field}", $direction);
-            }
-        }
+        $allowedFilters = [
+            'name' => 'dealers.name',
+            'address' => 'dealers.address',
+        ];
+        $allowedSorts = ['id', 'name', 'address', 'cars_count', 'employees_count'];
 
-        return response()->json(
-            $query->paginate($input['limit'] ?? 10)
-        );
+        $listQuery = new ListQuery($query, $request, $allowedFilters, $allowedSorts);
+        $paginator = $listQuery->apply();
+
+        return DealerResource::collection($paginator);
     }
 
     /**

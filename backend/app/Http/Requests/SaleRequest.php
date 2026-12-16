@@ -23,7 +23,7 @@ class SaleRequest extends FormRequest
                 'filter.to' => 'sometimes|date',
                 'sort' => [
                     'sometimes',
-                    'array:id,sold_at,list_price,sold_price'
+                    'array:id,sold_at,list_price,sold_price',
                 ],
                 'limit' => 'sometimes|integer|min:1|max:100',
             ];

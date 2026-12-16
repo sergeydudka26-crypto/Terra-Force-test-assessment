@@ -39,26 +39,44 @@ class ListQuery
 
     protected function applyFilters(): void
     {
+        $filterInput = $this->request->input('filter', []);
+
         foreach ($this->allowedFilters as $filter => $map) {
-            if ($this->request->has($filter)) {
-                $value = $this->request->get($filter);
-                if (is_array($map)) {
-                    $this->query->whereHas($map['relation'], function ($q) use ($map, $value) {
-                        $q->where($map['column'], 'like', "%{$value}%");
-                    });
-                } else {
-                    $this->query->where($map, 'like', "%{$value}%");
-                }
+            // Check for ?filter[name]=...
+            if (isset($filterInput[$filter])) {
+                $this->applyFilter($map, $filterInput[$filter]);
             }
+            // Check for ?name=... (flat)
+            elseif ($this->request->has($filter)) {
+                $this->applyFilter($map, $this->request->get($filter));
+            }
+        }
+    }
+
+    protected function applyFilter(string|array $map, mixed $value): void
+    {
+        if (is_array($map)) {
+            $this->query->whereHas($map['relation'], function ($q) use ($map, $value) {
+                $q->where($map['column'], 'like', "%{$value}%");
+            });
+        } else {
+            $this->query->where($map, 'like', "%{$value}%");
         }
     }
 
     protected function applySorts(): void
     {
-        if ($this->request->has('sort')) {
-            $sort = $this->request->get('sort');
-            $direction = str_starts_with($sort, '-') ? 'desc' : 'asc';
-            $field = ltrim($sort, '-');
+        $sortInput = $this->request->input('sort');
+
+        if (is_array($sortInput)) {
+            foreach ($sortInput as $field => $direction) {
+                if (in_array($field, $this->allowedSorts)) {
+                    $this->query->orderBy($field, $direction);
+                }
+            }
+        } elseif (is_string($sortInput)) {
+            $direction = str_starts_with($sortInput, '-') ? 'desc' : 'asc';
+            $field = ltrim($sortInput, '-');
 
             if (in_array($field, $this->allowedSorts)) {
                 $this->query->orderBy($field, $direction);

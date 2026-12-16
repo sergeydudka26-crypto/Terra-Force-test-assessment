@@ -5,15 +5,30 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\UserRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
+use App\Support\ListQuery;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    public function index(): JsonResponse
+    public function index(UserRequest $request): AnonymousResourceCollection
     {
-        return response()->json(User::all());
+        $query = User::query();
+
+        $allowedFilters = [
+            'name' => 'users.name',
+            'email' => 'users.email',
+        ];
+
+        $allowedSorts = ['id', 'name', 'email', 'created_at'];
+
+        $listQuery = new ListQuery($query, $request, $allowedFilters, $allowedSorts);
+        $paginator = $listQuery->apply();
+
+        return UserResource::collection($paginator);
     }
 
     public function store(UserRequest $request): JsonResponse
@@ -47,7 +62,7 @@ class UserController extends Controller
 
     public function destroy(User $user): JsonResponse
     {
-        if ($user->id === auth()->id()) {
+        if ($user->id === auth()?->id()) {
             return response()->json(['message' => 'Cannot delete yourself'], 403);
         }
 

@@ -5,8 +5,11 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Http\Requests\EmployeeRequest;
+use App\Http\Resources\EmployeeResource;
 use App\Models\Employee;
+use App\Support\ListQuery;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\DB;
 
 class EmployeeController extends Controller
@@ -14,27 +17,27 @@ class EmployeeController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index(EmployeeRequest $request): JsonResponse
+    public function index(EmployeeRequest $request): AnonymousResourceCollection
     {
-        $input = $request->validated();
+        $query = Employee::query()->with(['dealer']);
 
-        $query = Employee::with(['dealer']);
-
-        foreach ($input['filter'] ?? [] as $field => $value) {
-            if ($field === 'dealer_id') {
-                $query->where($field, (int) $value);
-            } else {
-                $query->where("employees.{$field}", 'like', "%{$value}%");
-            }
+        // Manual Filters
+        $filters = $request->input('filter', []);
+        if (isset($filters['dealer_id'])) {
+            $query->where('dealer_id', (int) $filters['dealer_id']);
         }
 
-        foreach ($input['sort'] ?? [] as $field => $direction) {
-            $query->orderBy("employees.{$field}", $direction);
-        }
+        $allowedFilters = [
+            'first_name' => 'employees.first_name',
+            'last_name' => 'employees.last_name',
+            'email' => 'employees.email',
+        ];
+        $allowedSorts = ['id', 'first_name', 'last_name', 'email', 'dealer_id'];
 
-        return response()->json(
-            $query->paginate($input['limit'] ?? 10)
-        );
+        $listQuery = new ListQuery($query, $request, $allowedFilters, $allowedSorts);
+        $paginator = $listQuery->apply();
+
+        return EmployeeResource::collection($paginator);
     }
 
     /**
@@ -44,7 +47,7 @@ class EmployeeController extends Controller
     {
         $data = $request->validated();
 
-        $employee = DB::transaction(fn(): Employee => Employee::create($data));
+        $employee = DB::transaction(fn (): Employee => Employee::create($data));
 
         return response()->json($employee->load(['dealer']), 201);
     }
