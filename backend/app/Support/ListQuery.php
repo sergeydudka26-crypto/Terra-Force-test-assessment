@@ -34,7 +34,7 @@ class ListQuery
         $this->applyFilters();
         $this->applySorts();
 
-        return $this->query->paginate((int) $this->request->get('per_page', 15));
+        return $this->query->paginate((int) $this->request->get('limit', 15));
     }
 
     protected function applyFilters(): void

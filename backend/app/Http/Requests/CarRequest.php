@@ -26,9 +26,9 @@ class CarRequest extends FormRequest
     {
         if ($this->isMethod('GET')) {
             return [
-                'filter' => ['sometimes', 'array:id,model,manufacturer,dealer,color,vin'],
+                'filter' => ['sometimes', 'array:id,model,manufacturer,dealer,color,vin,year,price,status'],
                 'filter.*' => ['string', 'max:255'],
-                'sort' => ['sometimes', 'array:id,model,manufacturer,dealer,color,vin'],
+                'sort' => ['sometimes', 'array:id,model,manufacturer,dealer,color,vin,year,price,status'],
                 'sort.*' => ['in:asc,desc'],
                 'page' => ['sometimes', 'integer', 'min:1'],
                 'limit' => ['sometimes', 'integer', 'min:1', 'max:100'],
