@@ -17,6 +17,7 @@ class DatabaseSeeder extends Seeder
             ManufacturerSeeder::class,
             DealerSeeder::class,
             EmployeeSeeder::class,
+            UserSeeder::class,
             CarSeeder::class,
         ]);
     }
