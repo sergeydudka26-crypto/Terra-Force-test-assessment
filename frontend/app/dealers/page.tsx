@@ -23,7 +23,7 @@ export default function DealersPage() {
 
     useEffect(() => {
         const fetchData = async () => {
-            const response = await DealersAPI.list(filters, sort, page, limit);
+            const response = await DealersAPI.list({ filters, sort, page, limit });
 
             setDealers(response.data);
             setTotal(response.total);

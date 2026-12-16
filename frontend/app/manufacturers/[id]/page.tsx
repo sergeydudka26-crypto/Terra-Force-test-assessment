@@ -50,12 +50,7 @@ export default function ManufacturersEditPage() {
 
     useEffect(() => {
         const loadDealers = async () => {
-            const response = await DealersAPI.list(
-                undefined,
-                undefined,
-                undefined,
-                100,
-            );
+            const response = await DealersAPI.list({ limit: 100 });
             setDealers(response.data);
             setDealersLoading(false);
         };

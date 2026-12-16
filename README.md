@@ -35,3 +35,13 @@ npm run dev
 
 - Frontend: http://localhost:3000
 - Backend API: http://127.0.0.1:8000/api/v1
+
+## Environment Variables
+
+Copy `.env.example` to `.env` in the `backend/` directory and configure it if necessary (SQLite is configured by default).
+
+## Account details
+After running the database seeder (via `php artisan migrate --seed` inside the `backend/` folder), you can use the following account to log in:
+
+- **Email**: `lukas.bauer@autohaus-koenig.de`
+- **Password**: `password`

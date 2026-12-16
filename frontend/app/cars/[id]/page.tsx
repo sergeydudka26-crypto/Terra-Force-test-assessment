@@ -10,70 +10,61 @@ import { Manufacturer } from "@/src/types/Manufacturer";
 import { useParams, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 
 export default function CarsEditPage() {
-    const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
-    const [dealers, setDealers] = useState<Dealer[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [loadingData, setLoadingData] = useState(true);
-
     const params = useParams<{ id: string }>();
     const router = useRouter();
+    const queryClient = useQueryClient();
 
-    const { register, handleSubmit, reset } = useForm<CarInput>({
-        defaultValues: {
-            model: "",
-            size: "",
-            color: "",
-            fuel: "",
-            manufacturer_id: 0,
-            dealer_id: 0,
+    const { data: car, isLoading: isCarLoading } = useQuery({
+        queryKey: ["cars", params.id],
+        queryFn: () => CarsAPI.get(Number(params.id)),
+    });
+
+    const { data: manufacturersData, isLoading: isManufacturersLoading } = useQuery({
+        queryKey: ["manufacturers"],
+        queryFn: () => ManufacturersAPI.list({ limit: 100 }),
+    });
+
+    const { data: dealersData, isLoading: isDealersLoading } = useQuery({
+        queryKey: ["dealers"],
+        queryFn: () => DealersAPI.list({ limit: 100 }),
+    });
+
+    const { register, handleSubmit, reset } = useForm<CarInput>();
+
+    useEffect(() => {
+        if (car) {
+            reset({
+                manufacturer_id: car.manufacturer_id,
+                dealer_id: car.dealer_id,
+                model: car.model,
+                color: car.color,
+                vin: car.vin,
+                engine_volume: car.engine_volume,
+                status: car.status,
+                transmission: car.transmission,
+                drive_type: car.drive_type,
+                fuel_type: car.fuel_type,
+                body_type: car.body_type,
+                trim_level: car.trim_level,
+                condition: car.condition,
+                year: car.year,
+                price: car.price,
+            });
+        }
+    }, [car, reset]);
+
+    const mutation = useMutation({
+        mutationFn: (values: CarInput) => CarsAPI.update(Number(params.id), values),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["cars"] });
+            router.back();
         },
     });
 
-    useEffect(() => {
-        const load = async () => {
-            const car = await CarsAPI.get(Number(params.id));
-
-            reset({
-                model: car.model,
-                size: car.size,
-                color: car.color,
-                fuel: car.fuel,
-                manufacturer_id: car.manufacturer.id,
-                dealer_id: car.dealer.id,
-            });
-
-            setLoading(false);
-        };
-
-        load();
-    }, [params.id, reset]);
-
-    useEffect(() => {
-        const loadOptions = async () => {
-            try {
-                const [manufacturerData, dealerData] = await Promise.all([
-                    ManufacturersAPI.list(undefined, undefined, undefined, 100),
-                    DealersAPI.list(undefined, undefined, undefined, 100),
-                ]);
-
-                setManufacturers(manufacturerData.data);
-                setDealers(dealerData.data);
-            } finally {
-                setLoadingData(false);
-            }
-        };
-
-        void loadOptions();
-    }, []);
-
-    const onSubmit = async (values: CarInput) => {
-        await CarsAPI.update(Number(params.id), values);
-        router.back();
-    };
-
-    if (loading || loadingData) {
+    if (isCarLoading || isManufacturersLoading || isDealersLoading) {
         return <Loading />;
     }
 
@@ -81,85 +72,24 @@ export default function CarsEditPage() {
         <div className="flex flex-col items-center justify-center min-h-screen py-2">
             <h1 className="text-4xl font-bold">Edit Car</h1>
             <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col space-y-4 mt-4"
+                onSubmit={handleSubmit((data) => mutation.mutate(data))}
+                className="flex flex-col space-y-4 mt-4 w-full max-w-md"
             >
-                <label className="flex gap-4 items-center">
-                    <span>Model:</span>
-                    <input {...register("model", { required: true })} />
-                </label>
+                <input {...register("model", { required: true })} placeholder="Model" className="border p-2" />
+                <input {...register("color", { required: true })} placeholder="Color" className="border p-2" />
+                <input {...register("vin", { required: true })} placeholder="VIN" className="border p-2" />
+                <input type="number" {...register("year", { required: true, valueAsNumber: true })} placeholder="Year" className="border p-2" />
+                <input type="number" {...register("price", { required: true, valueAsNumber: true })} placeholder="Price (USD)" className="border p-2" />
+                
+                <select {...register("manufacturer_id", { required: true, valueAsNumber: true })} className="border p-2">
+                    {manufacturersData?.data.map(m => <option key={m.id} value={m.id}>{m.name}</option>)}
+                </select>
 
-                <label className="flex gap-4 items-center">
-                    <span>Size:</span>
-                    <input {...register("size", { required: true })} />
-                </label>
+                <select {...register("dealer_id", { required: true, valueAsNumber: true })} className="border p-2">
+                    {dealersData?.data.map(d => <option key={d.id} value={d.id}>{d.name}</option>)}
+                </select>
 
-                <label className="flex gap-4 items-center">
-                    <span>Color:</span>
-                    <input {...register("color", { required: true })} />
-                </label>
-
-                <label className="flex gap-4 items-center">
-                    <span>Fuel:</span>
-                    <input {...register("fuel", { required: true })} />
-                </label>
-
-                <label className="flex gap-4 items-center">
-                    <span>Manufacturer:</span>
-                    <select
-                        {...register("manufacturer_id", {
-                            valueAsNumber: true,
-                            required: true,
-                        })}
-                    >
-                        {manufacturers.map((manufacturer) => (
-                            <option
-                                className="text-black"
-                                key={manufacturer.id}
-                                value={manufacturer.id}
-                            >
-                                {manufacturer.name}
-                            </option>
-                        ))}
-                    </select>
-                </label>
-
-                <label className="flex gap-4 items-center">
-                    <span>Dealer:</span>
-                    <select
-                        {...register("dealer_id", {
-                            valueAsNumber: true,
-                            required: true,
-                        })}
-                    >
-                        {dealers.map((dealer) => (
-                            <option
-                                className="text-black"
-                                key={dealer.id}
-                                value={dealer.id}
-                            >
-                                {dealer.name}
-                            </option>
-                        ))}
-                    </select>
-                </label>
-
-                <div className="flex space-x-4 justify-between">
-                    <button
-                        type="submit"
-                        className="bg-blue-500 text-white py-2 px-4 rounded"
-                    >
-                        Save
-                    </button>
-
-                    <button
-                        type="button"
-                        className="bg-red-500 text-white py-2 px-4 rounded"
-                        onClick={() => router.push("/cars")}
-                    >
-                        Cancel
-                    </button>
-                </div>
+                <button type="submit" className="bg-blue-500 text-white py-2 rounded">Save</button>
             </form>
         </div>
     );

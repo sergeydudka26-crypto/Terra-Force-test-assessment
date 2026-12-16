@@ -4,17 +4,14 @@ import { CarsAPI } from "@/src/api/Cars";
 import { Car } from "@/src/types/Car";
 import { useRouter } from "next/navigation";
 import { DataGrid } from "@/src/components/DataGrid/DataGrid";
-import { Manufacturer } from "@/src/types/Manufacturer";
-import { Dealer } from "@/src/types/Dealer";
-import { useEffect, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import useFilters from "@/src/components/DataGrid/hooks/useFilters";
 import usePage from "@/src/components/DataGrid/hooks/usePage";
 import useSort from "@/src/components/DataGrid/hooks/useSort";
 import Link from "next/link";
+import { useState } from "react";
 
 export default function CarsPage() {
-    const [cars, setCars] = useState<Car[]>([]);
-    const [total, setTotal] = useState<number>(0);
     const [refresh, setRefresh] = useState(false);
 
     const { filters, onFilterModelChange } = useFilters();
@@ -23,16 +20,10 @@ export default function CarsPage() {
 
     const router = useRouter();
 
-    useEffect(() => {
-        const fetchData = async () => {
-            const response = await CarsAPI.list(filters, sort, page, limit);
-
-            setCars(response.data);
-            setTotal(response.total);
-        };
-
-        fetchData();
-    }, [filters, page, limit, sort, refresh]);
+    const { data, refetch } = useQuery({
+        queryKey: ["cars", { filters, page, limit, sort, refresh }],
+        queryFn: () => CarsAPI.list({ filters, sort, page, limit }),
+    });
 
     return (
         <div className="flex flex-col items-center min-h-screen py-2 min-w-full">
@@ -47,30 +38,30 @@ export default function CarsPage() {
             </div>
 
             <DataGrid
-                rows={cars}
-                rowCount={total}
+                rows={data?.data ?? []}
+                rowCount={data?.total ?? 0}
                 onFilterModelChange={onFilterModelChange}
                 onPaginationModelChange={onPageModelChange}
                 onSortModelChange={onSortModelChange}
                 getRowId={(row) => row.id}
                 columns={[
-                    { field: "id", headerName: "ID", width: 100 },
+                    { field: "id", headerName: "ID", width: 50 },
                     { field: "model", headerName: "Model", width: 150 },
                     {
                         field: "manufacturer",
                         headerName: "Manufacturer",
-                        width: 200,
-                        valueGetter: (params: Manufacturer) => params.name,
+                        width: 150,
+                        valueGetter: (_, row) => row.manufacturer.name,
                     },
                     {
                         field: "dealer",
                         headerName: "Dealer",
-                        width: 200,
-                        valueGetter: (params: Dealer) => params.name,
+                        width: 150,
+                        valueGetter: (_, row) => row.dealer.name,
                     },
-                    { field: "size", headerName: "Size", width: 100 },
-                    { field: "color", headerName: "Color", width: 150 },
-                    { field: "fuel", headerName: "Fuel", width: 150 },
+                    { field: "year", headerName: "Year", width: 80 },
+                    { field: "price", headerName: "Price (USD)", width: 120 },
+                    { field: "status", headerName: "Status", width: 120 },
                     {
                         field: "actions",
                         headerName: "Actions",
@@ -96,10 +87,7 @@ export default function CarsPage() {
                                                 await CarsAPI.delete(
                                                     params.row.id,
                                                 );
-
-                                                setRefresh(
-                                                    (current) => !current,
-                                                );
+                                                refetch();
                                             } catch (_) {
                                                 alert(
                                                     "Can't delete Car! Maybe it has relations.",

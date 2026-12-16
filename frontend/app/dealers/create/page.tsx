@@ -32,12 +32,7 @@ export default function DealerCreatePage() {
 
     useEffect(() => {
         const loadManufacturers = async () => {
-            const response = await ManufacturersAPI.list(
-                undefined,
-                undefined,
-                undefined,
-                100,
-            );
+            const response = await ManufacturersAPI.list({ limit: 100 });
 
             setManufacturers(response.data);
             setManufacturerLoading(false);

@@ -23,12 +23,7 @@ export default function ManufacturersPage() {
 
     useEffect(() => {
         const fetchData = async () => {
-            const response = await ManufacturersAPI.list(
-                filters,
-                sort,
-                page,
-                limit,
-            );
+            const response = await ManufacturersAPI.list({ filters, sort, page, limit });
 
             setManufacturers(response.data);
             setTotal(response.total);
