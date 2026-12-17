@@ -17,9 +17,9 @@
 - **Disabled / Placeholder Text:** `#525760`
 - **Primary Accent:** `#5E6AD2` (muted indigo) or `#2563EB` — used strictly for primary CTAs, active tabs, and focus rings.
 - **Semantic Status Colors (low-saturation badges):**
-    - Success: `#10B981` (bg `rgba(16, 185, 129, 0.12)`)
-    - Warning: `#F59E0B` (bg `rgba(245, 158, 11, 0.12)`)
-    - Danger: `#EF4444` (bg `rgba(239, 68, 68, 0.12)`)
+  - Success: `#10B981` (bg `rgba(16, 185, 129, 0.12)`)
+  - Warning: `#F59E0B` (bg `rgba(245, 158, 11, 0.12)`)
+  - Danger: `#EF4444` (bg `rgba(239, 68, 68, 0.12)`)
 
 ## 3. Typography & Hierarchy
 
@@ -27,10 +27,10 @@
 - **Monospace Font:** `JetBrains Mono` or `Geist Mono` (mandatory for IDs, API keys, timestamps, logs, and code).
 - **Numbers:** Always apply `font-variant-numeric: tabular-nums` on tables, metrics, counters, and prices.
 - **Scale:**
-    - Page Title: `18px`–`20px`, `font-weight: 600`, tight tracking (`-0.01em`).
-    - Section Header: `13px`–`14px`, `font-weight: 500`, secondary color or uppercase micro-label (`11px`, `tracking: 0.05em`).
-    - Body / Table Cell: `13px`–`14px`, `line-height: 1.45`.
-    - Micro / Meta / Badges: `11px`–`12px`.
+  - Page Title: `18px`–`20px`, `font-weight: 600`, tight tracking (`-0.01em`).
+  - Section Header: `13px`–`14px`, `font-weight: 500`, secondary color or uppercase micro-label (`11px`, `tracking: 0.05em`).
+  - Body / Table Cell: `13px`–`14px`, `line-height: 1.45`.
+  - Micro / Meta / Badges: `11px`–`12px`.
 
 ## 4. Layout, Spacing & Geometry
 
@@ -43,9 +43,9 @@
 
 - **Buttons:** Compact height (`32px` standard, `28px` dense). Primary button has solid accent fill; secondary has `#1A1D23` fill + `1px` border; ghost has transparent background.
 - **Tables & Lists:**
-    - Row height: `36px`–`42px`.
-    - Subtle `1px` bottom divider between rows; full-row hover highlight (`#16181D`).
-    - Sticky table headers, inline filter bar at the top, right-aligned numeric columns.
+  - Row height: `36px`–`42px`.
+  - Subtle `1px` bottom divider between rows; full-row hover highlight (`#16181D`).
+  - Sticky table headers, inline filter bar at the top, right-aligned numeric columns.
 - **Inputs & Forms:** Height `32px`, `1px` border, clear focus ring (`2px` muted accent), inline validation messages.
 - **States:** Every data view must include a clean skeleton loader, an actionable empty state (icon + short explanation + 1 primary CTA), and a non-intrusive error banner.
 

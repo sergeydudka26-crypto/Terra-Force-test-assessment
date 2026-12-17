@@ -1,0 +1,3 @@
+- QUAL-1 [enforced] `npm run lint` exits 0: no errors, and no new warnings in files you touched. Run it and quote the result (CORE-6).
+- QUAL-12 [enforced] All files are formatted with Prettier. Check: `npm run format:check` exits 0.
+- QUAL-2 [convention] `eslint-disable` needs a same-line reason. Prefer fixing the code. Seen: the `react-hooks/exhaustive-deps` warning on the debounce effect in `DataGridHeader` was left in place.

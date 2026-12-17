@@ -1,79 +1,90 @@
-"use client";
+'use client';
 
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { useForm } from "react-hook-form";
-import { useRouter } from "next/navigation";
-import { CarsAPI } from "@/src/api/Cars";
-import { DealersAPI } from "@/src/api/Dealers";
-import { ManufacturersAPI } from "@/src/api/Manufacturers";
-import { CarInput } from "@/src/types/Car";
-import { FormTextField } from "@/src/components/Form/FormTextField";
-import { FormSelectField } from "@/src/components/Form/FormSelectField";
-import { Box, Button, Typography, Container, CircularProgress } from "@mui/material";
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { useForm } from 'react-hook-form';
+import { useRouter } from 'next/navigation';
+import { CarsAPI } from '@/src/api/Cars';
+import { DealersAPI } from '@/src/api/Dealers';
+import { ManufacturersAPI } from '@/src/api/Manufacturers';
+import { CarInput } from '@/src/types/Car';
+import { FormTextField } from '@/src/components/Form/FormTextField';
+import { FormSelectField } from '@/src/components/Form/FormSelectField';
+import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 export default function CarsCreatePage() {
-    const router = useRouter();
-    const queryClient = useQueryClient();
+  const router = useRouter();
+  const queryClient = useQueryClient();
 
-    const { data: manufacturersData, isLoading: isManufacturersLoading } = useQuery({
-        queryKey: ["manufacturers"],
-        queryFn: () => ManufacturersAPI.list({ limit: 100 }),
-    });
+  const { data: manufacturersData, isLoading: isManufacturersLoading } = useQuery({
+    queryKey: ['manufacturers'],
+    queryFn: () => ManufacturersAPI.list({ limit: 100 }),
+  });
 
-    const { data: dealersData, isLoading: isDealersLoading } = useQuery({
-        queryKey: ["dealers"],
-        queryFn: () => DealersAPI.list({ limit: 100 }),
-    });
+  const { data: dealersData, isLoading: isDealersLoading } = useQuery({
+    queryKey: ['dealers'],
+    queryFn: () => DealersAPI.list({ limit: 100 }),
+  });
 
-    const { control, handleSubmit } = useForm<CarInput>();
+  const { control, handleSubmit } = useForm<CarInput>();
 
-    const mutation = useMutation({
-        mutationFn: (values: CarInput) => CarsAPI.create(values),
-        onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["cars"] });
-            router.push("/cars");
-        },
-    });
+  const mutation = useMutation({
+    mutationFn: (values: CarInput) => CarsAPI.create(values),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['cars'] });
+      router.push('/cars');
+    },
+  });
 
-    if (isManufacturersLoading || isDealersLoading) {
-        return <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}><CircularProgress /></Box>;
-    }
-
+  if (isManufacturersLoading || isDealersLoading) {
     return (
-        <Container maxWidth="sm" sx={{ mt: 4 }}>
-            <Box sx={{ mb: 4, display: 'flex', alignItems: 'center' }}>
-                <Button onClick={() => router.back()} sx={{ color: '#8A8F98', mr: 2 }}>
-                    <ArrowBackIcon />
-                </Button>
-                <Typography variant="h5" sx={{ fontWeight: 600 }}>Create Car</Typography>
-            </Box>
-            <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
-                <FormTextField name="model" control={control} label="Model" required />
-                <FormTextField name="color" control={control} label="Color" required />
-                <FormTextField name="vin" control={control} label="VIN" required />
-                <FormTextField name="year" control={control} label="Year" type="number" required />
-                <FormTextField name="price" control={control} label="Price (USD)" type="number" required />
-                
-                <FormSelectField 
-                    name="manufacturer_id" 
-                    control={control} 
-                    label="Manufacturer" 
-                    options={manufacturersData?.data.map(m => ({ label: m.name, value: m.id })) ?? []} 
-                    required
-                />
-
-                <FormSelectField 
-                    name="dealer_id" 
-                    control={control} 
-                    label="Dealer" 
-                    options={dealersData?.data.map(d => ({ label: d.name, value: d.id })) ?? []} 
-                    required
-                />
-
-                <Button type="submit" variant="contained" sx={{ mt: 2, backgroundColor: '#5E6AD2', borderRadius: '6px' }}>Create</Button>
-            </form>
-        </Container>
+      <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
+        <CircularProgress />
+      </Box>
     );
-}
+  }
 
+  return (
+    <Container maxWidth="sm" sx={{ mt: 4 }}>
+      <Box sx={{ mb: 4, display: 'flex', alignItems: 'center' }}>
+        <Button onClick={() => router.back()} sx={{ color: '#8A8F98', mr: 2 }}>
+          <ArrowBackIcon />
+        </Button>
+        <Typography variant="h5" sx={{ fontWeight: 600 }}>
+          Create Car
+        </Typography>
+      </Box>
+      <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
+        <FormTextField name="model" control={control} label="Model" required />
+        <FormTextField name="color" control={control} label="Color" required />
+        <FormTextField name="vin" control={control} label="VIN" required />
+        <FormTextField name="year" control={control} label="Year" type="number" required />
+        <FormTextField name="price" control={control} label="Price (USD)" type="number" required />
+
+        <FormSelectField
+          name="manufacturer_id"
+          control={control}
+          label="Manufacturer"
+          options={manufacturersData?.data.map((m) => ({ label: m.name, value: m.id })) ?? []}
+          required
+        />
+
+        <FormSelectField
+          name="dealer_id"
+          control={control}
+          label="Dealer"
+          options={dealersData?.data.map((d) => ({ label: d.name, value: d.id })) ?? []}
+          required
+        />
+
+        <Button
+          type="submit"
+          variant="contained"
+          sx={{ mt: 2, backgroundColor: '#5E6AD2', borderRadius: '6px' }}
+        >
+          Create
+        </Button>
+      </form>
+    </Container>
+  );
+}

@@ -31,8 +31,10 @@ Run in `frontend/` and fix failures before finishing:
 
 1. `npm run lint`
 2. `npx tsc --noEmit`
-3. `npm run build`
-4. UI changes: verified in the running app (`npm run dev`) in light and dark mode, or state that you could not.
+3. `npm run format:check`
+4. `npm run test`
+5. `npm run build`
+6. UI changes: verified in the running app (`npm run dev`) in light and dark mode, or state that you could not.
 
 Next.js behaviour differs from older versions. Read the guides in `node_modules/next/dist/docs/`
 before using caching, routing or rendering APIs.

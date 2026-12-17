@@ -6,7 +6,9 @@
         "dev:frontend": "npm --prefix frontend run dev",
         "dev": "concurrently -k -n backend,frontend \"npm:dev:backend\" \"npm:dev:frontend\"",
         "db:migrate": "php backend/artisan migrate",
-        "db:seed": "php backend/artisan db:seed"
+        "db:seed": "php backend/artisan db:seed",
+        "backend-test": "php backend/vendor/bin/phpunit backend/tests",
+        "frontend-test": "npm --prefix frontend run test"
     },
     "devDependencies": {
         "concurrently": "^10.1.0"

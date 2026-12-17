@@ -15,5 +15,5 @@ export const API_CONFIG = {
     SALES_BY_MANUFACTURER: '/stats/sales-by-manufacturer',
     BEST_EMPLOYEE: '/stats/best-employee',
     BEST_DEALER: '/stats/best-dealer',
-  }
+  },
 } as const;
