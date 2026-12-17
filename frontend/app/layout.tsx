@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Sidebar from '@/src/components/Sidebar/Sidebar';
+import Navbar from '@/src/components/Navbar/Navbar';
 import { Providers } from '@/src/providers/Providers';
 import { AuthGuard } from '@/src/components/AuthGuard';
 import { Box } from '@mui/material';
@@ -32,13 +33,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               component="main"
               sx={{
                 flexGrow: 1,
-                p: 3,
-                backgroundColor: '#0B0C0E',
-                color: '#F4F5F6',
-                minHeight: '100vh',
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100vh',
+                overflow: 'hidden',
+                backgroundColor: 'background.default',
               }}
             >
-              {children}
+              <Navbar />
+              <Box sx={{ flexGrow: 1, overflowY: 'auto', p: 3, color: 'text.primary' }}>
+                {children}
+              </Box>
             </Box>
           </AuthGuard>
         </Providers>

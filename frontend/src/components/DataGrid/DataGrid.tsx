@@ -56,7 +56,7 @@ export function DataGrid<T>({
   getRowId,
 }: DataGridProps<T>) {
   return (
-    <div className="min-w-full overflow-x-auto px-4">
+    <div className="min-w-full overflow-x-auto">
       <TableContainer component={Paper}>
         <Table>
           <TableHead>

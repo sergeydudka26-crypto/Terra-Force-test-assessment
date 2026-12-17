@@ -85,6 +85,13 @@ export function DataGridHeader<T>({
             {column.filterable !== false && (
               <TextField
                 size="small"
+                sx={{
+                  '& .MuiInputBase-input': {
+                    fontSize: '13px',
+                    lineHeight: 1.2,
+                    padding: '4px 6px',
+                  },
+                }}
                 type={column.type || 'text'}
                 value={localFilters[column.field] || ''}
                 onChange={(e) => {

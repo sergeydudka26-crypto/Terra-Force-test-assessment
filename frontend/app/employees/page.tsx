@@ -9,7 +9,7 @@ import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { Employee } from '@/src/types/Employee';
 import { EmployeesAPI } from '@/src/api/Employees';
 import { Box, Typography, Container } from '@mui/material';
-import { CreateButton, EditButton, DeleteButton } from '@/src/components/ui/Buttons';
+import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
 
 export default function EmployeesPage() {
   const [employees, setEmployees] = useState<Employee[]>([]);
@@ -34,7 +34,7 @@ export default function EmployeesPage() {
   }, [filters, page, limit, sort, refresh]);
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 4 }}>
+    <Container maxWidth="lg">
       <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="h4" sx={{ fontWeight: 600 }}>
           Employees
@@ -75,8 +75,8 @@ export default function EmployeesPage() {
             filterable: false,
             renderCell: (params) => (
               <Box sx={{ display: 'flex', gap: 1 }}>
-                <EditButton onClick={() => router.push(`/employees/${params.row.id}`)} />
-                <DeleteButton
+                <EditIconButton onClick={() => router.push(`/employees/${params.row.id}`)} />
+                <DeleteIconButton
                   onClick={async () => {
                     if (confirm('Delete this employee?')) {
                       await EmployeesAPI.delete(params.row.id);

@@ -56,3 +56,5 @@
 - NO nested cards inside cards (use dividers or subtle background shifts instead).
 - NO oversized hero banners, decorative 3D illustrations, or generic marketing fluff inside the app workspace.
 - NO rounded pill buttons (`border-radius: 999px`) for standard form actions.
+
+- UI-8 [convention] Always use `theme` palette tokens for all colors. No hardcoded hex or raw pixel values outside theme tokens.

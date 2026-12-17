@@ -9,7 +9,7 @@ import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { User } from '@/src/types/User';
 import { UsersAPI } from '@/src/api/Users';
 import { Box, Typography, Container } from '@mui/material';
-import { CreateButton, EditButton, DeleteButton } from '@/src/components/ui/Buttons';
+import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
 
 export default function UsersPage() {
   const [users, setUsers] = useState<User[]>([]);
@@ -34,7 +34,7 @@ export default function UsersPage() {
   }, [filters, page, limit, sort, refresh]);
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 4 }}>
+    <Container maxWidth="lg">
       <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="h4" sx={{ fontWeight: 600 }}>
           Users
@@ -73,8 +73,8 @@ export default function UsersPage() {
             filterable: false,
             renderCell: (params) => (
               <Box sx={{ display: 'flex', gap: 1 }}>
-                <EditButton onClick={() => router.push(`/users/${params.row.id}`)} />
-                <DeleteButton
+                <EditIconButton onClick={() => router.push(`/users/${params.row.id}`)} />
+                <DeleteIconButton
                   onClick={async () => {
                     if (confirm('Delete this user?')) {
                       await UsersAPI.delete(params.row.id);

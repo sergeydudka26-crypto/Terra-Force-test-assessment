@@ -1,5 +1,7 @@
-import { Button } from '@mui/material';
+import { Button, IconButton } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
+import EditIcon from '@mui/icons-material/Edit';
+import DeleteIcon from '@mui/icons-material/Delete';
 import Link from 'next/link';
 import React from 'react';
 
@@ -9,32 +11,30 @@ export const CreateButton = ({ href, children }: { href: string; children: React
     href={href}
     variant="contained"
     startIcon={<AddIcon />}
-    sx={{ backgroundColor: '#5E6AD2', borderRadius: '6px' }}
+    sx={{ backgroundColor: 'primary.main', borderRadius: '6px' }}
   >
     {children}
   </Button>
 );
 
-export const EditButton = ({
-  onClick,
-  children = 'Edit',
-}: {
-  onClick: () => void;
-  children?: React.ReactNode;
-}) => (
-  <Button variant="outlined" size="small" onClick={onClick}>
-    {children}
-  </Button>
+export const EditIconButton = ({ onClick }: { onClick: () => void }) => (
+  <IconButton
+    onClick={onClick}
+    color="primary"
+    size="small"
+    sx={{ border: '1px solid', borderColor: 'divider', borderRadius: '6px' }}
+  >
+    <EditIcon fontSize="small" />
+  </IconButton>
 );
 
-export const DeleteButton = ({
-  onClick,
-  children = 'Delete',
-}: {
-  onClick: () => void;
-  children?: React.ReactNode;
-}) => (
-  <Button variant="outlined" color="error" size="small" onClick={onClick}>
-    {children}
-  </Button>
+export const DeleteIconButton = ({ onClick }: { onClick: () => void }) => (
+  <IconButton
+    onClick={onClick}
+    color="error"
+    size="small"
+    sx={{ border: '1px solid', borderColor: 'divider', borderRadius: '6px' }}
+  >
+    <DeleteIcon fontSize="small" />
+  </IconButton>
 );

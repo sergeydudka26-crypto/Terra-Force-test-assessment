@@ -9,7 +9,7 @@ import usePage from '@/src/components/DataGrid/hooks/usePage';
 import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { DealersAPI } from '@/src/api/Dealers';
 import { Box, Typography, Container } from '@mui/material';
-import { CreateButton, EditButton, DeleteButton } from '@/src/components/ui/Buttons';
+import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
 
 export default function DealersPage() {
   const [dealers, setDealers] = useState<Dealer[]>([]);
@@ -34,7 +34,7 @@ export default function DealersPage() {
   }, [filters, page, limit, sort, refresh]);
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 4 }}>
+    <Container maxWidth="lg">
       <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
         <Typography variant="h4" sx={{ fontWeight: 600 }}>
           Dealers Page
@@ -86,8 +86,8 @@ export default function DealersPage() {
             filterable: false,
             renderCell: (params) => (
               <Box sx={{ display: 'flex', gap: 1 }}>
-                <EditButton onClick={() => router.push(`/dealers/${params.row.id}`)} />
-                <DeleteButton
+                <EditIconButton onClick={() => router.push(`/dealers/${params.row.id}`)} />
+                <DeleteIconButton
                   onClick={async () => {
                     if (confirm('Delete this dealer?')) {
                       await DealersAPI.delete(params.row.id);
