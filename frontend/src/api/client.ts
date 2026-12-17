@@ -24,7 +24,8 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
         let body;
         try {
             body = await res.json();
-        } catch (_) {
+        } catch (error) {
+            console.error(error);
             body = { message: "Unknown error" };
         }
         throw new ApiError(res.status, body.message, body.errors);

@@ -1,7 +1,7 @@
-import { TextField, TextFieldProps, FormControl, FormHelperText } from "@mui/material";
+import { TextField, TextFieldProps, FormControl } from "@mui/material";
 import { useController, UseControllerProps, FieldValues } from "react-hook-form";
 
-export function FormTextField<T extends FieldValues>(props: UseControllerProps<T> & Omit<TextFieldProps, 'defaultValue'> & { defaultValue?: any }) {
+export function FormTextField<T extends FieldValues>(props: UseControllerProps<T> & Omit<TextFieldProps, 'defaultValue'> & { defaultValue?: unknown }) {
     const { name, control, rules, shouldUnregister, defaultValue, ...textFieldProps } = props;
     const { field, fieldState: { error } } = useController({ name, control, rules, shouldUnregister, defaultValue });
 

@@ -3,6 +3,7 @@ import { useController, UseControllerProps, FieldValues } from "react-hook-form"
 
 interface FormSelectFieldProps<T extends FieldValues> extends Omit<UseControllerProps<T>, 'defaultValue'>, Omit<TextFieldProps, 'name' | 'defaultValue'> {
     options: { label: string; value: string | number }[];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any -- Required by react-hook-form defaultValue
     defaultValue?: any;
 }
 

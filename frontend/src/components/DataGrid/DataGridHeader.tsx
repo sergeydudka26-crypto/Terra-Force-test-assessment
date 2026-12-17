@@ -43,7 +43,7 @@ export function DataGridHeader<T>({
             }
         }, 500);
         return () => clearTimeout(handler);
-    }, [localFilters, onFilterChange]);
+    }, [localFilters, prevFilters, onFilterChange]);
 
     const handleFilterChange = (field: string, value: string) => {
         setLocalFilters((prev) => ({ ...prev, [field]: value }));

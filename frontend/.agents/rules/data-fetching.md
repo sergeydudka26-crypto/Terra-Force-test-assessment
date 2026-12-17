@@ -2,7 +2,7 @@
 
 ## Server state
 
-- DATA-1 [target] Server state uses TanStack Query (`@tanstack/react-query`, not installed yet; adding it is pre-approved). The provider is a client `Providers` component rendered from `app/layout.tsx`.
+- DATA-1 [target] Server state uses TanStack Query (`@tanstack/react-query`, installed; the provider is the client `Providers` component rendered from `app/layout.tsx`). It is [target] because the dealers, manufacturers, employees and users lists still fetch in `useEffect`.
 - DATA-2 [target] Query keys come from one key factory per resource (`carKeys.list(params)`, `carKeys.detail(id)`). No inline key arrays.
 - DATA-3 [target] Every mutation invalidates the queries it affects: the resource's list and detail, plus related resources (deleting or editing a manufacturer also invalidates dealer lists and options). A screen must never need a manual reload to show its own change.
 - DATA-4 [convention] No data fetching in `useEffect` plus `useState`. Use queries.
