@@ -10,6 +10,12 @@ interface DataGridHeaderProps<T> {
     onSortChange: (sort: Record<string, "asc" | "desc">) => void;
 }
 
+function shallowEqual(a: Record<string, string>, b: Record<string, string>) {
+    const aKeys = Object.keys(a);
+    const bKeys = Object.keys(b);
+    return aKeys.length === bKeys.length && aKeys.every((k) => a[k] === b[k]);
+}
+
 export function DataGridHeader<T>({
     columns,
     filters,
@@ -17,7 +23,10 @@ export function DataGridHeader<T>({
     onFilterChange,
     onSortChange,
 }: DataGridHeaderProps<T>) {
-    const [localFilters, setLocalFilters] = useState<Record<string, string>>(filters);
+    const [prevFilters, setPrevFilters] =
+        useState<Record<string, string>>(filters);
+    const [localFilters, setLocalFilters] =
+        useState<Record<string, string>>(filters);
 
     useEffect(() => {
         const handler = setTimeout(() => {
@@ -27,7 +36,11 @@ export function DataGridHeader<T>({
                     cleaned[key] = val;
                 }
             }
-            onFilterChange(cleaned);
+
+            if (!shallowEqual(prevFilters, cleaned)) {
+                setPrevFilters(cleaned);
+                onFilterChange(cleaned);
+            }
         }, 500);
         return () => clearTimeout(handler);
     }, [localFilters, onFilterChange]);
@@ -76,14 +89,15 @@ export function DataGridHeader<T>({
                                 size="small"
                                 type={column.type || "text"}
                                 value={localFilters[column.field] || ""}
-                                onChange={(e) =>
-                                    handleFilterChange(column.field, e.target.value)
-                                }
+                                onChange={(e) => {
+                                    handleFilterChange(
+                                        column.field,
+                                        e.target.value,
+                                    );
+                                }}
                                 placeholder={`Filter by ${column.headerName}`}
-                                slotProps={{
-                                    htmlInput: {
-                                        "aria-label": `Filter by ${column.headerName}`,
-                                    },
+                                inputProps={{
+                                    "aria-label": `Filter by ${column.headerName}`,
                                 }}
                             />
                         )}
@@ -93,4 +107,3 @@ export function DataGridHeader<T>({
         </>
     );
 }
-

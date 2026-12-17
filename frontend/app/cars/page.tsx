@@ -1,19 +1,16 @@
 "use client";
 
 import { CarsAPI } from "@/src/api/Cars";
-import { Car } from "@/src/types/Car";
 import { useRouter } from "next/navigation";
 import { DataGrid } from "@/src/components/DataGrid/DataGrid";
 import { useQuery } from "@tanstack/react-query";
 import useFilters from "@/src/components/DataGrid/hooks/useFilters";
 import usePage from "@/src/components/DataGrid/hooks/usePage";
 import useSort from "@/src/components/DataGrid/hooks/useSort";
-import Link from "next/link";
-import { useState } from "react";
+import { Box, Typography, Container } from "@mui/material";
+import { CreateButton, EditButton, DeleteButton } from "@/src/components/ui/Buttons";
 
 export default function CarsPage() {
-    const [refresh, setRefresh] = useState(false);
-
     const { filters, setAllFilters } = useFilters();
     const { page, limit, setPageAndLimit, resetPage } = usePage();
     const { sort, setAllSort } = useSort();
@@ -21,21 +18,17 @@ export default function CarsPage() {
     const router = useRouter();
 
     const { data, refetch } = useQuery({
-        queryKey: ["cars", { filters, page, limit, sort, refresh }],
+        queryKey: ["cars", { filters, page, limit, sort }],
         queryFn: () => CarsAPI.list({ filters, sort, page, limit }),
+        staleTime: 5000,
     });
 
     return (
-        <div className="flex flex-col items-center min-h-screen py-2 min-w-full">
-            <div className="flex justify-between items-center min-w-full px-4 mb-8">
-                <h1 className="text-4xl font-bold">Cars Page</h1>
-                <Link
-                    href={"/cars/create"}
-                    className="bg-green-800 text-white px-4 py-2 rounded"
-                >
-                    Create
-                </Link>
-            </div>
+        <Container maxWidth="lg" sx={{ mt: 4 }}>
+            <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Typography variant="h4" sx={{ fontWeight: 600 }}>Cars Page</Typography>
+                <CreateButton href="/cars/create">Create</CreateButton>
+            </Box>
 
             <DataGrid
                 rows={data?.data ?? []}
@@ -81,40 +74,26 @@ export default function CarsPage() {
                         sortable: false,
                         filterable: false,
                         renderCell: (params) => (
-                            <div className="flex space-x-2">
-                                <button
-                                    className="bg-blue-500 text-white px-4 rounded"
-                                    onClick={() =>
-                                        router.push(`/cars/${params.row.id}`)
-                                    }
-                                >
-                                    Edit
-                                </button>
-
-                                <button
-                                    className="bg-red-500 text-white px-4 rounded"
+                            <Box sx={{ display: 'flex', gap: 1 }}>
+                                <EditButton onClick={() => router.push(`/cars/${params.row.id}`)} />
+                                <DeleteButton
                                     onClick={async () => {
                                         if (confirm("Delete this Car?")) {
                                             try {
-                                                await CarsAPI.delete(
-                                                    params.row.id,
-                                                );
+                                                await CarsAPI.delete(params.row.id);
                                                 refetch();
-                                            } catch (_) {
-                                                alert(
-                                                    "Can't delete Car! Maybe it has relations.",
-                                                );
+                                            } catch (_err) {
+                                                alert("Can't delete Car! Maybe it has relations.");
                                             }
                                         }
                                     }}
-                                >
-                                    Delete
-                                </button>
-                            </div>
+                                />
+                            </Box>
                         ),
                     },
                 ]}
             />
-        </div>
+        </Container>
     );
 }
+

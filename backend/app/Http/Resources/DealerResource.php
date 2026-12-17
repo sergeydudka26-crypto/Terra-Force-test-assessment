@@ -17,6 +17,10 @@ class DealerResource extends JsonResource
         return [
             'id' => $this->resource->id,
             'name' => $this->resource->name,
+            'city' => $this->resource->city,
+            'country' => $this->resource->country,
+            'cars_count' => $this->resource->cars_count ?? 0,
+            'employees_count' => $this->resource->employees_count ?? 0,
         ];
     }
 }

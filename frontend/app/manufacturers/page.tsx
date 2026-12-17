@@ -8,7 +8,8 @@ import usePage from "@/src/components/DataGrid/hooks/usePage";
 import useSort from "@/src/components/DataGrid/hooks/useSort";
 import { Manufacturer } from "@/src/types/Manufacturer";
 import { ManufacturersAPI } from "@/src/api/Manufacturers";
-import Link from "next/link";
+import { Box, Typography, Container } from "@mui/material";
+import { CreateButton, EditButton, DeleteButton } from "@/src/components/ui/Buttons";
 
 export default function ManufacturersPage() {
     const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
@@ -33,16 +34,11 @@ export default function ManufacturersPage() {
     }, [filters, page, limit, sort, refresh]);
 
     return (
-        <div className="flex flex-col items-center min-h-screen py-2">
-            <div className="flex justify-between items-center min-w-full px-4 mb-8">
-                <h1 className="text-4xl font-bold">Manufacturers Page</h1>
-                <Link
-                    href={"/manufacturers/create"}
-                    className="bg-green-800 text-white px-4 py-2 rounded"
-                >
-                    Create
-                </Link>
-            </div>
+        <Container maxWidth="lg" sx={{ mt: 4 }}>
+            <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <Typography variant="h4" sx={{ fontWeight: 600 }}>Manufacturers Page</Typography>
+                <CreateButton href="/manufacturers/create">Create</CreateButton>
+            </Box>
 
             <DataGrid
                 rows={manufacturers}
@@ -86,40 +82,23 @@ export default function ManufacturersPage() {
                         sortable: false,
                         filterable: false,
                         renderCell: (params) => (
-                            <div className="flex space-x-2">
-                                <button
-                                    className="bg-blue-500 text-white px-4 rounded"
-                                    onClick={() =>
-                                        router.push(
-                                            `/manufacturers/${params.row.id}`,
-                                        )
-                                    }
-                                >
-                                    Edit
-                                </button>
-
-                                <button
-                                    className="bg-red-500 text-white px-4 rounded"
+                            <Box sx={{ display: 'flex', gap: 1 }}>
+                                <EditButton onClick={() => router.push(`/manufacturers/${params.row.id}`)} />
+                                <DeleteButton
                                     onClick={async () => {
-                                        if (
-                                            confirm("Delete this manufacturer?")
-                                        ) {
-                                            await ManufacturersAPI.delete(
-                                                params.row.id,
-                                            );
-
+                                        if (confirm("Delete this manufacturer?")) {
+                                            await ManufacturersAPI.delete(params.row.id);
                                             setRefresh((current) => !current);
                                         }
                                     }}
-                                >
-                                    Delete
-                                </button>
-                            </div>
+                                />
+                            </Box>
                         ),
                     },
                 ]}
             />
-        </div>
+        </Container>
     );
 }
+
 

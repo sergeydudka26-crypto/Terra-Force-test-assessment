@@ -7,7 +7,7 @@ Car inventory app: Laravel 13 REST API (`backend/`) + Next.js 16 frontend (`fron
 A task is NOT complete until every applicable item passes. Report the result of each.
 
 - Backend changed: Pint, PHPStan, PHPUnit (commands in `.agents/rules/commands.md`).
-- Frontend changed: lint, typecheck, build.
+- Frontend changed: lint, `npx tsc --noEmit` (typecheck), build.
 - New or changed behaviour has tests (backend) or is verified in the running app (frontend UI).
 - No unrelated files modified.
 - If something could not be run, say so explicitly. Never claim a check passed without running it.

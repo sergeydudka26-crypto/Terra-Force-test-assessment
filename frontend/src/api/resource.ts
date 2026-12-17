@@ -19,3 +19,4 @@ export function createResource<T, TInput>(path: string) {
         delete: (id: number) => request<void>(`${path}/${id}`, { method: "DELETE" }),
     };
 }
+

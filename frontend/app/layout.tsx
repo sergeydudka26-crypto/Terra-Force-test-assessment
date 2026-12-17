@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/src/components/Navbar/Navbar";
+import Sidebar from "@/src/components/Sidebar/Sidebar";
 import { Providers } from "@/src/providers/Providers";
 import { AuthGuard } from "@/src/components/AuthGuard";
+import { Box } from "@mui/material";
 
 const geistSans = Geist({
     variable: "--font-geist-sans",
@@ -26,11 +27,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             lang="en"
             className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
         >
-            <body className="min-h-full flex flex-col justify-start">
+            <body className="min-h-full flex">
                 <Providers>
                     <AuthGuard>
-                        <Navbar />
-                        {children}
+                        <Sidebar />
+                        <Box component="main" sx={{ flexGrow: 1, p: 3, backgroundColor: '#0B0C0E', color: '#F4F5F6', minHeight: '100vh' }}>
+                            {children}
+                        </Box>
                     </AuthGuard>
                 </Providers>
             </body>

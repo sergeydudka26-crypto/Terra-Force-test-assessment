@@ -31,4 +31,3 @@ export default function useSort() {
 
     return { sort, toggleSort, setAllSort, resetSort };
 }
-

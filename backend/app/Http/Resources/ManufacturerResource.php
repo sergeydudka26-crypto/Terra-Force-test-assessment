@@ -17,6 +17,9 @@ class ManufacturerResource extends JsonResource
         return [
             'id' => $this->resource->id,
             'name' => $this->resource->name,
+            'country' => $this->resource->country,
+            'cars_count' => $this->resource->cars_count ?? 0,
+            'dealers_count' => $this->resource->dealers_count ?? 0,
         ];
     }
 }

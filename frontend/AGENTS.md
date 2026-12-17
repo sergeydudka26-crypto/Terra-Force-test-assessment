@@ -13,6 +13,7 @@ Before changing anything under `frontend/`, read:
 - `.agents/rules/forms.md`
 - `.agents/rules/ui.md`
 - `.agents/rules/testing.md`
+- `.agents/rules/design.md`
 
 ## Resource contract
 

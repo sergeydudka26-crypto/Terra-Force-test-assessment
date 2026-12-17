@@ -1,139 +1,75 @@
 "use client";
 
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useForm } from "react-hook-form";
+import { useRouter, useParams } from "next/navigation";
 import { DealersAPI } from "@/src/api/Dealers";
 import { ManufacturersAPI } from "@/src/api/Manufacturers";
-import Loading from "@/src/components/Loading";
 import { DealerInput } from "@/src/types/Dealer";
-import { Manufacturer } from "@/src/types/Manufacturer";
-import { useParams, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
-import { useForm } from "react-hook-form";
+import { FormTextField } from "@/src/components/Form/FormTextField";
+import { FormMultiSelectField } from "@/src/components/Form/FormMultiSelectField";
+import { Box, Button, Typography, Container, CircularProgress } from "@mui/material";
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 
 export default function DealersEditPage() {
-    const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
-    const [loading, setLoading] = useState(true);
-    const [manufacturerLoading, setManufacturerLoading] = useState(true);
-
     const params = useParams<{ id: string }>();
     const router = useRouter();
+    const queryClient = useQueryClient();
+    const id = Number(params.id);
 
-    const { register, handleSubmit, reset } = useForm<DealerInput>({
-        defaultValues: {
-            name: "",
-            city: "",
-            country: "",
-            employees_count: 0,
-            manufacturer_id: [],
+    const { data: dealer, isLoading: isDealerLoading } = useQuery({
+        queryKey: ["dealers", id],
+        queryFn: () => DealersAPI.get(id),
+    });
+
+    const { data: manufacturersData, isLoading: manufacturerLoading } = useQuery({
+        queryKey: ["manufacturers"],
+        queryFn: () => ManufacturersAPI.list({ limit: 100 }),
+    });
+
+    const { control, handleSubmit } = useForm<DealerInput>({
+        values: dealer ? {
+            ...dealer,
+            manufacturer_id: dealer.manufacturers.map((m) => String(m.id)),
+        } : undefined
+    });
+
+    const mutation = useMutation({
+        mutationFn: (values: DealerInput) => DealersAPI.update(id, values),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["dealers"] });
+            router.back();
         },
     });
 
-    useEffect(() => {
-        const load = async () => {
-            const dealer = await DealersAPI.get(Number(params.id));
-
-            reset({
-                name: dealer.name,
-                country: dealer.country,
-                city: dealer.city,
-                employees_count: dealer.employees_count,
-                manufacturer_id: dealer.manufacturers.map((manufacturer) =>
-                    String(manufacturer.id),
-                ),
-            });
-
-            setLoading(false);
-        };
-
-        load();
-    }, [params.id, reset]);
-
-    const onSubmit = async (values: DealerInput) => {
-        await DealersAPI.update(Number(params.id), values);
-        router.back();
-    };
-
-    useEffect(() => {
-        const loadManufacturers = async () => {
-            const response = await ManufacturersAPI.list({ limit: 100 });
-
-            setManufacturers(response.data);
-            setManufacturerLoading(false);
-        };
-
-        loadManufacturers();
-    }, []);
-
-    if (loading || manufacturerLoading) {
-        return <Loading />;
+    if (isDealerLoading || manufacturerLoading) {
+        return <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}><CircularProgress /></Box>;
     }
 
     return (
-        <div className="flex flex-col items-center justify-center min-h-screen py-2">
-            <h1 className="text-4xl font-bold">Edit Dealer</h1>
-            <form
-                onSubmit={handleSubmit(onSubmit)}
-                className="flex flex-col space-y-4 mt-4"
-            >
-                <label className="flex gap-4 items-center">
-                    <span>Name:</span>
-                    <input {...register("name", { required: true })} />
-                </label>
+        <Container maxWidth="sm" sx={{ mt: 4 }}>
+            <Box sx={{ mb: 4, display: 'flex', alignItems: 'center' }}>
+                <Button onClick={() => router.back()} sx={{ color: '#8A8F98', mr: 2 }}>
+                    <ArrowBackIcon />
+                </Button>
+                <Typography variant="h5" sx={{ fontWeight: 600 }}>Edit Dealer</Typography>
+            </Box>
+            <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
+                <FormTextField name="name" control={control} label="Name" required />
+                <FormTextField name="city" control={control} label="City" required />
+                <FormTextField name="country" control={control} label="Country" required />
+                
+                <FormMultiSelectField 
+                    name="manufacturer_id" 
+                    control={control} 
+                    label="Manufacturers" 
+                    options={manufacturersData?.data.map(m => ({ label: m.name, value: m.id })) ?? []} 
+                    required
+                />
 
-                <label className="flex gap-4 items-center">
-                    <span>Country:</span>
-                    <input {...register("country", { required: true })} />
-                </label>
-
-                <label className="flex gap-4 items-center">
-                    <span>City:</span>
-                    <input {...register("city", { required: true })} />
-                </label>
-
-                <label className="flex gap-4 items-center">
-                    <span>Employees count:</span>
-                    <input
-                        {...register("employees_count", {
-                            required: true,
-                            valueAsNumber: true,
-                        })}
-                    />
-                </label>
-
-                <label className="flex gap-4 items-center">
-                    <span>Manufacturers:</span>
-                    <select
-                        multiple={true}
-                        {...register("manufacturer_id", { required: true })}
-                    >
-                        {manufacturers.map((manufacturer) => (
-                            <option
-                                className="checked:text-blue-400 checked:bg-transparent selection:text-blue-600"
-                                key={manufacturer.id}
-                                value={manufacturer.id}
-                            >
-                                {manufacturer.name}
-                            </option>
-                        ))}
-                    </select>
-                </label>
-
-                <div className="flex space-x-4 justify-between">
-                    <button
-                        type="submit"
-                        className="bg-blue-500 text-white py-2 px-4 rounded"
-                    >
-                        Save
-                    </button>
-
-                    <button
-                        type="button"
-                        className="bg-red-500 text-white py-2 px-4 rounded"
-                        onClick={() => router.push("/dealers")}
-                    >
-                        Cancel
-                    </button>
-                </div>
+                <Button type="submit" variant="contained" sx={{ mt: 2, backgroundColor: '#5E6AD2', borderRadius: '6px' }}>Save</Button>
             </form>
-        </div>
+        </Container>
     );
 }
+

@@ -71,33 +71,44 @@ export function DataGrid<T>({
                     <TableBody>
                         {loading ? (
                             <TableRow>
-                                <TableCell colSpan={columns.length} align="center">
+                                <TableCell
+                                    colSpan={columns.length}
+                                    align="center"
+                                >
                                     <CircularProgress />
                                 </TableCell>
                             </TableRow>
                         ) : rows.length === 0 ? (
                             <TableRow>
-                                <TableCell colSpan={columns.length} align="center">
+                                <TableCell
+                                    colSpan={columns.length}
+                                    align="center"
+                                >
                                     <Typography>No rows</Typography>
                                 </TableCell>
                             </TableRow>
                         ) : (
                             rows.map((row) => (
                                 <TableRow key={getRowId(row)}>
-                                    {columns.map((column) => (
-                                        <TableCell key={column.field}>
-                                            {column.renderCell
-                                                ? column.renderCell({ row })
-                                                : column.valueGetter
-                                                ? column.valueGetter(
-                                                      (row as Record<string, unknown>)[
-                                                          column.field
-                                                      ],
-                                                      row
-                                                  )
-                                                : (row as Record<string, unknown>)[column.field]}
-                                        </TableCell>
-                                    ))}
+                                    {columns.map((column) => {
+                                        const value = (
+                                            row as Record<string, unknown>
+                                        )[column.field];
+                                        return (
+                                            <TableCell key={column.field}>
+                                                {column.renderCell
+                                                    ? column.renderCell({ row })
+                                                    : column.valueGetter
+                                                      ? String(
+                                                            column.valueGetter(
+                                                                value,
+                                                                row,
+                                                            ) ?? "",
+                                                        )
+                                                      : String(value ?? "")}
+                                            </TableCell>
+                                        );
+                                    })}
                                 </TableRow>
                             ))
                         )}
@@ -113,4 +124,3 @@ export function DataGrid<T>({
         </div>
     );
 }
-
