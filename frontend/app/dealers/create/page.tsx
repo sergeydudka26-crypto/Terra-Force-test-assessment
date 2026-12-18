@@ -69,11 +69,7 @@ export default function DealerCreatePage() {
           required
         />
 
-        <Button
-          type="submit"
-          variant="contained"
-          className="mt-2 bg-[#5E6AD2] rounded-[6px]"
-        >
+        <Button type="submit" variant="contained" className="mt-2 bg-[#5E6AD2] rounded-[6px]">
           Create
         </Button>
       </form>

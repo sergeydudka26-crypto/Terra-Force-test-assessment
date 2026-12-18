@@ -66,7 +66,13 @@ export default function EmployeesPage() {
           { field: 'first_name', headerName: 'First Name', width: 150 },
           { field: 'last_name', headerName: 'Last Name', width: 150 },
           { field: 'email', headerName: 'Email', width: 200 },
-          { field: 'position', headerName: 'Position', width: 150 },
+          {
+            field: 'dealer',
+            headerName: 'Dealer',
+            width: 150,
+            valueGetter: (_, row) => row.dealer?.name ?? '',
+          },
+          { field: 'status', headerName: 'Status', width: 150 },
           {
             field: 'actions',
             headerName: 'Actions',

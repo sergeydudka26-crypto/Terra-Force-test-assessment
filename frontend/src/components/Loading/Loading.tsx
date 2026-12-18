@@ -1,7 +1,9 @@
-import styles from './Loading.module.css';
+import { Box, CircularProgress } from '@mui/material';
 
 export const Loading = () => (
-  <div className={styles.loader} role="status" aria-label="Loading"></div>
+  <Box className="flex h-full w-full items-center justify-center">
+    <CircularProgress />
+  </Box>
 );
 
 export default Loading;

@@ -1,3 +1,5 @@
+import { Dealer } from './Dealer';
+
 export type Employee = {
   id: number;
   first_name: string;
@@ -7,6 +9,7 @@ export type Employee = {
   status: string;
   salary: number;
   dealer_id: number;
+  dealer?: Dealer;
   department: string;
   position: string;
   hire_date: string;

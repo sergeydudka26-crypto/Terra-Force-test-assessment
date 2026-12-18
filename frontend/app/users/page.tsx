@@ -65,6 +65,9 @@ export default function UsersPage() {
           { field: 'id', headerName: 'ID', width: 50 },
           { field: 'name', headerName: 'Name', width: 200 },
           { field: 'email', headerName: 'Email', width: 200 },
+          { field: 'employee_id', headerName: 'Employee ID', width: 120 },
+          { field: 'created_at', headerName: 'Created At', width: 150 },
+          { field: 'updated_at', headerName: 'Updated At', width: 150 },
           {
             field: 'actions',
             headerName: 'Actions',

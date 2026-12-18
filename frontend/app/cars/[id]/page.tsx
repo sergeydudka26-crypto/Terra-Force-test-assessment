@@ -18,10 +18,12 @@ export default function CarsEditPage() {
   const queryClient = useQueryClient();
   const id = Number(params.id);
 
-  const { data: car, isLoading: isCarLoading } = useQuery({
+  const { data: carResponse, isLoading: isCarLoading } = useQuery({
     queryKey: ['cars', id],
     queryFn: () => CarsAPI.get(id),
   });
+
+  const car = (carResponse as any)?.data;
 
   const { data: manufacturersData, isLoading: isManufacturersLoading } = useQuery({
     queryKey: ['manufacturers'],
@@ -36,8 +38,8 @@ export default function CarsEditPage() {
   const { control, handleSubmit } = useForm<CarInput>({
     values: car
       ? {
-          manufacturer_id: car.manufacturer_id,
-          dealer_id: car.dealer_id,
+          manufacturer_id: car.manufacturer?.id ?? '',
+          dealer_id: car.dealer?.id ?? '',
           model: car.model,
           color: car.color,
           vin: car.vin,
