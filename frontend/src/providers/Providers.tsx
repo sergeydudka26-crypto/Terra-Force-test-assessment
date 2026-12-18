@@ -8,7 +8,7 @@ import { getTheme } from '../theme';
 
 export const ThemeContext = createContext({
   mode: 'system' as 'light' | 'dark' | 'system',
-  setMode: (mode: 'light' | 'dark' | 'system') => {},
+  setMode: () => {},
 });
 
 export function Providers({ children }: { children: React.ReactNode }) {

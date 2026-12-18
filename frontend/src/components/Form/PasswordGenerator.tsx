@@ -1,5 +1,4 @@
-import { Box, Button, TextField, LinearProgress, Typography } from '@mui/material';
-import { useState } from 'react';
+import { Box, Button, LinearProgress, Typography } from '@mui/material';
 
 export const PasswordGenerator = ({ onGenerate }: { onGenerate: (password: string) => void }) => {
   const generate = () => {
@@ -19,10 +18,10 @@ export const PasswordGenerator = ({ onGenerate }: { onGenerate: (password: strin
 
 export const PasswordStrength = ({ password }: { password: string }) => {
   const strength = password.length > 8 ? 100 : password.length > 4 ? 50 : 0;
-  const color = strength === 100 ? 'success' : strength === 50 ? 'warning' : 'error';
+  const color: 'success' | 'warning' | 'error' = strength === 100 ? 'success' : strength === 50 ? 'warning' : 'error';
   return (
     <Box sx={{ mt: 1 }}>
-      <LinearProgress variant="determinate" value={strength} color={color as any} />
+      <LinearProgress variant="determinate" value={strength} color={color} />
       <Typography variant="caption">Strength</Typography>
     </Box>
   );

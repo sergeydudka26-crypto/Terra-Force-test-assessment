@@ -84,8 +84,7 @@ export default function CarsPage() {
                       try {
                         await CarsAPI.delete(params.row.id);
                         refetch();
-                      } catch (error) {
-                        console.error(error);
+                      } catch {
                         alert("Can't delete Car! Maybe it has relations.");
                       }
                     }

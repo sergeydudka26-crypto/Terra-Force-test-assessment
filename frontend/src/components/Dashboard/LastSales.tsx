@@ -1,11 +1,12 @@
 import { Table, TableHead, TableBody, TableRow, TableCell, Box } from '@mui/material';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import { SalesAPI } from '@/src/api/Sales';
+import { Sale } from '@/src/types/Sale';
 
 export const LastSales = () => {
   const { data } = useSuspenseQuery({
     queryKey: ['last_sales'],
-    queryFn: () => SalesAPI.list({ limit: 5, sort: { sold_at: 'desc' } as any }),
+    queryFn: () => SalesAPI.list({ limit: 5, sort: { sold_at: 'desc' } }),
   });
 
   return (
@@ -20,7 +21,7 @@ export const LastSales = () => {
           </TableRow>
         </TableHead>
         <TableBody>
-          {data?.data.map((sale: any) => (
+          {data?.data.map((sale: Sale) => (
             <TableRow key={sale.id}>
               <TableCell>{sale.id}</TableCell>
               <TableCell>{`${sale.employee.first_name} ${sale.employee.last_name}`}</TableCell>
