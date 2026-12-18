@@ -3,3 +3,5 @@
 @.agents/rules/validation.md
 @.agents/rules/database.md
 @.agents/rules/testing.md
+@.agents/rules/api-docs.md
+

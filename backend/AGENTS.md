@@ -2,12 +2,16 @@
 
 Stack: PHP 8.4, Laravel 13, PHPUnit 12, Larastan (PHPStan), Pint, SQLite, Sanctum used (auth:sanctum).
 Namespace `App\`. API prefix `/api/v1`, routes in `routes/api.php`.
+Planned (not installed yet): Scramble generates the OpenAPI spec (`.agents/rules/api-docs.md`).
+
 
 Before changing anything under `backend/`, read:
 
 - `.agents/rules/laravel-api.md`
 - `.agents/rules/validation.md`
 - `.agents/rules/database.md`
+- `.agents/rules/api-docs.md`
+
 - `.agents/rules/testing.md`
 
 ## Feature contract (single source of truth)
@@ -15,7 +19,7 @@ Before changing anything under `backend/`, read:
 A backend feature is one contract spread across these files. Open and check all of them
 before editing, and update every one that the change touches:
 
-migration -> model -> FormRequest(s) -> Resource -> controller -> route -> factory/seeder -> tests
+migration -> model -> FormRequest(s) -> Resource -> controller -> route -> factory/seeder -> tests -> spec export (after Scramble is installed)
 
 Checklist:
 
@@ -24,6 +28,8 @@ Checklist:
 - Every foreign key has `exists` validation; related pairs are validated against the pivot or relation table.
 - Status/type fields use a backed enum (`Rule::in` only for one-off lists).
 - Delete behaviour is decided per relation (blocked with 409, or detached) and matches the FK `onDelete` rule.
+- The exported OpenAPI spec reflects the change (`.agents/rules/api-docs.md`; applies once Scramble is installed).
+
 - List endpoints only accept declared filter and sort fields.
 
 ## Done means
