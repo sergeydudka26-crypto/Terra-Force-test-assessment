@@ -9,5 +9,6 @@ export interface UserInput {
   name: string;
   email: string;
   password?: string;
+  confirm_password?: string;
   employee_id?: number | null;
 }
