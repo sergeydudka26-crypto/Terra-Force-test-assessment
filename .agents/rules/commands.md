@@ -21,5 +21,16 @@ PHPStan level comes from `backend/phpstan.neon`. Do not pass `--level` on the co
 
 - Lint: `npm run lint`
 - Typecheck: `npx tsc --noEmit`
+- Format check: `npm run format:check`
+- Tests: `npm run test`
 - Build: `npm run build`
 - Dev server: `npm run dev`
+
+## Planned (not installed yet)
+
+These are not part of the definition of done until they are installed and the rule that needs them changes its tag (CORE-20).
+
+- Storybook (`frontend/`): `npm run storybook`, `npm run build-storybook`
+- API spec export (`backend/`): `php artisan scramble:export`
+- API types (`frontend/`): `npm run api:types`
+
