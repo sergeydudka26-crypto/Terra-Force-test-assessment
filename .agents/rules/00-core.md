@@ -44,3 +44,8 @@ This is the only place the status tags are defined.
 - CORE-17 [convention] No dead code. A new class, enum, resource, trait or config must be used by the code in the same change. Before finishing run `grep -rn "<NewName>" app routes tests` and show that it has callers.
 - CORE-18 [convention] If a change removes a column, relation or route, grep the whole repo for its old name and update every use (relations, requests, resources, seeders, tests).
 - CORE-19 [convention] Do not write "tests pass" or "PHPStan green" without the command output from this session (CORE-6). If PHP/composer is unavailable, say so and stop; do not guess.
+
+## Keeping rules true
+
+- CORE-20 [convention] Rules describe reality. When a change installs a package, adds a script, or makes a [target] rule true, update the affected rule files and the stack line in `<stack>/AGENTS.md` in the same change, and change the rule's tag. Check: every version in a stack line matches `npm ls --depth=0` / `composer show`, and no rule says "not installed yet" about something that is installed. Seen (at 7de6422): the frontend rules said TanStack Query and a test setup were not installed after both existed, and `frontend/AGENTS.md` said "MUI 9 + MUI X DataGrid" while `package.json` has MUI 5.16 and the repo's own grid.
+
