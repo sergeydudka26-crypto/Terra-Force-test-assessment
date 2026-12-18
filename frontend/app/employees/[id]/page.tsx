@@ -6,6 +6,8 @@ import { useRouter, useParams } from 'next/navigation';
 import { EmployeesAPI } from '@/src/api/Employees';
 import { EmployeeInput } from '@/src/types/Employee';
 import { FormTextField } from '@/src/components/Form/FormTextField';
+import { FormSelectField } from '@/src/components/Form/FormSelectField';
+import { DealersAPI } from '@/src/api/Dealers';
 import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { useEffect } from 'react';
@@ -17,10 +19,18 @@ export default function EmployeeEditPage() {
   const queryClient = useQueryClient();
   const { control, handleSubmit, reset } = useForm<EmployeeInput>();
 
-  const { data, isLoading } = useQuery({
+  const { data: employeeData, isLoading: isEmployeeLoading } = useQuery({
     queryKey: ['employees', id],
     queryFn: () => EmployeesAPI.get(id),
   });
+
+  const { data: dealersData, isLoading: isDealersLoading } = useQuery({
+    queryKey: ['dealers'],
+    queryFn: () => DealersAPI.list({ limit: 100 }),
+  });
+
+  const isLoading = isEmployeeLoading || isDealersLoading;
+  const data = employeeData;
 
   useEffect(() => {
     if (data) {
@@ -56,7 +66,14 @@ export default function EmployeeEditPage() {
       <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
         <FormTextField name="first_name" control={control} label="First Name" required />
         <FormTextField name="last_name" control={control} label="Last Name" required />
-        <FormTextField name="email" control={control} label="Email" required type="email" />
+        <FormTextField
+          name="email"
+          control={control}
+          label="Email"
+          required
+          type="email"
+          inputProps={{ readOnly: true }}
+        />
         <FormTextField name="phone" control={control} label="Phone" />
         <FormTextField name="position" control={control} label="Position" required />
         <FormTextField name="department" control={control} label="Department" required />
@@ -67,6 +84,13 @@ export default function EmployeeEditPage() {
           label="Hire Date"
           type="date"
           InputLabelProps={{ shrink: true }}
+        />
+        <FormSelectField
+          name="dealer_id"
+          control={control}
+          label="Dealer"
+          options={dealersData?.data.map((d) => ({ label: d.name, value: d.id })) ?? []}
+          required
         />
 
         <Button

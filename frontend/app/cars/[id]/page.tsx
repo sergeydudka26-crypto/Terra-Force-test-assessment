@@ -34,7 +34,25 @@ export default function CarsEditPage() {
   });
 
   const { control, handleSubmit } = useForm<CarInput>({
-    values: car,
+    values: car
+      ? {
+          manufacturer_id: car.manufacturer_id,
+          dealer_id: car.dealer_id,
+          model: car.model,
+          color: car.color,
+          vin: car.vin,
+          engine_volume: car.engine_volume,
+          status: car.status,
+          transmission: car.transmission,
+          drive_type: car.drive_type,
+          fuel_type: car.fuel_type,
+          body_type: car.body_type,
+          trim_level: car.trim_level,
+          condition: car.condition,
+          year: car.year,
+          price: car.price,
+        }
+      : undefined,
   });
 
   const mutation = useMutation({
@@ -47,19 +65,19 @@ export default function CarsEditPage() {
 
   if (isCarLoading || isManufacturersLoading || isDealersLoading) {
     return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
+      <Box className="flex justify-center p-4">
         <CircularProgress />
       </Box>
     );
   }
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 4 }}>
-      <Box sx={{ mb: 4, display: 'flex', alignItems: 'center' }}>
-        <Button onClick={() => router.back()} sx={{ color: '#8A8F98', mr: 2 }}>
+    <Container maxWidth="sm" className="mt-4">
+      <Box className="mb-4 flex items-center">
+        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
           <ArrowBackIcon />
         </Button>
-        <Typography variant="h5" sx={{ fontWeight: 600 }}>
+        <Typography variant="h5" className="font-semibold">
           Edit Car
         </Typography>
       </Box>

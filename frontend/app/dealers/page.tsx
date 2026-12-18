@@ -35,8 +35,8 @@ export default function DealersPage() {
 
   return (
     <Container maxWidth="lg">
-      <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography variant="h4" sx={{ fontWeight: 600 }}>
+      <Box className="mb-4 flex justify-between items-center">
+        <Typography variant="h4" className="font-semibold">
           Dealers Page
         </Typography>
         <CreateButton href="/dealers/create">Create</CreateButton>
@@ -85,7 +85,7 @@ export default function DealersPage() {
             sortable: false,
             filterable: false,
             renderCell: (params) => (
-              <Box sx={{ display: 'flex', gap: 1 }}>
+              <Box className="flex gap-1">
                 <EditIconButton onClick={() => router.push(`/dealers/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {

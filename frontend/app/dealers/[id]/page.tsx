@@ -46,19 +46,19 @@ export default function DealersEditPage() {
 
   if (isDealerLoading || manufacturerLoading) {
     return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
+      <Box className="flex justify-center p-4">
         <CircularProgress />
       </Box>
     );
   }
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 4 }}>
-      <Box sx={{ mb: 4, display: 'flex', alignItems: 'center' }}>
-        <Button onClick={() => router.back()} sx={{ color: '#8A8F98', mr: 2 }}>
+    <Container maxWidth="sm" className="mt-4">
+      <Box className="mb-4 flex items-center">
+        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
           <ArrowBackIcon />
         </Button>
-        <Typography variant="h5" sx={{ fontWeight: 600 }}>
+        <Typography variant="h5" className="font-semibold">
           Edit Dealer
         </Typography>
       </Box>
@@ -78,7 +78,7 @@ export default function DealersEditPage() {
         <Button
           type="submit"
           variant="contained"
-          sx={{ mt: 2, backgroundColor: '#5E6AD2', borderRadius: '6px' }}
+          className="mt-2 bg-[#5E6AD2] rounded-[6px]"
         >
           Save
         </Button>

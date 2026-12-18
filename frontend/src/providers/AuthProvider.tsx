@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import Loading from '../components/Loading';
+import Loading from '@/src/components/Loading/Loading';
 
 import { useRouter } from 'next/navigation';
 import { request } from '@/src/api/client';

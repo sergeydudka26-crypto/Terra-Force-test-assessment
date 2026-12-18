@@ -10,6 +10,7 @@ import StoreIcon from '@mui/icons-material/Store';
 import FactoryIcon from '@mui/icons-material/Factory';
 import PeopleIcon from '@mui/icons-material/People';
 import Person from '@mui/icons-material/Person';
+import AttachMoneyIcon from '@mui/icons-material/AttachMoney';
 
 const links = [
   { href: '/', label: 'Home', icon: <HomeIcon /> },
@@ -17,6 +18,7 @@ const links = [
   { href: '/dealers', label: 'Dealers', icon: <StoreIcon /> },
   { href: '/manufacturers', label: 'Manufacturers', icon: <FactoryIcon /> },
   { href: '/employees', label: 'Employees', icon: <PeopleIcon /> },
+  { href: '/sales', label: 'Sales', icon: <AttachMoneyIcon /> },
   { href: '/users', label: 'Users', icon: <Person /> },
 ];
 

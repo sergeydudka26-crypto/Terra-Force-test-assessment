@@ -25,15 +25,8 @@ export default function CarsPage() {
 
   return (
     <Container maxWidth="lg">
-      <Box
-        sx={{
-          mb: 4,
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-        }}
-      >
-        <Typography variant="h4" sx={{ fontWeight: 600 }}>
+      <Box className="mb-4 flex justify-between items-center">
+        <Typography variant="h4" className="font-semibold">
           Cars Page
         </Typography>
         <CreateButton href="/cars/create">Create</CreateButton>
@@ -83,7 +76,7 @@ export default function CarsPage() {
             sortable: false,
             filterable: false,
             renderCell: (params) => (
-              <Box sx={{ display: 'flex', gap: 1 }}>
+              <Box className="flex gap-1">
                 <EditIconButton onClick={() => router.push(`/cars/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {

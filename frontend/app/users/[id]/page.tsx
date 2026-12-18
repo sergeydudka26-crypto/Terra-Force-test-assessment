@@ -55,7 +55,15 @@ export default function UserEditPage() {
       </Box>
       <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
         <FormTextField name="name" control={control} label="Name" required />
-        <FormTextField name="email" control={control} label="Email" required type="email" />
+        <FormTextField
+          name="email"
+          control={control}
+          label="Email"
+          required
+          type="email"
+          inputProps={{ readOnly: true }}
+        />
+        <FormTextField name="password" control={control} label="New Password" type="password" />
 
         <Button
           type="submit"
