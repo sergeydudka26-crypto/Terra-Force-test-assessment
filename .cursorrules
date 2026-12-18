@@ -1,4 +1,4 @@
-Follow `AGENTS.md`, `.agents/rules/00-core.md` and `.agents/rules/commands.md`
+Follow `AGENTS.md`, `.agents/rules/00-core.md`, `.agents/rules/commands.md` and `.agents/rules/docs.md`
 on every task. For work under `backend/` or `frontend/`, also follow that
 folder's `AGENTS.md` and every file in its `.agents/rules/` folder
 (`backend/.agents/rules/` or `frontend/.agents/rules/`). The task is not done

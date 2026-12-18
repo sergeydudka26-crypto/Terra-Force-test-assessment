@@ -5,6 +5,7 @@ At the start of every task, read these files and follow them strictly:
 1. `AGENTS.md` (definition of done, rule layers)
 2. `.agents/rules/00-core.md`
 3. `.agents/rules/commands.md`
+4. `.agents/rules/docs.md`
 
 Then, depending on where you work, also read:
 
