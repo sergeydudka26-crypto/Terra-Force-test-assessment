@@ -9,6 +9,8 @@ import usePage from '@/src/components/DataGrid/hooks/usePage';
 import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { Box, Typography, Container } from '@mui/material';
 import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import { useConfirm } from '@/src/providers/ConfirmProvider';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function CarsPage() {
   const { filters, setAllFilters } = useFilters();
@@ -16,6 +18,8 @@ export default function CarsPage() {
   const { sort, setAllSort } = useSort();
 
   const router = useRouter();
+  const { confirm } = useConfirm();
+  const { showSnackbar } = useSnackbar();
 
   const { data, refetch } = useQuery({
     queryKey: ['cars', { filters, page, limit, sort }],
@@ -80,12 +84,12 @@ export default function CarsPage() {
                 <EditIconButton onClick={() => router.push(`/cars/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {
-                    if (confirm('Delete this Car?')) {
+                    if (await confirm('Delete Car', 'Delete this Car?')) {
                       try {
                         await CarsAPI.delete(params.row.id);
                         refetch();
                       } catch {
-                        alert("Can't delete Car! Maybe it has relations.");
+                        showSnackbar("Can't delete Car! Maybe it has relations.");
                       }
                     }
                   }}

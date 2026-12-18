@@ -5,9 +5,14 @@ import { useState, useMemo, createContext } from 'react';
 import { AuthProvider } from './AuthProvider';
 import { ThemeProvider, useMediaQuery, CssBaseline } from '@mui/material';
 import { getTheme } from '../theme';
+import { ConfirmProvider } from './ConfirmProvider';
+import { SnackbarProvider } from './SnackbarProvider';
 
-export const ThemeContext = createContext({
-  mode: 'system' as 'light' | 'dark' | 'system',
+export const ThemeContext = createContext<{
+  mode: 'light' | 'dark' | 'system';
+  setMode: (mode: 'light' | 'dark' | 'system') => void;
+}>({
+  mode: 'system',
   setMode: () => {},
 });
 
@@ -29,7 +34,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         <AuthProvider>
           <ThemeProvider theme={theme}>
             <CssBaseline />
-            {children}
+            <ConfirmProvider>
+              <SnackbarProvider>{children}</SnackbarProvider>
+            </ConfirmProvider>
           </ThemeProvider>
         </AuthProvider>
       </QueryClientProvider>

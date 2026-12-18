@@ -12,6 +12,9 @@ A task is NOT complete until every applicable item passes. Report the result of 
 - New or changed behaviour has tests: backend PHPUnit; frontend Vitest (`frontend/.agents/rules/testing.md`). UI changes are also verified in the running app.
 - API contract changed (route, FormRequest, Resource, enum): re-export the spec and regenerate the frontend types. This applies once Scramble and `api:types` are installed (`.agents/rules/docs.md`, DOC-3).
 - No unrelated files modified.
+- **Multilingualism**:
+  - Do not hardcode static text. Always check `translates` table first. If missing, create/update entry.
+  - After every task, run `app:build-lang` (backend) and equivalent frontend build command.
 - If something could not be run, say so explicitly. Never claim a check passed without running it.
 
 ## How rules are organised

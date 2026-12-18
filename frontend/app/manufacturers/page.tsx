@@ -10,8 +10,12 @@ import { Manufacturer } from '@/src/types/Manufacturer';
 import { ManufacturersAPI } from '@/src/api/Manufacturers';
 import { Box, Typography, Container } from '@mui/material';
 import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import { useConfirm } from '@/src/providers/ConfirmProvider';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function ManufacturersPage() {
+  const { confirm } = useConfirm();
+  const { showSnackbar } = useSnackbar();
   const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
   const [total, setTotal] = useState<number>(0);
   const [refresh, setRefresh] = useState(false);
@@ -88,9 +92,13 @@ export default function ManufacturersPage() {
                 <EditIconButton onClick={() => router.push(`/manufacturers/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {
-                    if (confirm('Delete this manufacturer?')) {
-                      await ManufacturersAPI.delete(params.row.id);
-                      setRefresh((current) => !current);
+                    if (await confirm('Delete Manufacturer', 'Delete this manufacturer?')) {
+                      try {
+                        await ManufacturersAPI.delete(params.row.id);
+                        setRefresh((current) => !current);
+                      } catch {
+                        showSnackbar('Failed to delete manufacturer', 'error');
+                      }
                     }
                   }}
                 />

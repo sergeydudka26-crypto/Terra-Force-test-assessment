@@ -37,7 +37,7 @@ export default function Sidebar() {
         '& .MuiDrawer-paper': {
           width: 240,
           boxSizing: 'border-box',
-          backgroundColor: 'background.paper',
+          backgroundColor: 'background.grey',
           borderRight: '1px solid',
           borderColor: 'divider',
         },

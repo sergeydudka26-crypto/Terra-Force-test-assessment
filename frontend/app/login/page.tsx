@@ -3,12 +3,14 @@
 import { useState } from 'react';
 import { useAuth } from '@/src/providers/AuthProvider';
 import { request, ApiError } from '@/src/api/client';
-import { Box, Button, TextField, Typography, Container, Alert } from '@mui/material';
+import { Box, Button, TextField, Typography, Container } from '@mui/material';
+import { Snackbar } from '@/src/components/ui/Snackbar';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
+  const [snackbarOpen, setSnackbarOpen] = useState(false);
   const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -21,6 +23,7 @@ export default function LoginPage() {
       });
       login(data.access_token);
     } catch (err: unknown) {
+      setSnackbarOpen(true);
       if (err instanceof ApiError) {
         setError(err.message || 'Login failed');
       } else {
@@ -35,11 +38,11 @@ export default function LoginPage() {
         <Typography component="h1" variant="h5">
           Sign in
         </Typography>
-        {error && (
-          <Alert severity="error" sx={{ mt: 2, width: '100%' }}>
-            {error}
-          </Alert>
-        )}
+        <Snackbar
+          message={error || 'Login failed'}
+          isOpen={snackbarOpen}
+          onClose={() => setSnackbarOpen(false)}
+        />
         <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1 }}>
           <TextField
             margin="normal"

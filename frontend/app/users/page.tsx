@@ -10,8 +10,12 @@ import { User } from '@/src/types/User';
 import { UsersAPI } from '@/src/api/Users';
 import { Box, Typography, Container } from '@mui/material';
 import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import { useConfirm } from '@/src/providers/ConfirmProvider';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function UsersPage() {
+  const { confirm } = useConfirm();
+  const { showSnackbar } = useSnackbar();
   const [users, setUsers] = useState<User[]>([]);
   const [total, setTotal] = useState<number>(0);
   const [refresh, setRefresh] = useState(false);
@@ -79,9 +83,13 @@ export default function UsersPage() {
                 <EditIconButton onClick={() => router.push(`/users/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {
-                    if (confirm('Delete this user?')) {
-                      await UsersAPI.delete(params.row.id);
-                      setRefresh((current) => !current);
+                    if (await confirm('Delete User', 'Delete this user?')) {
+                      try {
+                        await UsersAPI.delete(params.row.id);
+                        setRefresh((current) => !current);
+                      } catch {
+                        showSnackbar('Failed to delete user', 'error');
+                      }
                     }
                   }}
                 />

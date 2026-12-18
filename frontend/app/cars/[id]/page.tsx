@@ -23,7 +23,7 @@ export default function CarsEditPage() {
     queryFn: () => CarsAPI.get(id),
   });
 
-  const car = carResponse?.data;
+  const car = carResponse;
 
   const { data: manufacturersData, isLoading: isManufacturersLoading } = useQuery({
     queryKey: ['manufacturers'],

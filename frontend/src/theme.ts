@@ -1,5 +1,11 @@
 import { createTheme } from '@mui/material/styles';
 
+declare module '@mui/material/styles' {
+  interface TypeBackground {
+    grey: string;
+  }
+}
+
 export const getTheme = (mode: 'light' | 'dark') =>
   createTheme({
     palette: {
@@ -8,15 +14,16 @@ export const getTheme = (mode: 'light' | 'dark') =>
         main: '#5E6AD2',
       },
       background: {
-        default: mode === 'dark' ? '#0B0C0E' : '#FAFAFA',
+        default: mode === 'dark' ? '#12151c' : '#f0f0f0',
         paper: mode === 'dark' ? '#121417' : '#FFFFFF',
+        grey: mode === 'dark' ? '#1a1f26' : '#e0e0e0',
       },
       text: {
-        primary: mode === 'dark' ? '#F4F5F6' : '#111827',
+        primary: mode === 'dark' ? '#fff' : '#171f26',
         secondary: mode === 'dark' ? '#8A8F98' : '#6B7280',
       },
       action: {
-        hover: mode === 'dark' ? '#1A1D23' : '#F3F4F6',
+        hover: mode === 'dark' ? '#252c38' : '#dcdcdc',
       },
       divider: mode === 'dark' ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.12)',
     },
@@ -37,6 +44,7 @@ export const getTheme = (mode: 'light' | 'dark') =>
           root: {
             '& .MuiOutlinedInput-root': {
               borderRadius: '6px',
+              backgroundColor: mode === 'light' ? '#ffffff' : '#000000',
             },
           },
         },

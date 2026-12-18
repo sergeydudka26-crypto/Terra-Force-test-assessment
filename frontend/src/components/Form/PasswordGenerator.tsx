@@ -18,7 +18,8 @@ export const PasswordGenerator = ({ onGenerate }: { onGenerate: (password: strin
 
 export const PasswordStrength = ({ password }: { password: string }) => {
   const strength = password.length > 8 ? 100 : password.length > 4 ? 50 : 0;
-  const color: 'success' | 'warning' | 'error' = strength === 100 ? 'success' : strength === 50 ? 'warning' : 'error';
+  const color: 'success' | 'warning' | 'error' =
+    strength === 100 ? 'success' : strength === 50 ? 'warning' : 'error';
   return (
     <Box sx={{ mt: 1 }}>
       <LinearProgress variant="determinate" value={strength} color={color} />

@@ -20,6 +20,7 @@ class DatabaseSeeder extends Seeder
             UserSeeder::class,
             CarSeeder::class,
             SaleSeeder::class,
+            TranslateSeeder::class,
         ]);
     }
 }

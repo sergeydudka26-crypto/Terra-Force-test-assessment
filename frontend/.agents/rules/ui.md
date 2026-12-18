@@ -3,6 +3,7 @@
 ## Styling
 
 - UI-1 [convention] MANDATORY: Use ONLY Tailwind CSS for all styling (`className`). Do not use `sx={{}}`, inline `style={{}}`, or CSS modules. MUI components must be styled using Tailwind classes via `className`.
+- UI-1.1 [convention] MANDATORY: Use standard Tailwind classes (e.g., `min-w-32` instead of `min-w-[128px]`). Arbitrary values (e.g., `[...px]`) are prohibited without explicit user permission.
 - UI-2 [target] Colors come from theme tokens (CSS variables or the Tailwind theme). No one-off fixes like `className="text-black"` on `<option>`. Text must meet WCAG AA contrast (4.5:1) in light and dark mode.
 - UI-3 [convention] Check layouts at 360px and 1280px wide. Tables scroll horizontally instead of breaking the page.
 

@@ -2,6 +2,7 @@
 
 import { useAuth } from '@/src/providers/AuthProvider';
 import { Box, Button, Typography, AppBar, Toolbar } from '@mui/material';
+import { LanguageSwitcher } from './LanguageSwitcher';
 import ThemeSwitcher from '../ThemeSwitcher';
 
 export default function Navbar() {
@@ -14,7 +15,7 @@ export default function Navbar() {
       position="static"
       elevation={0}
       sx={{
-        backgroundColor: 'background.paper',
+        backgroundColor: 'background.grey',
         borderBottom: '1px solid',
         borderColor: 'divider',
       }}
@@ -22,6 +23,7 @@ export default function Navbar() {
       <Toolbar sx={{ justifyContent: 'flex-end' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
           <Typography variant="subtitle2">{user?.name ?? 'User'}</Typography>
+          <LanguageSwitcher />
           <ThemeSwitcher />
           <Button onClick={logout} variant="outlined" size="small">
             Logout

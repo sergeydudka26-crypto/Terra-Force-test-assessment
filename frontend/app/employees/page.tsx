@@ -10,8 +10,12 @@ import { Employee } from '@/src/types/Employee';
 import { EmployeesAPI } from '@/src/api/Employees';
 import { Box, Typography, Container } from '@mui/material';
 import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import { useConfirm } from '@/src/providers/ConfirmProvider';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function EmployeesPage() {
+  const { confirm } = useConfirm();
+  const { showSnackbar } = useSnackbar();
   const [employees, setEmployees] = useState<Employee[]>([]);
   const [total, setTotal] = useState<number>(0);
   const [refresh, setRefresh] = useState(false);
@@ -84,9 +88,13 @@ export default function EmployeesPage() {
                 <EditIconButton onClick={() => router.push(`/employees/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {
-                    if (confirm('Delete this employee?')) {
-                      await EmployeesAPI.delete(params.row.id);
-                      setRefresh((current) => !current);
+                    if (await confirm('Delete Employee', 'Delete this employee?')) {
+                      try {
+                        await EmployeesAPI.delete(params.row.id);
+                        setRefresh((current) => !current);
+                      } catch {
+                        showSnackbar('Failed to delete employee', 'error');
+                      }
                     }
                   }}
                 />

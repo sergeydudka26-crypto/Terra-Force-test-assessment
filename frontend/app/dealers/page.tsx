@@ -10,6 +10,8 @@ import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { DealersAPI } from '@/src/api/Dealers';
 import { Box, Typography, Container } from '@mui/material';
 import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import { useConfirm } from '@/src/providers/ConfirmProvider';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function DealersPage() {
   const [dealers, setDealers] = useState<Dealer[]>([]);
@@ -21,6 +23,8 @@ export default function DealersPage() {
   const { sort, setAllSort } = useSort();
 
   const router = useRouter();
+  const { confirm } = useConfirm();
+  const { showSnackbar } = useSnackbar();
 
   useEffect(() => {
     const fetchData = async () => {
@@ -89,9 +93,13 @@ export default function DealersPage() {
                 <EditIconButton onClick={() => router.push(`/dealers/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {
-                    if (confirm('Delete this dealer?')) {
-                      await DealersAPI.delete(params.row.id);
-                      setRefresh((current) => !current);
+                    if (await confirm('Delete Dealer', 'Delete this dealer?')) {
+                      try {
+                        await DealersAPI.delete(params.row.id);
+                        setRefresh((current) => !current);
+                      } catch {
+                        showSnackbar("Can't delete dealer! Maybe it has relations.");
+                      }
                     }
                   }}
                 />

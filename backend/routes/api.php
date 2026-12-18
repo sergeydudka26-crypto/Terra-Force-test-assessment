@@ -8,6 +8,7 @@ use App\Http\Controllers\DealerController;
 use App\Http\Controllers\EmployeeController;
 use App\Http\Controllers\ManufacturerController;
 use App\Http\Controllers\SaleController;
+use App\Http\Controllers\TranslateController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -25,5 +26,7 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('cars', CarController::class);
         Route::apiResource('employees', EmployeeController::class);
         Route::apiResource('sales', SaleController::class)->only(['index', 'show']);
+        
+        Route::apiResource('translates', TranslateController::class);
     });
 });
