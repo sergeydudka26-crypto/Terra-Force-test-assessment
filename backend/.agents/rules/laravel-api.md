@@ -6,12 +6,12 @@ Follow [target] rules in all new code.
 ## Controllers and requests
 
 - BE-1 [convention] Controllers stay thin: take validated input, call the model or a service, return a Resource. Filter, sort and pagination are built only by `App\Support\ListQuery`, configured per resource with a field map (field -> column | relation | count). Hand-written `foreach ($input['filter'] ...)` in a controller is forbidden. When `ListQuery` changes, every list controller is migrated in the same change.
-- BE-2 [target] One FormRequest per action: `List<Name>Request`, `Store<Name>Request`, `Update<Name>Request` (store and update may share a base class or trait). Do not branch on `isMethod('GET')` inside one request.
+- BE-2 [target] One FormRequest per action: `List<Name>Request`, `Store<Name>Request`, `Update<Name>Request` (store and update may share a base class or trait). Do not branch on `isMethod('GET')` inside one request. Scramble reads `rules()` per FormRequest, so this also keeps the API docs correct (API-2).
 - BE-3 [convention] Routes use `Route::apiResource` inside the `v1` group. Non-CRUD actions get explicit routes with a clear verb-style name.
 
 ## Responses and errors
 
-- BE-4 [convention] Every response goes through an API Resource (`JsonResource` / `Resource::collection`), including `users` and `auth/me`. Do not return models or arrays straight from `response()->json()`. Each entity has a full `<Name>Resource` (every field the UI needs) and may have a compact `<Name>SummaryResource` for nesting. Relations are exposed with `whenLoaded`.
+- BE-4 [convention] Every response goes through an API Resource (`JsonResource` / `Resource::collection`), including `users` and `auth/me`. Do not return models or arrays straight from `response()->json()`. Each entity has a full `<Name>Resource` (every field the UI needs) and may have a compact `<Name>SummaryResource` for nesting. Relations are exposed with `whenLoaded`. The API docs are generated from the Resource (API-1).
 - BE-5 [convention] Status codes: 200 read/update, 201 create, 204 delete, 401 no token, 404 missing (route-model binding), 422 validation, 409 domain conflict.
 - BE-6 [convention] Domain conflicts (for example deleting a record that is still in use) are raised with `throw new DomainConflictException(...)`, rendered once in `bootstrap/app.php` as `{"message": "..."}` with 409. Controllers never build a 409 response by hand.
 - BE-7 [convention] A create, update or delete path must never leak a raw database exception to the client.
