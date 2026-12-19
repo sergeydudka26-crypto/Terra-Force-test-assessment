@@ -26,7 +26,7 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('cars', CarController::class);
         Route::apiResource('employees', EmployeeController::class);
         Route::apiResource('sales', SaleController::class)->only(['index', 'show']);
-        
+
         Route::apiResource('translates', TranslateController::class);
     });
 });

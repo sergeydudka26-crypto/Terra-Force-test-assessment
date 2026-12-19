@@ -1,7 +1,7 @@
 # Frontend Agent Guide (Next.js)
 
 Stack: Next.js 16 (App Router, Turbopack, `cacheComponents` enabled), React 19, TypeScript strict,
-Tailwind 4, MUI 9 + MUI X DataGrid, react-hook-form.
+Tailwind 4, MUI 9 + MUI X DataGrid, react-hook-form, Storybook 11.
 Import alias: `@/*` maps to `frontend/*`, so write `@/src/...`, not `../../`.
 API base URL: `NEXT_PUBLIC_API_URL` (default `http://127.0.0.1:8000/api/v1`).
 Routes follow `app/<resource>/page.tsx` (list), `create/page.tsx`, `[id]/page.tsx` (edit).
@@ -14,6 +14,7 @@ Before changing anything under `frontend/`, read:
 - `.agents/rules/ui.md`
 - `.agents/rules/testing.md`
 - `.agents/rules/design.md`
+- `.agents/rules/storybook.md`
 
 ## Resource contract
 

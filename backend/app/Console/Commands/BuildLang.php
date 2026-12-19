@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Console\Commands;
 
 use App\Enums\Service;
@@ -22,8 +24,8 @@ class BuildLang extends Command
 
         foreach ($languages as $language) {
             $data = $translates->pluck($language, 'alias')->toArray();
-            $content = "<?php\n\ndeclare(strict_types=1);\n\nreturn " . var_export($data, true) . ";\n";
-            
+            $content = "<?php\n\ndeclare(strict_types=1);\n\nreturn ".var_export($data, true).";\n";
+
             $path = lang_path("{$language}.php");
             File::put($path, $content);
         }

@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Requests;
 
 use App\Enums\Service;
@@ -16,7 +18,7 @@ class TranslateRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'alias' => ['required', 'string', 'max:255', 'unique:translates,alias,' . $this->route('translate')?->id],
+            'alias' => ['required', 'string', 'max:255', 'unique:translates,alias,'.$this->route('translate')?->id],
             'service' => ['required', new Enum(Service::class)],
             'english' => ['required', 'string'],
             'ukrainian' => ['required', 'string'],

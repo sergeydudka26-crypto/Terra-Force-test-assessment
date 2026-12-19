@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace App\Http\Controllers;
 
 use App\Http\Requests\TranslateRequest;
@@ -28,12 +30,14 @@ class TranslateController extends Controller
     public function update(TranslateRequest $request, Translate $translate): TranslateResource
     {
         $translate->update($request->validated());
+
         return new TranslateResource($translate);
     }
 
     public function destroy(Translate $translate): JsonResponse
     {
         $translate->delete();
+
         return response()->json(null, 204);
     }
 }
