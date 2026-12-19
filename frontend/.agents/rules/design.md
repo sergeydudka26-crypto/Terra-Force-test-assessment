@@ -14,8 +14,9 @@
 - **Borders & Dividers:** `1px solid rgba(255, 255, 255, 0.08)` (subtle hairline borders; never heavy drop shadows).
 - **Primary Text:** `#F4F5F6`
 - **Secondary / Muted Text:** `#8A8F98`
-- **Disabled / Placeholder Text:** `#525760`
-- **Primary Accent:** `#5E6AD2` (muted indigo) or `#2563EB` — used strictly for primary CTAs, active tabs, and focus rings.
+- **Disabled Text:** `#525760` (disabled controls only; 2.5-2.7:1 on canvas and surface). Placeholder text uses the Secondary / Muted color.
+- **Primary Accent (fill):** `#5E6AD2` (muted indigo) or `#2563EB` — used strictly for primary CTAs, active tabs, and focus rings. White text on it is 4.70:1 and 5.17:1. Neither is used as a text color.
+- **Accent Text:** `#8B94E8` — accent used as text or icon color (selected nav item, links). `#5E6AD2` as text is 4.16:1 on canvas and 3.59:1 on hover, which fails AA.
 - **Semantic Status Colors (low-saturation badges):**
   - Success: `#10B981` (bg `rgba(16, 185, 129, 0.12)`)
   - Warning: `#F59E0B` (bg `rgba(245, 158, 11, 0.12)`)
@@ -23,7 +24,7 @@
 
 ## 3. Typography & Hierarchy
 
-- **Primary Font:** `Inter`, `-apple-system`, `sans-serif`.
+- **Primary Font:** `Geist` (loaded by `next/font` in `app/layout.tsx` as `--font-geist-sans`), `-apple-system`, `sans-serif`. Do not add Inter or fall back to Arial.
 - **Monospace Font:** `JetBrains Mono` or `Geist Mono` (mandatory for IDs, API keys, timestamps, logs, and code).
 - **Numbers:** Always apply `font-variant-numeric: tabular-nums` on tables, metrics, counters, and prices.
 - **Scale:**
@@ -56,5 +57,46 @@
 - NO nested cards inside cards (use dividers or subtle background shifts instead).
 - NO oversized hero banners, decorative 3D illustrations, or generic marketing fluff inside the app workspace.
 - NO rounded pill buttons (`border-radius: 999px`) for standard form actions.
+- NO hex literals in components, and NO MUI default light palette on the dark canvas (white `Paper`, near-black input text) (UI-9, UI-10).
+- NO native `alert()` / `confirm()`; use the shared toast and `ConfirmDialog` (UI-4, UI-5).
+- NO status by color alone: pair badge colors with text or an icon.
 
-- UI-8 [convention] Always use `theme` palette tokens for all colors. No hardcoded hex or raw pixel values outside theme tokens.
+## 7. Implementation Mapping
+
+Tokens are CSS variables in `app/globals.css` (`@theme`, Tailwind 4): dark values by default, light values under the light switch (section 8). Components use the Tailwind classes below (UI-9). The minimal MUI theme (UI-18) mirrors these values for MUI's own palette only. The names are proposals; renaming them is cheap now and costly later.
+
+| Token                      | CSS variable          | Tailwind class                       |
+| -------------------------- | --------------------- | ------------------------------------ |
+| Canvas                     | `--color-canvas`      | `bg-canvas`                          |
+| Elevated surface           | `--color-surface`     | `bg-surface`                         |
+| Hover / active             | `--color-hover`       | `bg-hover`                           |
+| Border                     | `--color-line`        | `border-line`                        |
+| Primary text               | `--color-fg`          | `text-fg`                            |
+| Muted text                 | `--color-fg-muted`    | `text-fg-muted`                      |
+| Disabled text              | `--color-fg-disabled` | `text-fg-disabled`                   |
+| Accent fill                | `--color-accent`      | `bg-accent`                          |
+| Accent text (links, nav)   | `--color-link`        | `text-link`                          |
+| Success / warning / danger | `--color-success` etc | `text-success`, `bg-success/12` etc  |
+
+## 8. Light Mode Tokens (derived, contrast-checked)
+
+Derived by calculation, not from the original design; the owner can change them.
+
+Canvas `#FAFAFA`, surface `#FFFFFF`, hover `#F1F2F4`, border `rgba(0, 0, 0, 0.08)`, primary text `#0B0C0E`, muted text `#5B6068`, placeholder `#6B7078`, accent fill `#5E6AD2`, accent text `#4F5BC4`, success `#047857`, warning `#B45309`, danger `#DC2626`. Badge backgrounds use the same 0.12 alpha tints.
+
+## 9. Contrast Checks (WCAG 2.x, computed)
+
+New token pairs are computed with the relative-luminance formula and added here before use. Text needs 4.5:1.
+
+| Pair (dark)                                      | Ratio                  | Pair (light)                                        | Ratio                  |
+| ------------------------------------------------ | ---------------------- | --------------------------------------------------- | ---------------------- |
+| Primary text on canvas                           | 17.93                  | Primary text on canvas                              | 18.75                  |
+| Muted on canvas / surface / hover                | 6.02 / 5.68 / 5.20     | Muted on canvas / white / hover                     | 6.06 / 6.33 / 5.65     |
+| Accent text on canvas / surface / hover          | 6.99 / 6.59 / 6.03     | Accent text on canvas / white                       | 5.55 / 5.79            |
+| White on accent fill `#5E6AD2` / `#2563EB`       | 4.70 / 5.17            | White on accent text color `#4F5BC4`                | 5.79                   |
+| Danger / success / warning on surface            | 4.90 / 7.27 / 8.59     | Danger / success / warning on canvas                | 4.63 / 5.25 / 4.81     |
+| FAIL: `#5E6AD2` as text on canvas / hover        | 4.16 / 3.59            | Placeholder `#6B7078` on canvas                     | 4.77                   |
+| FAIL: `#2563EB` as text on canvas                | 3.79                   |                                                     |                        |
+| FAIL: disabled `#525760` on canvas / surface     | 2.69 / 2.54            |                                                     |                        |
+| FAIL: MUI default input text on canvas           | 1.22                   |                                                     |                        |
+
