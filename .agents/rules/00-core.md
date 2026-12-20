@@ -56,3 +56,7 @@ This is the only place the status tags are defined.
 - CORE-23 [convention] Rule files (`.agents/rules/*.md`, `AGENTS.md`) pass `npm run format:check` in `frontend/`; run prettier after editing such a file.
 - CORE-24 [convention] No tool artifacts are committed: `install.log`, Storybook `*.lock` files, `storybook-static/`, `storybook.log`.
 
+
+## Config-referenced directories exist in git
+
+- CORE-25 [convention] Every directory referenced by a config file (phpunit.xml, phpstan.neon, vitest.config, tsconfig) must exist in git: `git ls-files <dir>` returns at least one file. Empty folders are not stored by git, so they are absent on CI and any testsuite/analysis pointing at them fails. When removing such a directory, remove its config block too.
