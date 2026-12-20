@@ -49,3 +49,10 @@ This is the only place the status tags are defined.
 
 - CORE-20 [convention] Rules describe reality. When a change installs a package, adds a script, or makes a [target] rule true, update the affected rule files and the stack line in `<stack>/AGENTS.md` in the same change, and change the rule's tag. Check: every version in a stack line matches `npm ls --depth=0` / `composer show`, and no rule says "not installed yet" about something that is installed. Seen (at 7de6422): the frontend rules said TanStack Query and a test setup were not installed after both existed, and `frontend/AGENTS.md` said "MUI 9 + MUI X DataGrid" while `package.json` has MUI 5.16 and the repo's own grid.
 
+## Keeping dependency and tool claims true
+
+- CORE-21 [convention] Edits to `package.json` / `package-lock.json` are verified by `rm -rf node_modules && npm ci` exiting 0 in `frontend/`. No `--force` or `--legacy-peer-deps` to paper over peer conflicts; before a major bump run `npm view <pkg> peerDependencies` (relevant: msw, storybook, vitest).
+- CORE-22 [convention] The definition-of-done commands and the CI steps must match; whenever a new DoD check is added, add it to `.github/workflows/quality.yml` in the same change. Workflows live only in the root `.github/workflows/`.
+- CORE-23 [convention] Rule files (`.agents/rules/*.md`, `AGENTS.md`) pass `npm run format:check` in `frontend/`; run prettier after editing such a file.
+- CORE-24 [convention] No tool artifacts are committed: `install.log`, Storybook `*.lock` files, `storybook-static/`, `storybook.log`.
+

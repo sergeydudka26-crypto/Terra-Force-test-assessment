@@ -1,7 +1,7 @@
 # Documentation Rules
 
 Status tags are defined in `.agents/rules/00-core.md` at the repo root.
-Everything here depends on tools that are not installed yet (Storybook, Scramble, openapi-typescript), so these rules are [target].
+Everything here depends on tools that are not installed yet (Scramble, openapi-typescript; Storybook is installed), so these rules are [target] until the CI steps exist.
 Tool rules: `backend/.agents/rules/api-docs.md`, `frontend/.agents/rules/storybook.md`.
 
 Purpose: documentation exists so the owner can learn how the system works. Generate it from code where possible; write by hand only the why and how.

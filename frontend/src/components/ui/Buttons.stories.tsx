@@ -21,17 +21,17 @@ export const Create: Story = {
 };
 
 export const Edit: Story = {
-    args: {
-        href: '#',
-        children: '',
-    },
-    render: () => <EditIconButton onClick={() => {}} />,
+  args: {
+    href: '#',
+    children: '',
+  },
+  render: () => <EditIconButton onClick={() => {}} />,
 };
 
 export const Delete: Story = {
-    args: {
-        href: '#',
-        children: '',
-    },
-    render: () => <DeleteIconButton onClick={() => {}} />,
+  args: {
+    href: '#',
+    children: '',
+  },
+  render: () => <DeleteIconButton onClick={() => {}} />,
 };

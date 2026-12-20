@@ -26,6 +26,12 @@ export interface ColumnDefinition<T> {
   renderCell?: (params: { row: T }) => React.ReactNode;
 }
 
+export type Row = {
+  id: number;
+  name: string;
+  email: string;
+};
+
 interface DataGridProps<T> {
   rows: T[];
   rowCount: number;

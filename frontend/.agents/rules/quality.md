@@ -30,6 +30,10 @@ Each rule names the check that proves it. "Seen" lines are real failures from ea
 - QUAL-10 [convention] Read your own `git diff` before reporting done. It contains only files the task needs (CORE-1), no debug output, no commented-out code, no build artifacts.
 - QUAL-11 [convention] Verify behaviour, not only the build. `tsc` and `build` passed while Manufacturer create and Employee create could never succeed. For every screen you change, prove one success path and one failure path (FTEST-7), or say you could not.
 
+## TypeScript strictness
+
+- FE-14 [convention] `any` is forbidden everywhere, including stories. `// @ts-expect-error` is allowed only with a same-line reason comment, and must be removed when `tsc` reports TS2578 (unused directive). `// @ts-ignore` is forbidden.
+
 ## Enforcement backlog
 
 These ESLint additions catch the "Seen" failures mechanically; they are code changes for the owner, not part of a rules change. Add them to `eslint.config.mjs` after `...nextTs` and fix the violations in the same change. The matching rules then become [enforced]. ESLint flat config replaces (does not merge) the options of a rule that appears in a later block, so each rule appears once.
@@ -76,4 +80,3 @@ These ESLint additions catch the "Seen" failures mechanically; they are code cha
     },
 },
 ```
-

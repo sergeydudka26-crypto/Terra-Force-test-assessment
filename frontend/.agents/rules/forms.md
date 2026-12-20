@@ -17,4 +17,3 @@
 - FORM-12 [convention] Dependent fields follow the backend's dependency. The API accepts a car's `manufacturer_id` only if that manufacturer is linked to the chosen dealer (VAL-4), so the Manufacturer options are the selected dealer's manufacturers and reset when the dealer changes.
 - FORM-13 [convention] The request body is the parsed form values, not the loaded entity. Build edit defaults with an explicit `toFormValues(entity)` mapper; never send `id`, nested relations (`manufacturer`, `dealer`, `dealers`, `manufacturers`) or read-only counts. Seen: Car edit passed `values: car` and Dealer edit spread the whole entity into the form.
 - FORM-14 [convention] A prop that says `required` must be enforced. Required-ness comes from the schema (FORM-2) or `rules`, and the shared field components render the asterisk from the same source. Seen: `FormMultiSelectField` accepted `required` and never used it, so Dealer create with no manufacturers reached the API.
-

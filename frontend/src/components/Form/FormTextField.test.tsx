@@ -13,7 +13,7 @@ describe('FormTextField', () => {
     render(
       <TestWrapper>
         <FormTextField name="test" label="Test Label" />
-      </TestWrapper>
+      </TestWrapper>,
     );
     expect(screen.getByLabelText('Test Label')).toBeInTheDocument();
   });

@@ -13,8 +13,12 @@ describe('FormMultiSelectField', () => {
   it('renders correctly', () => {
     render(
       <TestWrapper>
-        <FormMultiSelectField name="test" label="Test MultiSelect" options={[{ label: 'A', value: 'a' }]} />
-      </TestWrapper>
+        <FormMultiSelectField
+          name="test"
+          label="Test MultiSelect"
+          options={[{ label: 'A', value: 'a' }]}
+        />
+      </TestWrapper>,
     );
     expect(screen.getByLabelText('Test MultiSelect')).toBeInTheDocument();
   });

@@ -5,13 +5,18 @@ declare(strict_types=1);
 namespace App\Models;
 
 use App\Enums\Service;
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Translate extends Model
 {
-    use HasFactory;
-
+    /** @property int $id */
+    /** @property string $alias */
+    /** @property Service $service */
+    /** @property string $english */
+    /** @property string $ukrainian */
+    /** @property string $spain */
+    /** @property string $french */
+    /** @property string $german */
     protected $fillable = [
         'alias',
         'service',

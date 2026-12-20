@@ -20,7 +20,6 @@
 - DATA-10 [convention] Never swallow errors with an empty `catch`. Handle the error, show it, or rethrow.
 - DATA-11 [convention] Dropdown option lists are capped by the API at `limit=100`. If the data can exceed that, use a searchable async select instead of silently requesting 100.
 
-
 ## Lists, writes and retries
 
 - DATA-12 [target] List screens use one `useResourceList(resource, params)` hook (`useQuery` with `placeholderData: keepPreviousData`) and pass `isLoading` and the error to the grid. No page-local `useState` for `rows` and `total`. Seen: four pages copied `useEffect` + `useState` + a `refresh` boolean toggled after delete, so late responses could overwrite newer filters; no page passed `loading` to `DataGrid`.

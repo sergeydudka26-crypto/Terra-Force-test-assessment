@@ -51,6 +51,8 @@ jobs:
               run: npm ci
             - name: Run Lint
               run: npm run lint
+            - name: Run Format Check
+              run: npm run format:check
             - name: Run Typecheck
               run: npx tsc --noEmit
             - name: Run Build

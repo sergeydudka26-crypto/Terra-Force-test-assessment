@@ -53,6 +53,9 @@ class ListQuery
         }
     }
 
+    /**
+     * @param  string|array{relation: string, column: string}  $map
+     */
     protected function applyFilter(string|array $map, mixed $value): void
     {
         if (is_array($map)) {

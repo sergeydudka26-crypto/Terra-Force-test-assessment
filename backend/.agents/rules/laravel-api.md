@@ -34,3 +34,9 @@ Follow [target] rules in all new code.
 
 - BE-13 [enforced] Every PHP file starts with `declare(strict_types=1);`. Parameter, return and property types are required. Enforced by `pint.json`.
 - BE-14 [enforced] PHPStan (Larastan) must pass at the level set in `phpstan.neon` (currently 6). The baseline may only shrink.
+- BE-19 [enforced] PHPStan (Larastan) at level 6:
+  - Every method returning `array` has PHPDoc with value types (for example `rules(): @return array<string, array<int, mixed>>`, `toArray(): @return array<string, mixed>`); array parameters are typed with `@param`.
+  - In `JsonResource` fields are read via `$this->resource->field` (as in `CarResource`); `$this->field` is forbidden; models describe their fields via `@property`.
+  - Every model using the `HasFactory` trait has `/** @use HasFactory<XFactory> */` and an existing factory; if the factory is unused, the trait is not connected (CORE-17).
+  - `auth()` is never null: write `auth()->id()`, not `auth()?->id()`.
+  - `phpstan-baseline.neon` only shrinks; new errors are never added to it.

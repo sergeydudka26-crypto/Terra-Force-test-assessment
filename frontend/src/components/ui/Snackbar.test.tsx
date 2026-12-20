@@ -12,11 +12,11 @@ describe('Snackbar', () => {
     vi.useFakeTimers();
     const onClose = vi.fn();
     render(<Snackbar message="Test message" isOpen={true} onClose={onClose} />);
-    
+
     act(() => {
-        vi.advanceTimersByTime(3000);
+      vi.advanceTimersByTime(3000);
     });
-    
+
     expect(onClose).toHaveBeenCalledTimes(1);
     vi.useRealTimers();
   });

@@ -9,17 +9,20 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class TranslateResource extends JsonResource
 {
+    /**
+     * @return array<string, mixed>
+     */
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->id,
-            'alias' => $this->alias,
-            'service' => $this->service->value,
-            'english' => $this->english,
-            'ukrainian' => $this->ukrainian,
-            'spain' => $this->spain,
-            'french' => $this->french,
-            'german' => $this->german,
+            'id' => $this->resource->id,
+            'alias' => $this->resource->alias,
+            'service' => $this->resource->service->value,
+            'english' => $this->resource->english,
+            'ukrainian' => $this->resource->ukrainian,
+            'spain' => $this->resource->spain,
+            'french' => $this->resource->french,
+            'german' => $this->resource->german,
         ];
     }
 }

@@ -13,7 +13,6 @@ Follow [target] rules in all new code.
 - FE-12 [target] List pages are thin: one shared list screen (or `useResourceList`, DATA-12) plus a per-feature `columns` definition. Do not copy a list page body to add a resource (the cars, dealers, manufacturers, employees and users lists are the same page with different columns).
 - FE-13 [convention] Route params are validated before use: `Number.isInteger(id)` or call `notFound()`. A failed detail query shows a not-found or error state, never an empty form that can be saved. Seen: `Number("abc")` became `NaN` and requested `/cars/NaN`; a failed load rendered an empty edit form.
 
-
 ## TypeScript
 
 - FE-6 [enforced] `strict` is on. `npx tsc --noEmit` and `npm run lint` must pass.

@@ -45,3 +45,7 @@ next-env.d.ts
 /storybook-static/
 .cache/storybook/
 *.log
+
+# CI artifacts
+/install.log
+/.storybook/storybook.lock

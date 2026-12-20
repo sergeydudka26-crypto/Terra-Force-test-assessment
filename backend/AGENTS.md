@@ -1,6 +1,6 @@
 # Backend Agent Guide (Laravel API)
 
-Stack: PHP 8.4, Laravel 13, PHPUnit 12, Larastan (PHPStan), Pint, SQLite, Sanctum used (auth:sanctum), Scramble.
+Stack: PHP 8.4, Laravel 13, PHPUnit 12, Larastan (PHPStan), Pint, SQLite, Sanctum used (auth:sanctum).
 Namespace `App\`. API prefix `/api/v1`, routes in `routes/api.php`.
 Planned (not installed yet): Scramble generates the OpenAPI spec (`.agents/rules/api-docs.md`).
 

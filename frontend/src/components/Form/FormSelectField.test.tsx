@@ -14,7 +14,7 @@ describe('FormSelectField', () => {
     render(
       <TestWrapper>
         <FormSelectField name="test" label="Test Select" options={[{ label: 'A', value: 'a' }]} />
-      </TestWrapper>
+      </TestWrapper>,
     );
     expect(screen.getByLabelText('Test Select')).toBeInTheDocument();
   });

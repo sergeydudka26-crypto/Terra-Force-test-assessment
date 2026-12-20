@@ -1,6 +1,6 @@
 import { Meta, StoryObj } from '@storybook/react';
 import { DataGrid } from './DataGrid';
-import React from 'react';
+import type { Row } from './DataGrid';
 
 const meta = {
   title: 'DataGrid/DataGrid',
@@ -31,7 +31,6 @@ export const Default: StoryObj<typeof DataGrid> = {
     onSortChange: () => {},
     onPaginationChange: () => {},
     loading: false,
-    getRowId: (row: any) => row.id,
+    getRowId: (row: unknown) => (row as Row).id,
   },
 };
-

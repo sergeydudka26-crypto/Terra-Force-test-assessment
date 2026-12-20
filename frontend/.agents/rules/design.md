@@ -65,18 +65,18 @@
 
 Tokens are CSS variables in `app/globals.css` (`@theme`, Tailwind 4): dark values by default, light values under the light switch (section 8). Components use the Tailwind classes below (UI-9). The minimal MUI theme (UI-18) mirrors these values for MUI's own palette only. The names are proposals; renaming them is cheap now and costly later.
 
-| Token                      | CSS variable          | Tailwind class                       |
-| -------------------------- | --------------------- | ------------------------------------ |
-| Canvas                     | `--color-canvas`      | `bg-canvas`                          |
-| Elevated surface           | `--color-surface`     | `bg-surface`                         |
-| Hover / active             | `--color-hover`       | `bg-hover`                           |
-| Border                     | `--color-line`        | `border-line`                        |
-| Primary text               | `--color-fg`          | `text-fg`                            |
-| Muted text                 | `--color-fg-muted`    | `text-fg-muted`                      |
-| Disabled text              | `--color-fg-disabled` | `text-fg-disabled`                   |
-| Accent fill                | `--color-accent`      | `bg-accent`                          |
-| Accent text (links, nav)   | `--color-link`        | `text-link`                          |
-| Success / warning / danger | `--color-success` etc | `text-success`, `bg-success/12` etc  |
+| Token                      | CSS variable          | Tailwind class                      |
+| -------------------------- | --------------------- | ----------------------------------- |
+| Canvas                     | `--color-canvas`      | `bg-canvas`                         |
+| Elevated surface           | `--color-surface`     | `bg-surface`                        |
+| Hover / active             | `--color-hover`       | `bg-hover`                          |
+| Border                     | `--color-line`        | `border-line`                       |
+| Primary text               | `--color-fg`          | `text-fg`                           |
+| Muted text                 | `--color-fg-muted`    | `text-fg-muted`                     |
+| Disabled text              | `--color-fg-disabled` | `text-fg-disabled`                  |
+| Accent fill                | `--color-accent`      | `bg-accent`                         |
+| Accent text (links, nav)   | `--color-link`        | `text-link`                         |
+| Success / warning / danger | `--color-success` etc | `text-success`, `bg-success/12` etc |
 
 ## 8. Light Mode Tokens (derived, contrast-checked)
 
@@ -88,15 +88,14 @@ Canvas `#FAFAFA`, surface `#FFFFFF`, hover `#F1F2F4`, border `rgba(0, 0, 0, 0.08
 
 New token pairs are computed with the relative-luminance formula and added here before use. Text needs 4.5:1.
 
-| Pair (dark)                                      | Ratio                  | Pair (light)                                        | Ratio                  |
-| ------------------------------------------------ | ---------------------- | --------------------------------------------------- | ---------------------- |
-| Primary text on canvas                           | 17.93                  | Primary text on canvas                              | 18.75                  |
-| Muted on canvas / surface / hover                | 6.02 / 5.68 / 5.20     | Muted on canvas / white / hover                     | 6.06 / 6.33 / 5.65     |
-| Accent text on canvas / surface / hover          | 6.99 / 6.59 / 6.03     | Accent text on canvas / white                       | 5.55 / 5.79            |
-| White on accent fill `#5E6AD2` / `#2563EB`       | 4.70 / 5.17            | White on accent text color `#4F5BC4`                | 5.79                   |
-| Danger / success / warning on surface            | 4.90 / 7.27 / 8.59     | Danger / success / warning on canvas                | 4.63 / 5.25 / 4.81     |
-| FAIL: `#5E6AD2` as text on canvas / hover        | 4.16 / 3.59            | Placeholder `#6B7078` on canvas                     | 4.77                   |
-| FAIL: `#2563EB` as text on canvas                | 3.79                   |                                                     |                        |
-| FAIL: disabled `#525760` on canvas / surface     | 2.69 / 2.54            |                                                     |                        |
-| FAIL: MUI default input text on canvas           | 1.22                   |                                                     |                        |
-
+| Pair (dark)                                  | Ratio              | Pair (light)                         | Ratio              |
+| -------------------------------------------- | ------------------ | ------------------------------------ | ------------------ |
+| Primary text on canvas                       | 17.93              | Primary text on canvas               | 18.75              |
+| Muted on canvas / surface / hover            | 6.02 / 5.68 / 5.20 | Muted on canvas / white / hover      | 6.06 / 6.33 / 5.65 |
+| Accent text on canvas / surface / hover      | 6.99 / 6.59 / 6.03 | Accent text on canvas / white        | 5.55 / 5.79        |
+| White on accent fill `#5E6AD2` / `#2563EB`   | 4.70 / 5.17        | White on accent text color `#4F5BC4` | 5.79               |
+| Danger / success / warning on surface        | 4.90 / 7.27 / 8.59 | Danger / success / warning on canvas | 4.63 / 5.25 / 4.81 |
+| FAIL: `#5E6AD2` as text on canvas / hover    | 4.16 / 3.59        | Placeholder `#6B7078` on canvas      | 4.77               |
+| FAIL: `#2563EB` as text on canvas            | 3.79               |                                      |                    |
+| FAIL: disabled `#525760` on canvas / surface | 2.69 / 2.54        |                                      |                    |
+| FAIL: MUI default input text on canvas       | 1.22               |                                      |                    |

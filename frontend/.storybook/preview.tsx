@@ -1,9 +1,9 @@
-import type { Preview } from '@storybook/react';
+import type { Preview } from '@storybook/nextjs-vite';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ThemeProvider, CssBaseline } from '@mui/material';
-import { theme } from '../src/theme'; // Assuming this is the theme file
+import { getTheme } from '../src/theme';
+const theme = getTheme('light');
 import '../app/globals.css';
-import { mswDecorator } from 'msw-storybook-addon';
 
 const queryClient = new QueryClient();
 
@@ -37,7 +37,6 @@ const preview: Preview = {
         </ThemeProvider>
       </QueryClientProvider>
     ),
-    mswDecorator,
   ],
 };
 
