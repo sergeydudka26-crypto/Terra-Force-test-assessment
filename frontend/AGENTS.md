@@ -59,7 +59,7 @@ Run in `frontend/` and fix failures before finishing:
 1. `npm run lint`
 2. `npx tsc --noEmit`
 3. `npm run format:check`
-4. `npm run test`
+4. `npm run test:coverage`
 5. `npm run build`
 6. UI changes: verified in the running app (`npm run dev`) in light and dark mode, or state that you could not.
 

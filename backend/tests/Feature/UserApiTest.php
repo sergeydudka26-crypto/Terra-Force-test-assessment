@@ -91,4 +91,54 @@ class UserApiTest extends TestCase
             'employee_id' => $employee->id,
         ], ['Authorization' => 'Bearer '.$this->token])->assertUnprocessable();
     }
+
+    public function test_user_employee_relation(): void
+    {
+        $employee = Employee::factory()->create();
+        $user = User::create([
+            'name' => 'Related User',
+            'email' => 'related@example.com',
+            'password' => Hash::make('password'),
+            'employee_id' => $employee->id,
+        ]);
+
+        $this->assertInstanceOf(Employee::class, $user->employee);
+        $this->assertEquals($employee->id, $user->employee->id);
+    }
+
+    public function test_can_show_user(): void
+    {
+        $employee = Employee::factory()->create();
+        $user = User::create([
+            'name' => 'Show User',
+            'email' => 'show@example.com',
+            'password' => Hash::make('password'),
+            'employee_id' => $employee->id,
+        ]);
+
+        $this->getJson("/api/v1/users/{$user->id}", ['Authorization' => 'Bearer '.$this->token])
+            ->assertOk()
+            ->assertJsonPath('email', 'show@example.com');
+    }
+
+    public function test_can_update_user_with_password(): void
+    {
+        $employee = Employee::factory()->create();
+        $user = User::create([
+            'name' => 'Password User',
+            'email' => 'password@example.com',
+            'password' => Hash::make('oldpassword'),
+            'employee_id' => $employee->id,
+        ]);
+
+        $this->putJson("/api/v1/users/{$user->id}", [
+            'name' => 'Password User',
+            'email' => 'password@example.com',
+            'password' => 'newpassword',
+            'employee_id' => $employee->id,
+        ], ['Authorization' => 'Bearer '.$this->token])
+            ->assertOk();
+
+        $this->assertTrue(Hash::check('newpassword', User::find($user->id)->password));
+    }
 }

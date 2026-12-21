@@ -22,8 +22,15 @@ Framework: PHPUnit 12 (`php artisan test`). Tests that touch the database use `R
 - TEST-10 [convention] Assert on response structure (`assertJsonStructure`) and on database state, not on status code alone.
 - TEST-11 [convention] Do not mock Eloquent or the database. Mock only external services.
 - TEST-12 [convention] A bug fix starts with a test that fails for the right reason.
-- TEST-13 [convention] Every branch of controller, request and service logic is exercised by at least one test. There is no coverage tool yet, so check this by reading, not by a percentage target.
+- TEST-13 [target] Coverage is measured (thresholds in `.agents/rules/00-core.md` CORE-26). Every branch of controller, request and service logic is still exercised by at least one test — coverage thresholds do not replace per-branch assertions.
 - TEST-14 [convention] Run the full suite (`php artisan test`) before finishing, not just the new tests.
 - TEST-15 [convention] For each route in `php artisan route:list --path=api` there is a 401 test without a token; sales/auth routes included.
 - TEST-16 [convention] Sales: tests for each filter, each sort key, unknown key -> 422, `limit` 101 -> 422, relation to a soft-deleted car/dealer/employee still renders.
 - TEST-17 [convention] A test must fail if the feature is removed: assert state (assertSoftDeleted, database values, JSON structure), not only the status code.
+
+## File placement and factories
+
+- TEST-18 [convention] New tests are placed in resource files `tests/Feature/<Resource>ApiTest.php`. Existing tests are not rewritten.
+- TEST-19 [convention] For Eloquent models of all resources (including Translate) there are factories; tests use them (TEST-2).
+- TEST-20 [convention] Artisan commands are tested via `$this->artisan(...)`. Everything that writes to disk runs in a temporary directory (e.g. `app()->useLangPath(<temp dir>)`) which is deleted after the test.
+- TEST-21 [convention] A test checks current behaviour. Mismatches with TEST-4/TEST-16 (422 on unknown key, limit) are recorded in the report, not 'fixed' by the test.

@@ -6,8 +6,8 @@ Car inventory app: Laravel 13 REST API (`backend/`) + Next.js 16 frontend (`fron
 
 A task is NOT complete until every applicable item passes. Report the result of each.
 
-- Backend changed: Pint, PHPStan, PHPUnit (commands in `.agents/rules/commands.md`).
-- Frontend changed: lint, `npx tsc --noEmit` (typecheck), `npm run format:check`, `npm run test`, build.
+- Backend changed: Pint, PHPStan, PHPUnit, coverage not below threshold (output attached) (commands in `.agents/rules/commands.md`).
+- Frontend changed: lint, `npx tsc --noEmit` (typecheck), `npm run format:check`, `npm run test:coverage`, build.
 - New or changed behaviour has tests: backend PHPUnit; frontend Vitest (`frontend/.agents/rules/testing.md`). UI changes are also verified in the running app.
 - API contract changed (route, FormRequest, Resource, enum): re-export the spec and regenerate the frontend types. This applies once Scramble and `api:types` are installed (`.agents/rules/docs.md`, DOC-3).
 - No unrelated files modified.

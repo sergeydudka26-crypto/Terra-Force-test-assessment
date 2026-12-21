@@ -56,7 +56,17 @@ This is the only place the status tags are defined.
 - CORE-23 [convention] Rule files (`.agents/rules/*.md`, `AGENTS.md`) pass `npm run format:check` in `frontend/`; run prettier after editing such a file.
 - CORE-24 [convention] No tool artifacts are committed: `install.log`, Storybook `*.lock` files, `storybook-static/`, `storybook.log`.
 
-
 ## Config-referenced directories exist in git
 
 - CORE-25 [convention] Every directory referenced by a config file (phpunit.xml, phpstan.neon, vitest.config, tsconfig) must exist in git: `git ls-files <dir>` returns at least one file. Empty folders are not stored by git, so they are absent on CI and any testsuite/analysis pointing at them fails. When removing such a directory, remove its config block too.
+
+## Test coverage
+
+- CORE-26 [target] Пороги покрытия. Backend: покрытие строк не ниже 80% — [convention], цель 85-90%. Frontend: statements и lines не ниже 80%, functions не ниже 80%, branches не ниже 75% — [target], текущее значение 14.93%, цель 85-90%. Ни одно правило не утверждает, что frontend-порог проверяется в CI или выполнен. Ни один исходный файл не ниже 60%, кроме файлов из документированного списка исключений. Проверка: вывод команды покрытия (`php artisan test --coverage` / `npm run test:coverage`) превышает пороги.
+- CORE-27 [target] Храповик. Пороги в `frontend/vitest.config.mts` и значение `--min` в CI только растут и ставятся только равным достигнутому. Снижать порог, чтобы CI позеленел, запрещено. Снижение возможно только с явного разрешения владельца. Проверка: сравнить текущий порог с предыдущей версией в конфиге и в CI.
+- CORE-28 [target] Измеряется всё. Покрытие считается по ВСЕМ исходным файлам, а не только по тем, что загрузили тесты (frontend: `coverage.include` покрывает `src/**` и `app/**`). Исключения (stories, тесты, тестовые хелперы, типы, *.d.ts, сгенерированный код) перечислены в одном месте в конфиге, у каждого комментарий с причиной. Файл нельзя исключить из-за того, что его трудно тестировать. `@codeCoverageIgnore` и `/* v8 ignore */` допустимы только с комментарием-причиной и с разрешением владельца. Проверка: блок `coverage` в `frontend/vitest.config.mts` содержит все исключения с причинами.
+- CORE-29 [target] Тест без ассертов на поведение не засчитывается. Тест, который выполняет код без проверки ответа, состояния БД или того, что видит пользователь, не считается покрытием. Snapshot-тест ради процента запрещён (TEST-10, TEST-17, FTEST-2). Проверка: у каждого нового теста есть `assert` / `expect`.
+- CORE-30 [target] Тесты описывают текущее поведение. Если тест вскрыл баг или расхождение с правилом (например, правило требует 422, а код игнорирует ключ), не правь продуктовый код в том же изменении: опиши расхождение в отчёте и предложи отдельную задачу (CORE-1). Проверка: отчёт содержит описание расхождений, а дифф продуктового кода не содержит исправлений, вызванных тестами.
+- CORE-31 [target] Тесты не меняют отслеживаемые git файлы. Команда, пишущая на диск (например, lang/*.php), работает во временной папке. Проверка: после запуска тестов `git status` чистый.
+- CORE-33 [convention] При правке через shell не используйте `sed -i` по номерам строк и `cat >>` в классы; правьте файлы инструментом редактирования. Тест, который пишет на диск (например, `lang/*.php`), работает во временной папке, которая удаляется после теста.
+- CORE-32 [target] Отчёт о покрытии: в конце задачи приведи покрытие изменённых файлов до и после, вывод команды и итоговый процент. Если драйвера покрытия нет, скажи об этом явно, число не выдумывай (CORE-6, CORE-19).

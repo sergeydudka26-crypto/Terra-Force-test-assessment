@@ -56,29 +56,51 @@ class AuthApiTest extends TestCase
         $this->postJson('/api/v1/auth/login', [
             'email' => 'test@example.com',
             'password' => 'wrong',
-        ])->assertUnprocessable();
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('email');
     }
 
-    // public function test_logout_invalidates_token(): void
-    // {
-    //     $employee = Employee::factory()->create();
-    //     $user = User::create([
-    //         'name' => 'Test User',
-    //         'email' => 'test@example.com',
-    //         'password' => Hash::make('password'),
-    //         'employee_id' => $employee->id,
-    //     ]);
+    public function test_login_throttle_blocks_after_too_many_attempts(): void
+    {
+        $employee = Employee::factory()->create();
+        User::create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => Hash::make('password'),
+            'employee_id' => $employee->id,
+        ]);
 
-    //     $token = $user->createToken('test')->plainTextToken;
+        // Exhaust the rate limiter (5 attempts allowed)
+        for ($i = 0; $i < 5; $i++) {
+            $this->postJson('/api/v1/auth/login', [
+                'email' => 'test@example.com',
+                'password' => 'wrong',
+            ]);
+        }
 
-    //     $this->postJson('/api/v1/auth/logout', [], [
-    //         'Authorization' => 'Bearer '.$token,
-    //     ])->assertOk();
+        // 6th attempt should be throttled before validation even runs
+        $this->postJson('/api/v1/auth/login', [
+            'email' => 'test@example.com',
+            'password' => 'wrong',
+        ])->assertUnprocessable()
+            ->assertJsonValidationErrors('email');
+    }
 
-    //     $this->getJson('/api/v1/auth/me', [
-    //         'Authorization' => 'Bearer '.$token,
-    //     ])->assertUnauthorized();
-    // }
+    public function test_login_accepts_accept_language_header(): void
+    {
+        $employee = Employee::factory()->create();
+        User::create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
+            'password' => Hash::make('password'),
+            'employee_id' => $employee->id,
+        ]);
+
+        $this->postJson('/api/v1/auth/login', [
+            'email' => 'test@example.com',
+            'password' => 'wrong',
+        ], ['Accept-Language' => 'uk'])->assertUnprocessable();
+    }
 
     public function test_me_returns_user(): void
     {

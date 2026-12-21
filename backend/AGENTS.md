@@ -39,4 +39,5 @@ Run in `backend/`, in this order, and fix failures before finishing:
 1. `./vendor/bin/pint`
 2. `./vendor/bin/phpstan analyse --no-progress --memory-limit=1G`
 3. `php artisan test`
-4. Report per plan task: clause -> evidence (CORE-16/17)
+4. Coverage: `php artisan test --coverage` — thresholds per `.agents/rules/00-core.md` CORE-26
+5. Report per plan task: clause -> evidence (CORE-16/17)
