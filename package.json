@@ -10,7 +10,7 @@
         "backend-test": "php backend/vendor/bin/phpunit backend/tests",
         "frontend-test": "npm --prefix frontend run test",
         "app:build-lang": "cd backend && php artisan app:build-lang",
-        "test-all": "cd backend && ./vendor/bin/pint --test && ./vendor/bin/phpstan analyse --no-progress --memory-limit=1G && php artisan test && cd ../frontend && npm run test-all"
+        "test-all": "cd backend && php vendor/bin/pint --test && php vendor/bin/phpstan analyse --no-progress --memory-limit=1G && php artisan test && cd ../frontend && npm run test-all"
     },
     "devDependencies": {
         "concurrently": "^10.1.0"
