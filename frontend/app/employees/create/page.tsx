@@ -3,32 +3,40 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { EmployeesAPI } from '@/src/api/Employees';
 import { EmployeeInput } from '@/src/types/Employee';
 import { FormTextField } from '@/src/components/Form/FormTextField';
 import { Box, Button, Typography, Container } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function EmployeeCreatePage() {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const t = useTranslations('frontend');
+  const { showSnackbar } = useSnackbar();
   const { control, handleSubmit } = useForm<EmployeeInput>();
 
   const mutation = useMutation({
     mutationFn: (values: EmployeeInput) => EmployeesAPI.create(values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['employees'] });
+      showSnackbar(t('toast.created'), 'success');
       router.push('/employees');
+    },
+    onError: () => {
+      showSnackbar(t('error.save_failed'), 'error');
     },
   });
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 4 }}>
-      <Box sx={{ mb: 4, display: 'flex', alignItems: 'center' }}>
-        <Button onClick={() => router.back()} sx={{ color: '#8A8F98', mr: 2 }}>
+    <Container maxWidth="sm" className="mt-4">
+      <Box className="mb-4 flex items-center">
+        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
           <ArrowBackIcon />
         </Button>
-        <Typography variant="h5" sx={{ fontWeight: 600 }}>
+        <Typography variant="h5" className="font-semibold">
           Create Employee
         </Typography>
       </Box>
@@ -48,11 +56,7 @@ export default function EmployeeCreatePage() {
           InputLabelProps={{ shrink: true }}
         />
 
-        <Button
-          type="submit"
-          variant="contained"
-          sx={{ mt: 2, backgroundColor: '#5E6AD2', borderRadius: '6px' }}
-        >
+        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
           Create
         </Button>
       </form>

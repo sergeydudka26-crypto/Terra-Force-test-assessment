@@ -1,9 +1,17 @@
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import LoginPage from './page';
 import * as AuthProvider from '@/src/providers/AuthProvider';
 import { http, HttpResponse } from 'msw';
 import { server } from '@/src/test/server';
+import { renderWithProviders } from '@/src/test/renderWithProviders';
+
+vi.mock('next/navigation', () => ({
+  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
+  usePathname: () => '/',
+  useSearchParams: () => new URLSearchParams(),
+  useParams: () => ({}),
+}));
 
 vi.mock('@/src/providers/AuthProvider', async () => {
   const actual = await vi.importActual<typeof AuthProvider>('@/src/providers/AuthProvider');
@@ -33,7 +41,7 @@ describe('LoginPage', () => {
       }),
     );
 
-    render(<LoginPage />);
+    renderWithProviders(<LoginPage />);
 
     expect(screen.getByRole('heading', { name: /sign in/i })).toBeInTheDocument();
 
@@ -55,7 +63,7 @@ describe('LoginPage', () => {
       }),
     );
 
-    render(<LoginPage />);
+    renderWithProviders(<LoginPage />);
 
     fireEvent.change(screen.getByLabelText(/email address/i), {
       target: { value: 'test@example.com' },

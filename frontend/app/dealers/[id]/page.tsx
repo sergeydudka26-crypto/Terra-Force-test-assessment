@@ -3,6 +3,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRouter, useParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { DealersAPI } from '@/src/api/Dealers';
 import { ManufacturersAPI } from '@/src/api/Manufacturers';
 import { DealerInput } from '@/src/types/Dealer';
@@ -10,11 +11,14 @@ import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormMultiSelectField } from '@/src/components/Form/FormMultiSelectField';
 import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function DealersEditPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const t = useTranslations('frontend');
+  const { showSnackbar } = useSnackbar();
   const id = Number(params.id);
 
   const { data: dealer, isLoading: isDealerLoading } = useQuery({
@@ -40,7 +44,11 @@ export default function DealersEditPage() {
     mutationFn: (values: DealerInput) => DealersAPI.update(id, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['dealers'] });
+      showSnackbar(t('toast.updated'), 'success');
       router.back();
+    },
+    onError: () => {
+      showSnackbar(t('error.save_failed'), 'error');
     },
   });
 
@@ -75,7 +83,7 @@ export default function DealersEditPage() {
           required
         />
 
-        <Button type="submit" variant="contained" className="mt-2 bg-[#5E6AD2] rounded-[6px]">
+        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
           Save
         </Button>
       </form>

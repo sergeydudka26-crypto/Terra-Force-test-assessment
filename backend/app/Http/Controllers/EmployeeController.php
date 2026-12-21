@@ -81,7 +81,7 @@ class EmployeeController extends Controller
     {
         if ($employee->employee()->exists()) {
             return response()->json([
-                'message' => 'You can\'t delete an employee linked to a user.',
+                'message' => __('backend.error.cannot_delete_employee_linked'),
             ], 409);
         }
 

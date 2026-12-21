@@ -34,49 +34,15 @@ Each rule names the check that proves it. "Seen" lines are real failures from ea
 
 - FE-14 [convention] `any` is forbidden everywhere, including stories. `// @ts-expect-error` is allowed only with a same-line reason comment, and must be removed when `tsc` reports TS2578 (unused directive). `// @ts-ignore` is forbidden.
 
-## Enforcement backlog
+## ESLint enforcement
 
-These ESLint additions catch the "Seen" failures mechanically; they are code changes for the owner, not part of a rules change. Add them to `eslint.config.mjs` after `...nextTs` and fix the violations in the same change. The matching rules then become [enforced]. ESLint flat config replaces (does not merge) the options of a rule that appears in a later block, so each rule appears once.
+The following rules are enforced via `eslint.config.mjs` blocks placed after `...nextTs`:
 
-```js
-{
-    rules: {
-        "@typescript-eslint/no-unused-vars": "error",
-        "react-hooks/exhaustive-deps": "error",
-        "no-restricted-globals": [
-            "error",
-            { name: "alert", message: "Use the shared toast (UI-5)." },
-            { name: "confirm", message: "Use ConfirmDialog (UI-4)." },
-        ],
-        "no-restricted-properties": [
-            "error",
-            { object: "window", property: "alert", message: "Use the shared toast (UI-5)." },
-            { object: "window", property: "confirm", message: "Use ConfirmDialog (UI-4)." },
-        ],
-    },
-},
-{
-    files: ["app/**/*.{ts,tsx}", "src/**/*.{ts,tsx}"],
-    ignores: ["src/theme.ts"],
-    rules: {
-        "no-restricted-syntax": [
-            "error",
-            { selector: "JSXAttribute[name.name='sx']", message: "Tailwind classes only (UI-1)." },
-            { selector: "JSXAttribute[name.name='style']", message: "Tailwind classes only (UI-1)." },
-            { selector: "Literal[value=/^#[0-9a-fA-F]{3,8}$/]", message: "No hex colors in components (UI-9)." },
-        ],
-        "no-restricted-imports": [
-            "error",
-            {
-                paths: [
-                    { name: "next/router", message: "Import from next/navigation (QUAL-4)." },
-                    { name: "@emotion/styled", message: "Tailwind classes only (UI-1)." },
-                    { name: "@mui/material/styles", importNames: ["styled"], message: "Tailwind classes only (UI-1)." },
-                    { name: "@mui/system", importNames: ["styled"], message: "Tailwind classes only (UI-1)." },
-                ],
-                patterns: ["**/*.module.css", "**/*.module.scss"],
-            },
-        ],
-    },
-},
-```
+- `@typescript-eslint/no-unused-vars` — error
+- `react-hooks/exhaustive-deps` — error
+- `no-restricted-globals` — error: `alert`, `confirm` (UI-4, UI-5). `const { confirm } = useConfirm()` must not trigger.
+- `no-restricted-properties` — error: `window.alert`, `window.confirm` (UI-4, UI-5).
+- `no-restricted-syntax` — error: `sx` prop, inline `style` prop, hex color literals (UI-1, UI-9).
+- `no-restricted-imports` — error: `next/router`, `@emotion/styled`, `@mui/material/styles` `styled`, `@mui/system` `styled` (QUAL-4, UI-1).
+
+ESLint flat config replaces (does not merge) the options of a rule that appears in a later block, so each rule appears once. Additions to `eslint.config.mjs` after `...nextTs` and the matching rules are [enforced].

@@ -22,7 +22,7 @@ class AuthController extends Controller
         if (RateLimiter::tooManyAttempts($throttleKey, 5)) {
             $seconds = RateLimiter::availableIn($throttleKey);
             throw ValidationException::withMessages([
-                'email' => [trans('auth.throttle', ['seconds' => $seconds])],
+                'email' => [__('auth.throttle', ['seconds' => $seconds])],
             ]);
         }
 
@@ -37,7 +37,7 @@ class AuthController extends Controller
         if (! $user || ! Hash::check((string) $request->password, $user->password)) {
             RateLimiter::hit($throttleKey);
             throw ValidationException::withMessages([
-                'email' => [trans('auth.failed')],
+                'email' => [__('auth.failed')],
             ]);
         }
 
@@ -57,7 +57,7 @@ class AuthController extends Controller
         $user = $request->user();
         $user->currentAccessToken()->delete();
 
-        return response()->json(['message' => 'Logged out successfully']);
+        return response()->json(['message' => __('backend.auth.logged_out')]);
     }
 
     public function me(Request $request): JsonResponse

@@ -1,2 +1,5 @@
 /node_modules/
 /backend/database/*.sqlite
+# translation folders
+/backend/lang/
+/frontend/langs/

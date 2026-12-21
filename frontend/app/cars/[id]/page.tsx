@@ -3,6 +3,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRouter, useParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { CarsAPI } from '@/src/api/Cars';
 import { DealersAPI } from '@/src/api/Dealers';
 import { ManufacturersAPI } from '@/src/api/Manufacturers';
@@ -11,11 +12,14 @@ import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormSelectField } from '@/src/components/Form/FormSelectField';
 import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function CarsEditPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const queryClient = useQueryClient();
+  const t = useTranslations('frontend');
+  const { showSnackbar } = useSnackbar();
   const id = Number(params.id);
 
   const { data: carResponse, isLoading: isCarLoading } = useQuery({
@@ -61,7 +65,11 @@ export default function CarsEditPage() {
     mutationFn: (values: CarInput) => CarsAPI.update(id, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['cars'] });
+      showSnackbar(t('toast.updated'), 'success');
       router.back();
+    },
+    onError: () => {
+      showSnackbar(t('error.save_failed'), 'error');
     },
   });
 
@@ -106,11 +114,7 @@ export default function CarsEditPage() {
           required
         />
 
-        <Button
-          type="submit"
-          variant="contained"
-          sx={{ mt: 2, backgroundColor: '#5E6AD2', borderRadius: '6px' }}
-        >
+        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
           Save
         </Button>
       </form>

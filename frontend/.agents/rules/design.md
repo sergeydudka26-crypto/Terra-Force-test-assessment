@@ -50,6 +50,12 @@
 - **Inputs & Forms:** Height `32px`, `1px` border, clear focus ring (`2px` muted accent), inline validation messages.
 - **States:** Every data view must include a clean skeleton loader, an actionable empty state (icon + short explanation + 1 primary CTA), and a non-intrusive error banner.
 
+## Shared UI Components
+
+- **Dialog (`src/components/ui/Dialog.tsx`)**: thin wrapper around MUI `Dialog` that forwards `children` and `props`. Use this for all dialogs instead of importing MUI `Dialog` directly.
+- **ConfirmDialog (`src/components/ui/ConfirmDialog.tsx`)**: shared confirm dialog with `title`, `message`, `onClose`, `onConfirm` props. Button labels come from next-intl `common` namespace (`common.yes`, `common.no`). Use for all destructive actions instead of `window.confirm`.
+- **Snackbar / Toast (`src/providers/SnackbarProvider.tsx`)**: shared toast stack rendered as a fixed bottom-right container (`z-[1400]`, `aria-live="polite"`). Max 5 simultaneous toasts. Auto-close: error 10s, success/info 6s. Each toast is a MUI `Alert` with `role="alert"` and a close button. Exposed via `useSnackbar()`: `showSnackbar(message, severity)` where severity is `error`|`info`|`success`, plus `showError(err, fallback?)`.
+
 ## 6. Strict Anti-Patterns (DO NOT USE)
 
 - NO colorful gradients on backgrounds, cards, or buttons.
@@ -94,7 +100,6 @@ New token pairs are computed with the relative-luminance formula and added here 
 | Muted on canvas / surface / hover            | 6.02 / 5.68 / 5.20 | Muted on canvas / white / hover      | 6.06 / 6.33 / 5.65 |
 | Accent text on canvas / surface / hover      | 6.99 / 6.59 / 6.03 | Accent text on canvas / white        | 5.55 / 5.79        |
 | White on accent fill `#5E6AD2` / `#2563EB`   | 4.70 / 5.17        | White on accent text color `#4F5BC4` | 5.79               |
-| Danger / success / warning on surface        | 4.90 / 7.27 / 8.59 | Danger / success / warning on canvas | 4.63 / 5.25 / 4.81 |
 | FAIL: `#5E6AD2` as text on canvas / hover    | 4.16 / 3.59        | Placeholder `#6B7078` on canvas      | 4.77               |
 | FAIL: `#2563EB` as text on canvas            | 3.79               |                                      |                    |
 | FAIL: disabled `#525760` on canvas / surface | 2.69 / 2.54        |                                      |                    |

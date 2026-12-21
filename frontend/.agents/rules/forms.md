@@ -8,6 +8,8 @@
 - FORM-6 [convention] Required relation fields start empty, not `0`. Selects have a placeholder option and show an empty-state message when there are no options.
 - FORM-7 [convention] Every input has a visible `<label>` (or `aria-label`), the right `type`/`autoComplete`, and its error text is linked with `aria-describedby`.
 - FORM-8 [convention] Many-to-many fields follow what the backend requires (see its FormRequest); do not guess whether an empty selection is allowed.
+- FORM-15 [convention] Destructive actions (delete) use `ConfirmDialog` (UI-4) instead of `window.confirm`. On confirm, the write goes through `useMutation` with `onError` showing the server message (DATA-13).
+- FORM-16 [convention] Successful create/edit mutations show a shared toast via `useSnackbar()` (`showSnackbar(t('toast.created'), 'success')` or `showSnackbar(t('toast.saved'), 'success')`) and failures show `showSnackbar(t('error.save_failed'), 'error')` or the server message. Never `alert()`.
 
 ## Match the API contract
 

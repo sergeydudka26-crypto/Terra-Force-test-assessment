@@ -3,6 +3,7 @@
 import { useMutation, useQueryClient, useQuery } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { UsersAPI } from '@/src/api/Users';
 import { EmployeesAPI } from '@/src/api/Employees';
 import { UserInput } from '@/src/types/User';
@@ -11,10 +12,13 @@ import { FormSelectField } from '@/src/components/Form/FormSelectField';
 import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { PasswordGenerator, PasswordStrength } from '@/src/components/Form/PasswordGenerator';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function UserCreatePage() {
   const router = useRouter();
   const queryClient = useQueryClient();
+  const t = useTranslations('frontend');
+  const { showSnackbar } = useSnackbar();
   const { control, handleSubmit, setValue, watch } = useForm<UserInput>();
   const password = watch('password');
 
@@ -27,19 +31,23 @@ export default function UserCreatePage() {
     mutationFn: (values: UserInput) => UsersAPI.create(values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
+      showSnackbar(t('toast.created'), 'success');
       router.push('/users');
+    },
+    onError: () => {
+      showSnackbar(t('error.save_failed'), 'error');
     },
   });
 
   if (isEmployeesLoading) return <CircularProgress />;
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 4 }}>
-      <Box sx={{ mb: 4, display: 'flex', alignItems: 'center' }}>
-        <Button onClick={() => router.back()} sx={{ color: '#8A8F98', mr: 2 }}>
+    <Container maxWidth="sm" className="mt-4">
+      <Box className="mb-4 flex items-center">
+        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
           <ArrowBackIcon />
         </Button>
-        <Typography variant="h5" sx={{ fontWeight: 600 }}>
+        <Typography variant="h5" className="font-semibold">
           Create User
         </Typography>
       </Box>
@@ -47,7 +55,7 @@ export default function UserCreatePage() {
         <FormTextField name="name" control={control} label="Name" required />
         <FormTextField name="email" control={control} label="Email" required type="email" />
 
-        <Box sx={{ position: 'relative' }}>
+        <Box className="relative">
           <FormTextField
             name="password"
             control={control}
@@ -79,11 +87,7 @@ export default function UserCreatePage() {
           }
         />
 
-        <Button
-          type="submit"
-          variant="contained"
-          sx={{ mt: 2, backgroundColor: '#5E6AD2', borderRadius: '6px' }}
-        >
+        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
           Create
         </Button>
       </form>

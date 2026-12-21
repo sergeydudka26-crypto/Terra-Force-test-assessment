@@ -95,7 +95,7 @@ class DealerController extends Controller
     {
         if ($dealer->cars()->exists() || $dealer->employees()->exists()) {
             return response()->json([
-                'message' => 'You can\'t delete entity with relations.',
+                'message' => __('backend.error.cannot_delete_with_relations'),
             ], 409);
         }
 

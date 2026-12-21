@@ -63,7 +63,7 @@ class UserController extends Controller
     public function destroy(User $user): JsonResponse
     {
         if ($user->id === auth()->id()) {
-            return response()->json(['message' => 'Cannot delete yourself'], 403);
+            return response()->json(['message' => __('backend.error.cannot_delete_self')], 403);
         }
 
         $user->delete();

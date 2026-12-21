@@ -15,6 +15,8 @@ const eslintConfig = defineConfig([
     rules: {
       "@typescript-eslint/no-explicit-any": "error",
       "no-console": "error",
+      "no-restricted-globals": ["error", "alert", "confirm"],
+      "no-restricted-properties": ["error", { object: "window", property: "alert" }, { object: "window", property: "confirm" }],
       "unused-imports/no-unused-imports": "error",
       "unused-imports/no-unused-vars": [
         "warn",

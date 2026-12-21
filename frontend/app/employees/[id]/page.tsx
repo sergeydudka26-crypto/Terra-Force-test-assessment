@@ -3,6 +3,7 @@
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRouter, useParams } from 'next/navigation';
+import { useTranslations } from 'next-intl';
 import { EmployeesAPI } from '@/src/api/Employees';
 import { EmployeeInput } from '@/src/types/Employee';
 import { FormTextField } from '@/src/components/Form/FormTextField';
@@ -11,12 +12,15 @@ import { DealersAPI } from '@/src/api/Dealers';
 import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { useEffect } from 'react';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function EmployeeEditPage() {
   const router = useRouter();
   const params = useParams();
   const id = Number(params.id);
   const queryClient = useQueryClient();
+  const t = useTranslations('frontend');
+  const { showSnackbar } = useSnackbar();
   const { control, handleSubmit, reset } = useForm<EmployeeInput>();
 
   const { data: employeeData, isLoading: isEmployeeLoading } = useQuery({
@@ -42,24 +46,28 @@ export default function EmployeeEditPage() {
     mutationFn: (values: EmployeeInput) => EmployeesAPI.update(id, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['employees'] });
+      showSnackbar(t('toast.saved'), 'success');
       router.push('/employees');
+    },
+    onError: () => {
+      showSnackbar(t('error.save_failed'), 'error');
     },
   });
 
   if (isLoading)
     return (
-      <Box sx={{ display: 'flex', justifyContent: 'center', p: 4 }}>
+      <Box className="flex justify-center p-4">
         <CircularProgress />
       </Box>
     );
 
   return (
-    <Container maxWidth="sm" sx={{ mt: 4 }}>
-      <Box sx={{ mb: 4, display: 'flex', alignItems: 'center' }}>
-        <Button onClick={() => router.back()} sx={{ color: '#8A8F98', mr: 2 }}>
+    <Container maxWidth="sm" className="mt-4">
+      <Box className="mb-4 flex items-center">
+        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
           <ArrowBackIcon />
         </Button>
-        <Typography variant="h5" sx={{ fontWeight: 600 }}>
+        <Typography variant="h5" className="font-semibold">
           Edit Employee
         </Typography>
       </Box>
@@ -93,11 +101,7 @@ export default function EmployeeEditPage() {
           required
         />
 
-        <Button
-          type="submit"
-          variant="contained"
-          sx={{ mt: 2, backgroundColor: '#5E6AD2', borderRadius: '6px' }}
-        >
+        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
           Update
         </Button>
       </form>

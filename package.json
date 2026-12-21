@@ -1,14 +1,16 @@
 {
     "private": true,
     "scripts": {
-        "setup": "npm install --prefix . && composer --working-dir=backend install && npm --prefix frontend install && node setup-backend.mjs",
+        "setup": "npm install --prefix . && composer --working-dir=backend install && npm --prefix frontend install && node setup-backend.mjs && cd backend && php artisan app:build-lang",
         "dev:backend": "composer --working-dir=backend run dev",
         "dev:frontend": "npm --prefix frontend run dev",
         "dev": "concurrently -k -n backend,frontend \"npm:dev:backend\" \"npm:dev:frontend\"",
         "db:migrate": "php backend/artisan migrate",
         "db:seed": "php backend/artisan db:seed",
         "backend-test": "php backend/vendor/bin/phpunit backend/tests",
-        "frontend-test": "npm --prefix frontend run test"
+        "frontend-test": "npm --prefix frontend run test",
+        "app:build-lang": "cd backend && php artisan app:build-lang",
+        "test-all": "cd backend && ./vendor/bin/pint --test && ./vendor/bin/phpstan analyse --no-progress --memory-limit=1G && php artisan test && cd ../frontend && npm run test-all"
     },
     "devDependencies": {
         "concurrently": "^10.1.0"

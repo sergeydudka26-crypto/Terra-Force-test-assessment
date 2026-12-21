@@ -1,14 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import {
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogContentText,
-  DialogTitle,
-  Button,
-} from '@mui/material';
+import { ConfirmDialog } from '@/src/components/ui/ConfirmDialog';
 
 interface ConfirmContextType {
   confirm: (title: string, message: string) => Promise<boolean>;
@@ -37,18 +30,15 @@ export const ConfirmProvider = ({ children }: { children: ReactNode }) => {
   return (
     <ConfirmContext.Provider value={{ confirm }}>
       {children}
-      <Dialog open={!!dialog} onClose={() => handleClose(false)}>
-        <DialogTitle>{dialog?.title}</DialogTitle>
-        <DialogContent>
-          <DialogContentText>{dialog?.message}</DialogContentText>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => handleClose(false)}>No</Button>
-          <Button onClick={() => handleClose(true)} autoFocus>
-            Yes
-          </Button>
-        </DialogActions>
-      </Dialog>
+      {dialog && (
+        <ConfirmDialog
+          open={true}
+          title={dialog.title}
+          message={dialog.message}
+          onClose={() => handleClose(false)}
+          onConfirm={() => handleClose(true)}
+        />
+      )}
     </ConfirmContext.Provider>
   );
 };

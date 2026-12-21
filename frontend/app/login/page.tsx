@@ -1,21 +1,21 @@
 'use client';
 
 import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 import { useAuth } from '@/src/providers/AuthProvider';
 import { request, ApiError } from '@/src/api/client';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 import { Box, Button, TextField, Typography, Container } from '@mui/material';
-import { Snackbar } from '@/src/components/ui/Snackbar';
 
 export default function LoginPage() {
+  const t = useTranslations('frontend');
+  const { showSnackbar } = useSnackbar();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState<string | null>(null);
-  const [snackbarOpen, setSnackbarOpen] = useState(false);
   const { login } = useAuth();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setError(null);
     try {
       const data = await request<{ access_token: string }>('/auth/login', {
         method: 'POST',
@@ -23,27 +23,21 @@ export default function LoginPage() {
       });
       login(data.access_token);
     } catch (err: unknown) {
-      setSnackbarOpen(true);
+      let message = t('error.login_failed');
       if (err instanceof ApiError) {
-        setError(err.message || 'Login failed');
-      } else {
-        setError('Login failed');
+        message = err.message || message;
       }
+      showSnackbar(message, 'error');
     }
   };
 
   return (
     <Container maxWidth="xs">
-      <Box sx={{ mt: 8, display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <Box className="mt-[100px] flex flex-col items-center">
         <Typography component="h1" variant="h5">
           Sign in
         </Typography>
-        <Snackbar
-          message={error || 'Login failed'}
-          isOpen={snackbarOpen}
-          onClose={() => setSnackbarOpen(false)}
-        />
-        <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1 }}>
+        <Box component="form" onSubmit={handleSubmit} className="mt-4">
           <TextField
             margin="normal"
             required
@@ -64,7 +58,7 @@ export default function LoginPage() {
             value={password}
             onChange={(e) => setPassword(e.target.value)}
           />
-          <Button type="submit" fullWidth variant="contained" sx={{ mt: 3, mb: 2 }}>
+          <Button type="submit" fullWidth variant="contained" className="mt-4 mb-2">
             Sign In
           </Button>
         </Box>

@@ -49,3 +49,6 @@ next-env.d.ts
 # CI artifacts
 /install.log
 /.storybook/storybook.lock
+
+# translation folders
+/langs/

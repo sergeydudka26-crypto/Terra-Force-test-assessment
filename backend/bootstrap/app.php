@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Exceptions\DomainConflictException;
 use App\Http\Middleware\ApiAuthenticate;
+use App\Http\Middleware\SetLocale;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -22,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'auth' => ApiAuthenticate::class,
         ]);
+
+        $middleware->appendToGroup('api', SetLocale::class);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

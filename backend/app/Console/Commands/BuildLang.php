@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Console\Commands;
 
+use App\Enums\Language;
 use App\Enums\Service;
 use App\Models\Translate;
 use Illuminate\Console\Attributes\Description;
@@ -11,23 +12,39 @@ use Illuminate\Console\Attributes\Signature;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\File;
 
-#[Signature('app:build-lang')]
+#[Signature('app:build-lang {--backend-path= : Backend language output directory} {--frontend-path= : Frontend language output directory}')]
 #[Description('Build language files from database')]
 class BuildLang extends Command
 {
     public function handle(): void
     {
-        $languages = ['english', 'ukrainian', 'spain', 'french', 'german'];
-        $services = [Service::Common, Service::Back];
+        $paths = [
+            $this->option('backend-path') ?? base_path('lang') => [Service::Common, Service::Back],
+            $this->option('frontend-path') ?? base_path('../frontend/langs') => [Service::Front, Service::Common],
+        ];
 
-        $translates = Translate::whereIn('service', $services)->get();
+        $languages = Language::cases();
 
-        foreach ($languages as $language) {
-            $data = $translates->pluck($language, 'alias')->toArray();
-            $content = "<?php\n\ndeclare(strict_types=1);\n\nreturn ".var_export($data, true).";\n";
+        foreach ($paths as $directory => $services) {
+            $serviceValues = [];
+            foreach ($services as $service) {
+                $serviceValues[] = $service->value;
+            }
 
-            $path = lang_path("{$language}.php");
-            File::put($path, $content);
+            $rows = Translate::whereIn('service', $serviceValues)->get();
+
+            foreach ($languages as $language) {
+                $data = $rows->mapWithKeys(
+                    fn (Translate $row): array => [$row->alias => $row->{$language->column()}],
+                )->toArray();
+
+                $content = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n";
+
+                $destination = rtrim($directory, '/').'/'.$language->value.'.json';
+
+                File::ensureDirectoryExists(dirname($destination));
+                File::put($destination, $content);
+            }
         }
 
         $this->info('Language files built successfully.');

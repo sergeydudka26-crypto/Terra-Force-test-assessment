@@ -11,6 +11,23 @@ export class ApiError extends Error {
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:8000/api/v1';
 
+const SUPPORTED_LOCALES = ['en', 'uk', 'es', 'fr', 'de'];
+
+function resolveAcceptLanguage(): string {
+  if (typeof window === 'undefined') return 'en';
+  try {
+    const stored = localStorage.getItem('locale');
+    if (stored && SUPPORTED_LOCALES.includes(stored)) {
+      return stored;
+    }
+  } catch {
+    // localStorage may be unavailable
+  }
+  const nav = navigator.language ?? navigator.languages?.[0] ?? 'en';
+  const primary = nav.split('-')[0].toLowerCase();
+  return SUPPORTED_LOCALES.includes(primary) ? primary : 'en';
+}
+
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const token = typeof window !== 'undefined' ? localStorage.getItem('token') : null;
   const res = await fetch(`${BASE_URL}${path}`, {
@@ -18,6 +35,7 @@ export async function request<T>(path: string, init?: RequestInit): Promise<T> {
     ...init,
     headers: {
       Accept: 'application/json',
+      'Accept-Language': resolveAcceptLanguage(),
       ...(init?.body ? { 'Content-Type': 'application/json' } : {}),
       ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...init?.headers,

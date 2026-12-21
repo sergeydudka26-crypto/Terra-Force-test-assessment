@@ -2,6 +2,7 @@
 
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { useState, useMemo, createContext } from 'react';
+import { IntlProvider } from 'next-intl';
 import { AuthProvider } from './AuthProvider';
 import { ThemeProvider, useMediaQuery, CssBaseline } from '@mui/material';
 import { getTheme } from '../theme';
@@ -32,12 +33,14 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <ThemeContext.Provider value={{ mode, setMode }}>
       <QueryClientProvider client={queryClient}>
         <AuthProvider>
-          <ThemeProvider theme={theme}>
-            <CssBaseline />
-            <ConfirmProvider>
-              <SnackbarProvider>{children}</SnackbarProvider>
-            </ConfirmProvider>
-          </ThemeProvider>
+          <IntlProvider locale="en">
+            <ThemeProvider theme={theme}>
+              <CssBaseline />
+              <ConfirmProvider>
+                <SnackbarProvider>{children}</SnackbarProvider>
+              </ConfirmProvider>
+            </ThemeProvider>
+          </IntlProvider>
         </AuthProvider>
       </QueryClientProvider>
     </ThemeContext.Provider>

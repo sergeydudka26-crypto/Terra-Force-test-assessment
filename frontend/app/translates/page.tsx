@@ -1,12 +1,15 @@
 'use client';
 
 import { useState, useEffect, useCallback } from 'react';
+import { useTranslations } from 'next-intl';
 import { Typography, Container, Paper } from '@mui/material';
 import { DataGrid } from '@/src/components/DataGrid/DataGrid';
 import { Translates, Translate } from '@/src/api/Translates';
-import { Snackbar } from '@/src/components/ui/Snackbar';
+import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
 export default function TranslatesPage() {
+  const t = useTranslations('frontend');
+  const { showSnackbar } = useSnackbar();
   const [rows, setRows] = useState<Translate[]>([]);
   const [rowCount, setRowCount] = useState(0);
   const [page, setPage] = useState(1);
@@ -14,8 +17,6 @@ export default function TranslatesPage() {
   const [filters, setFilters] = useState({});
   const [sort, setSort] = useState({});
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [snackbarOpen, setSnackbarOpen] = useState(false);
 
   const loadData = useCallback(async () => {
     setLoading(true);
@@ -24,12 +25,11 @@ export default function TranslatesPage() {
       setRows(response.data);
       setRowCount(response.total);
     } catch {
-      setError('Failed to load translations');
-      setSnackbarOpen(true);
+      showSnackbar(t('error.load_failed'), 'error');
     } finally {
       setLoading(false);
     }
-  }, [page, limit, filters, sort]);
+  }, [page, limit, filters, sort, t, showSnackbar]);
 
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect
@@ -48,16 +48,11 @@ export default function TranslatesPage() {
   ];
 
   return (
-    <Container maxWidth="lg" sx={{ mt: 4 }}>
+    <Container maxWidth="lg" className="mt-4">
       <Typography variant="h4" gutterBottom>
         Translations
       </Typography>
-      <Snackbar
-        message={error || ''}
-        isOpen={snackbarOpen}
-        onClose={() => setSnackbarOpen(false)}
-      />
-      <Paper sx={{ p: 2 }}>
+      <Paper className="p-2">
         <DataGrid
           rows={rows}
           rowCount={rowCount}
