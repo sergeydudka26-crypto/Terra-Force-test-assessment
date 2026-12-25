@@ -14,6 +14,7 @@ import {
 import { DataGridHeader } from './DataGridHeader';
 import { DataGridPagination } from './DataGridPagination';
 import React from 'react';
+import DataGridPageHeader from './DataGridPageHeader';
 
 export interface ColumnDefinition<T> {
   field: string;
@@ -21,6 +22,7 @@ export interface ColumnDefinition<T> {
   width?: number;
   sortable?: boolean;
   filterable?: boolean;
+  filterValues?: Record<string, string>[];
   type?: 'text' | 'number';
   valueGetter?: (value: unknown, row: T) => unknown;
   renderCell?: (params: { row: T }) => React.ReactNode;
@@ -33,6 +35,8 @@ export type Row = {
 };
 
 interface DataGridProps<T> {
+  title: string;
+  createHref?: string;
   rows: T[];
   rowCount: number;
   columns: ColumnDefinition<T>[];
@@ -48,6 +52,8 @@ interface DataGridProps<T> {
 }
 
 export function DataGrid<T>({
+  title,
+  createHref,
   rows,
   rowCount,
   columns,
@@ -63,6 +69,8 @@ export function DataGrid<T>({
 }: DataGridProps<T>) {
   return (
     <div className="min-w-full overflow-x-auto">
+      <DataGridPageHeader title={title} href={createHref} />
+
       <TableContainer component={Paper}>
         <Table>
           <TableHead>

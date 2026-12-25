@@ -2,21 +2,19 @@
 
 import { useRouter } from 'next/navigation';
 import { DataGrid } from '@/src/components/DataGrid/DataGrid';
-import { Dealer } from '@/src/types/Dealer';
-import { useEffect, useState } from 'react';
 import useFilters from '@/src/components/DataGrid/hooks/useFilters';
 import usePage from '@/src/components/DataGrid/hooks/usePage';
 import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { DealersAPI } from '@/src/api/Dealers';
-import { Box, Typography, Container } from '@mui/material';
-import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import { useTranslations } from 'next-intl';
+import { Box, Container } from '@mui/material';
+import { EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
 import { useConfirm } from '@/src/providers/ConfirmProvider';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import { useQuery } from '@tanstack/react-query';
 
 export default function DealersPage() {
-  const [dealers, setDealers] = useState<Dealer[]>([]);
-  const [total, setTotal] = useState<number>(0);
-  const [refresh, setRefresh] = useState(false);
+  const t = useTranslations('frontend');
 
   const { filters, setAllFilters } = useFilters();
   const { page, limit, setPageAndLimit, resetPage } = usePage();
@@ -26,33 +24,24 @@ export default function DealersPage() {
   const { confirm } = useConfirm();
   const { showSnackbar } = useSnackbar();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const response = await DealersAPI.list({ filters, sort, page, limit });
-
-      setDealers(response.data);
-      setTotal(response.total);
-    };
-
-    fetchData();
-  }, [filters, page, limit, sort, refresh]);
+  const { data, refetch, isLoading } = useQuery({
+    queryKey: ['dealers', { filters, page, limit, sort }],
+    queryFn: () => DealersAPI.list({ filters, sort, page, limit }),
+    staleTime: 5000,
+  });
 
   return (
     <Container maxWidth="lg">
-      <Box className="mb-4 flex justify-between items-center">
-        <Typography variant="h4" className="font-semibold">
-          Dealers Page
-        </Typography>
-        <CreateButton href="/dealers/create">Create</CreateButton>
-      </Box>
-
       <DataGrid
-        rows={dealers}
-        rowCount={total}
+        title={t('dealers.page.list')}
+        createHref="/dealers/create"
+        rows={data?.data ?? []}
+        rowCount={data?.total ?? 0}
         filters={filters}
         sort={sort}
         page={page}
         limit={limit}
+        loading={isLoading}
         onFilterChange={(newFilters) => {
           setAllFilters(newFilters);
           resetPage();
@@ -67,24 +56,24 @@ export default function DealersPage() {
         getRowId={(row) => row.id}
         columns={[
           { field: 'id', headerName: 'ID', width: 50 },
-          { field: 'name', headerName: 'Name', width: 200 },
-          { field: 'country', headerName: 'Country', width: 100 },
-          { field: 'city', headerName: 'City', width: 100 },
+          { field: 'name', headerName: t('dealers.fields.name'), width: 200 },
+          { field: 'country', headerName: t('dealers.fields.country'), width: 100 },
+          { field: 'city', headerName: t('dealers.fields.city'), width: 100 },
           {
             field: 'cars_count',
-            headerName: 'Cars',
+            headerName: t('dealers.fields.cars'),
             width: 100,
             type: 'number',
           },
           {
             field: 'employees_count',
-            headerName: 'Employees',
+            headerName: t('dealers.fields.employees'),
             width: 100,
             type: 'number',
           },
           {
             field: 'actions',
-            headerName: 'Actions',
+            headerName: t('dealers.fields.actions'),
             width: 150,
             sortable: false,
             filterable: false,
@@ -93,12 +82,18 @@ export default function DealersPage() {
                 <EditIconButton onClick={() => router.push(`/dealers/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {
-                    if (await confirm('Delete Dealer', 'Delete this dealer?')) {
+                    if (
+                      await confirm(
+                        t('confirm.delete_dealer.title'),
+                        t('confirm.delete_dealer.message'),
+                      )
+                    ) {
                       try {
                         await DealersAPI.delete(params.row.id);
-                        setRefresh((current) => !current);
+                        refetch();
+                        showSnackbar(t('toast.deleted'), 'success');
                       } catch {
-                        showSnackbar("Can't delete dealer! Maybe it has relations.");
+                        showSnackbar(t('dealers.error.delete'), 'error');
                       }
                     }
                   }}

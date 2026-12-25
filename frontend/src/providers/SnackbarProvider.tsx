@@ -77,7 +77,7 @@ export const SnackbarProvider = ({ children }: { children: ReactNode }) => {
             key={toast.id}
             severity={toast.severity}
             onClose={() => removeToast(toast.id)}
-            className="rounded-[8px] shadow-lg border border-white/20"
+            className="rounded-lg shadow-lg border border-white/20"
             role="alert"
           >
             {toast.message}

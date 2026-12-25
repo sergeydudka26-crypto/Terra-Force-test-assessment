@@ -19,15 +19,23 @@ class BuildLang extends Command
     public function handle(): void
     {
         $paths = [
-            $this->option('backend-path') ?? base_path('lang') => [Service::Common, Service::Back],
-            $this->option('frontend-path') ?? base_path('../frontend/langs') => [Service::Front, Service::Common],
+            [
+                'directory' => $this->option('backend-path') ?? base_path('lang'),
+                'services' => [Service::Common, Service::Back],
+                'nest' => false,
+            ],
+            [
+                'directory' => $this->option('frontend-path') ?? base_path('../frontend/langs'),
+                'services' => [Service::Front, Service::Common],
+                'nest' => true,
+            ],
         ];
 
         $languages = Language::cases();
 
-        foreach ($paths as $directory => $services) {
+        foreach ($paths as $entry) {
             $serviceValues = [];
-            foreach ($services as $service) {
+            foreach ($entry['services'] as $service) {
                 $serviceValues[] = $service->value;
             }
 
@@ -38,9 +46,13 @@ class BuildLang extends Command
                     fn (Translate $row): array => [$row->alias => $row->{$language->column()}],
                 )->toArray();
 
+                if ($entry['nest']) {
+                    $data = $this->nestAliases($data);
+                }
+
                 $content = json_encode($data, JSON_UNESCAPED_UNICODE | JSON_PRETTY_PRINT | JSON_UNESCAPED_SLASHES)."\n";
 
-                $destination = rtrim($directory, '/').'/'.$language->value.'.json';
+                $destination = rtrim($entry['directory'], '/').'/'.$language->value.'.json';
 
                 File::ensureDirectoryExists(dirname($destination));
                 File::put($destination, $content);
@@ -48,5 +60,35 @@ class BuildLang extends Command
         }
 
         $this->info('Language files built successfully.');
+    }
+
+    /**
+     * Convert flat dot-notation aliases (e.g. "frontend.toast.created") into
+     * nested objects (e.g. {"frontend": {"toast": {"created": "..."}}}).
+     * Used only for the frontend path; the backend keeps flat aliases (I18N-3).
+     *
+     * @param  array<string, mixed>  $flat
+     * @return array<string, mixed>
+     */
+    private function nestAliases(array $flat): array
+    {
+        $result = [];
+        foreach ($flat as $alias => $value) {
+            $parts = explode('.', $alias);
+            $last = array_pop($parts);
+            $pointer = &$result;
+            foreach ($parts as $part) {
+                $existing = $pointer[$part] ?? null;
+                if (! is_array($existing)) {
+                    $pointer[$part] = [];
+                    $existing = [];
+                }
+                $pointer = &$pointer[$part];
+            }
+            $pointer[$last] = $value;
+            unset($pointer);
+        }
+
+        return $result;
     }
 }

@@ -9,10 +9,13 @@ import { EmployeeInput } from '@/src/types/Employee';
 import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormSelectField } from '@/src/components/Form/FormSelectField';
 import { DealersAPI } from '@/src/api/Dealers';
-import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { Container } from '@mui/material';
+import PageHeader from '@/src/components/PageHeader';
 import { useEffect } from 'react';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import { employeeStatusList } from '@/src/types/enums';
+import Loading from '@/src/components/Loading/Loading';
 
 export default function EmployeeEditPage() {
   const router = useRouter();
@@ -20,6 +23,7 @@ export default function EmployeeEditPage() {
   const id = Number(params.id);
   const queryClient = useQueryClient();
   const t = useTranslations('frontend');
+  const statusT = useTranslations('enum');
   const { showSnackbar } = useSnackbar();
   const { control, handleSubmit, reset } = useForm<EmployeeInput>();
 
@@ -46,7 +50,7 @@ export default function EmployeeEditPage() {
     mutationFn: (values: EmployeeInput) => EmployeesAPI.update(id, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['employees'] });
-      showSnackbar(t('toast.saved'), 'success');
+      showSnackbar(t('toast.updated'), 'success');
       router.push('/employees');
     },
     onError: () => {
@@ -54,56 +58,85 @@ export default function EmployeeEditPage() {
     },
   });
 
-  if (isLoading)
-    return (
-      <Box className="flex justify-center p-4">
-        <CircularProgress />
-      </Box>
-    );
+  if (isLoading) return <Loading />;
 
   return (
     <Container maxWidth="sm" className="mt-4">
-      <Box className="mb-4 flex items-center">
-        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
-          <ArrowBackIcon />
-        </Button>
-        <Typography variant="h5" className="font-semibold">
-          Edit Employee
-        </Typography>
-      </Box>
+      <PageHeader title={t('employees.page.edit', { id })} />
       <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
-        <FormTextField name="first_name" control={control} label="First Name" required />
-        <FormTextField name="last_name" control={control} label="Last Name" required />
+        <FormTextField
+          name="first_name"
+          control={control}
+          label={t('employees.fields.first_name')}
+          required
+        />
+
+        <FormTextField
+          name="last_name"
+          control={control}
+          label={t('employees.fields.last_name')}
+          required
+        />
+
         <FormTextField
           name="email"
           control={control}
-          label="Email"
+          label={t('employees.fields.email')}
           required
           type="email"
           inputProps={{ readOnly: true }}
         />
-        <FormTextField name="phone" control={control} label="Phone" />
-        <FormTextField name="position" control={control} label="Position" required />
-        <FormTextField name="department" control={control} label="Department" required />
-        <FormTextField name="salary" control={control} label="Salary" type="number" />
+
+        <FormSelectField
+          name="status"
+          control={control}
+          label={t('employees.fields.status')}
+          options={
+            employeeStatusList.map((item) => ({ label: statusT(item.label), value: item.enum })) ??
+            []
+          }
+        />
+
+        <FormTextField name="phone" control={control} label={t('employees.fields.phone')} />
+
+        <FormTextField
+          name="position"
+          control={control}
+          label={t('employees.fields.position')}
+          required
+        />
+
+        <FormTextField
+          name="department"
+          control={control}
+          label={t('employees.fields.department')}
+          required
+        />
+
+        <FormTextField
+          name="salary"
+          control={control}
+          label={t('employees.fields.salary')}
+          type="number"
+        />
+
         <FormTextField
           name="hire_date"
           control={control}
-          label="Hire Date"
+          label={t('employees.fields.hire_date')}
           type="date"
           InputLabelProps={{ shrink: true }}
         />
+
         <FormSelectField
           name="dealer_id"
           control={control}
-          label="Dealer"
+          label={t('employees.fields.dealer')}
           options={dealersData?.data.map((d) => ({ label: d.name, value: d.id })) ?? []}
           required
         />
 
-        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
-          Update
-        </Button>
+        <UpdateButton />
       </form>
     </Container>
   );

@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, ReactNode } from 'react';
-import { ConfirmDialog } from '@/src/components/ui/ConfirmDialog';
+import { ConfirmDialog } from '@/src/components/ConfirmDialog/ConfirmDialog';
 
 interface ConfirmContextType {
   confirm: (title: string, message: string) => Promise<boolean>;

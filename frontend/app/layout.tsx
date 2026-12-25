@@ -1,5 +1,4 @@
 import type { Metadata } from 'next';
-import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 import Sidebar from '@/src/components/Sidebar/Sidebar';
 import Navbar from '@/src/components/Navbar/Navbar';
@@ -7,24 +6,16 @@ import { Providers } from '@/src/providers/Providers';
 import { AuthGuard } from '@/src/components/AuthGuard';
 import { Box } from '@mui/material';
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
-
 export const metadata: Metadata = {
   title: 'TerraForce testing assessment',
   description: 'TerraForce testing assessment',
 };
 
+export const instant = false;
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
+    <html lang="en" className={`h-full antialiased`}>
       <body className="min-h-full flex">
         <Providers>
           <AuthGuard>

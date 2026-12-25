@@ -7,10 +7,12 @@ import { useTranslations } from 'next-intl';
 import { UsersAPI } from '@/src/api/Users';
 import { UserInput } from '@/src/types/User';
 import { FormTextField } from '@/src/components/Form/FormTextField';
-import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
+import { Button, Box, Container } from '@mui/material';
 import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import { useEffect } from 'react';
+import PageHeader from '@/src/components/PageHeader';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import Loading from '@/src/components/Loading/Loading';
 
 export default function UserEditPage() {
   const router = useRouter();
@@ -21,7 +23,7 @@ export default function UserEditPage() {
   const { showSnackbar } = useSnackbar();
   const { control, handleSubmit, reset } = useForm<UserInput>();
 
-  const { data, isLoading } = useQuery({
+  const { data, isLoading, isError } = useQuery({
     queryKey: ['users', id],
     queryFn: () => UsersAPI.get(id),
   });
@@ -32,11 +34,17 @@ export default function UserEditPage() {
     }
   }, [data, reset]);
 
+  useEffect(() => {
+    if (isError) {
+      showSnackbar(t('error.save_failed'), 'error');
+    }
+  }, [isError, t, showSnackbar]);
+
   const mutation = useMutation({
     mutationFn: (values: UserInput) => UsersAPI.update(id, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['users'] });
-      showSnackbar(t('toast.saved'), 'success');
+      showSnackbar(t('toast.updated'), 'success');
       router.push('/users');
     },
     onError: () => {
@@ -44,36 +52,49 @@ export default function UserEditPage() {
     },
   });
 
-  if (isLoading)
+  if (isLoading) {
+    return <Loading />;
+  }
+
+  if (isError) {
     return (
-      <Box className="flex justify-center p-4">
-        <CircularProgress />
-      </Box>
+      <Container maxWidth="sm" className="mt-4">
+        <Box className="mb-4 text-red-500">{t('error.save_failed')}</Box>
+      </Container>
     );
+  }
 
   return (
     <Container maxWidth="sm" className="mt-4">
       <Box className="mb-4 flex items-center">
-        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
+        <Button onClick={() => router.back()} className="text-fg-muted mr-2">
           <ArrowBackIcon />
         </Button>
-        <Typography variant="h5" className="font-semibold">
-          Edit User
-        </Typography>
+        <PageHeader title={t('frontend.users.page.update', { id })} />
       </Box>
       <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
-        <FormTextField name="name" control={control} label="Name" required />
+        <FormTextField
+          name="name"
+          control={control}
+          label={t('frontend.users.form.name')}
+          required
+        />
         <FormTextField
           name="email"
           control={control}
-          label="Email"
+          label={t('frontend.users.form.email')}
           required
           type="email"
           inputProps={{ readOnly: true }}
         />
-        <FormTextField name="password" control={control} label="New Password" type="password" />
+        <FormTextField
+          name="password"
+          control={control}
+          label={t('frontend.users.form.new_password')}
+          type="password"
+        />
 
-        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
+        <Button type="submit" variant="contained" className="mt-2 bg-accent rounded-[6px]">
           Update
         </Button>
       </form>

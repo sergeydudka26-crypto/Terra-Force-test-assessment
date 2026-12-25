@@ -10,6 +10,7 @@ import {
   DialogTitle,
   Button,
 } from '@mui/material';
+import { ArrowBack, Delete } from '@mui/icons-material';
 
 interface ConfirmDialogProps {
   open: boolean;
@@ -34,9 +35,22 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
       <DialogContent>
         <DialogContentText>{message}</DialogContentText>
       </DialogContent>
-      <DialogActions>
-        <Button onClick={onClose}>{t('no')}</Button>
-        <Button onClick={onConfirm} autoFocus>
+      <DialogActions
+        sx={{
+          display: 'flex',
+          justifyContent: 'space-between',
+        }}
+      >
+        <Button variant="contained" color="primary" onClick={onClose} startIcon={<ArrowBack />}>
+          {t('no')}
+        </Button>
+        <Button
+          variant="contained"
+          color="error"
+          onClick={onConfirm}
+          startIcon={<Delete />}
+          autoFocus
+        >
           {t('yes')}
         </Button>
       </DialogActions>

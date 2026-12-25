@@ -2,23 +2,23 @@
 
 import { useRouter } from 'next/navigation';
 import { DataGrid } from '@/src/components/DataGrid/DataGrid';
-import { useEffect, useState } from 'react';
 import useFilters from '@/src/components/DataGrid/hooks/useFilters';
 import usePage from '@/src/components/DataGrid/hooks/usePage';
 import useSort from '@/src/components/DataGrid/hooks/useSort';
-import { Employee } from '@/src/types/Employee';
 import { EmployeesAPI } from '@/src/api/Employees';
-import { Box, Typography, Container } from '@mui/material';
-import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import { useTranslations } from 'next-intl';
+import { Box, Container } from '@mui/material';
+import { EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
 import { useConfirm } from '@/src/providers/ConfirmProvider';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import { useQuery } from '@tanstack/react-query';
 
 export default function EmployeesPage() {
+  const t = useTranslations('frontend');
+  const statusT = useTranslations('enum');
+
   const { confirm } = useConfirm();
   const { showSnackbar } = useSnackbar();
-  const [employees, setEmployees] = useState<Employee[]>([]);
-  const [total, setTotal] = useState<number>(0);
-  const [refresh, setRefresh] = useState(false);
 
   const { filters, setAllFilters } = useFilters();
   const { page, limit, setPageAndLimit, resetPage } = usePage();
@@ -26,33 +26,24 @@ export default function EmployeesPage() {
 
   const router = useRouter();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const response = await EmployeesAPI.list({ filters, sort, page, limit });
-
-      setEmployees(response.data);
-      setTotal(response.total);
-    };
-
-    fetchData();
-  }, [filters, page, limit, sort, refresh]);
+  const { data, refetch, isLoading } = useQuery({
+    queryKey: ['employees', { filters, page, limit, sort }],
+    queryFn: () => EmployeesAPI.list({ filters, sort, page, limit }),
+    staleTime: 5000,
+  });
 
   return (
     <Container maxWidth="lg">
-      <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography variant="h4" sx={{ fontWeight: 600 }}>
-          Employees
-        </Typography>
-        <CreateButton href="/employees/create">Create</CreateButton>
-      </Box>
-
       <DataGrid
-        rows={employees}
-        rowCount={total}
+        title={t('employees.page.list')}
+        createHref="/employees/create"
+        rows={data?.data ?? []}
+        rowCount={data?.total ?? 0}
         filters={filters}
         sort={sort}
         page={page}
         limit={limit}
+        loading={isLoading}
         onFilterChange={(newFilters) => {
           setAllFilters(newFilters);
           resetPage();
@@ -67,19 +58,25 @@ export default function EmployeesPage() {
         getRowId={(row) => row.id}
         columns={[
           { field: 'id', headerName: 'ID', width: 50 },
-          { field: 'first_name', headerName: 'First Name', width: 150 },
-          { field: 'last_name', headerName: 'Last Name', width: 150 },
-          { field: 'email', headerName: 'Email', width: 200 },
+          { field: 'first_name', headerName: t('employees.fields.first_name'), width: 150 },
+          { field: 'last_name', headerName: t('employees.fields.last_name'), width: 150 },
+          { field: 'email', headerName: t('employees.fields.email'), width: 200 },
           {
             field: 'dealer',
-            headerName: 'Dealer',
+            headerName: t('employees.fields.dealer'),
             width: 150,
             valueGetter: (_, row) => row.dealer?.name ?? '',
           },
-          { field: 'status', headerName: 'Status', width: 150 },
+          {
+            field: 'status',
+            headerName: t('employees.fields.status'),
+            width: 150,
+            renderCell: (params) =>
+              params.row.status && statusT(`employee_status.${params.row.status}`),
+          },
           {
             field: 'actions',
-            headerName: 'Actions',
+            headerName: t('employees.fields.actions'),
             width: 200,
             sortable: false,
             filterable: false,
@@ -88,12 +85,18 @@ export default function EmployeesPage() {
                 <EditIconButton onClick={() => router.push(`/employees/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {
-                    if (await confirm('Delete Employee', 'Delete this employee?')) {
+                    if (
+                      await await confirm(
+                        t('confirm.delete_employee.title'),
+                        t('confirm.delete_employee.message'),
+                      )
+                    ) {
                       try {
                         await EmployeesAPI.delete(params.row.id);
-                        setRefresh((current) => !current);
+                        refetch();
+                        showSnackbar(t('toast.deleted'), 'success');
                       } catch {
-                        showSnackbar('Failed to delete employee', 'error');
+                        showSnackbar(t('error.server_error'), 'error');
                       }
                     }
                   }}

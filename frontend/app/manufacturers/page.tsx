@@ -2,23 +2,21 @@
 
 import { useRouter } from 'next/navigation';
 import { DataGrid } from '@/src/components/DataGrid/DataGrid';
-import { useEffect, useState } from 'react';
 import useFilters from '@/src/components/DataGrid/hooks/useFilters';
 import usePage from '@/src/components/DataGrid/hooks/usePage';
 import useSort from '@/src/components/DataGrid/hooks/useSort';
-import { Manufacturer } from '@/src/types/Manufacturer';
 import { ManufacturersAPI } from '@/src/api/Manufacturers';
-import { Box, Typography, Container } from '@mui/material';
-import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import { useTranslations } from 'next-intl';
+import { Box, Container } from '@mui/material';
+import { EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
 import { useConfirm } from '@/src/providers/ConfirmProvider';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import { useQuery } from '@tanstack/react-query';
 
 export default function ManufacturersPage() {
+  const t = useTranslations('frontend');
   const { confirm } = useConfirm();
   const { showSnackbar } = useSnackbar();
-  const [manufacturers, setManufacturers] = useState<Manufacturer[]>([]);
-  const [total, setTotal] = useState<number>(0);
-  const [refresh, setRefresh] = useState(false);
 
   const { filters, setAllFilters } = useFilters();
   const { page, limit, setPageAndLimit, resetPage } = usePage();
@@ -26,33 +24,24 @@ export default function ManufacturersPage() {
 
   const router = useRouter();
 
-  useEffect(() => {
-    const fetchData = async () => {
-      const response = await ManufacturersAPI.list({ filters, sort, page, limit });
-
-      setManufacturers(response.data);
-      setTotal(response.total);
-    };
-
-    fetchData();
-  }, [filters, page, limit, sort, refresh]);
+  const { data, refetch, isLoading } = useQuery({
+    queryKey: ['manufacturers', { filters, page, limit, sort }],
+    queryFn: () => ManufacturersAPI.list({ filters, sort, page, limit }),
+    staleTime: 5000,
+  });
 
   return (
     <Container maxWidth="lg">
-      <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography variant="h4" sx={{ fontWeight: 600 }}>
-          Manufacturers Page
-        </Typography>
-        <CreateButton href="/manufacturers/create">Create</CreateButton>
-      </Box>
-
       <DataGrid
-        rows={manufacturers}
-        rowCount={total}
+        title={t('manufacturers.page.list')}
+        createHref="/manufacturers/create"
+        rows={data?.data ?? []}
+        rowCount={data?.total ?? 0}
         filters={filters}
         sort={sort}
         page={page}
         limit={limit}
+        loading={isLoading}
         onFilterChange={(newFilters) => {
           setAllFilters(newFilters);
           resetPage();
@@ -67,23 +56,23 @@ export default function ManufacturersPage() {
         getRowId={(row) => row.id}
         columns={[
           { field: 'id', headerName: 'ID', width: 50 },
-          { field: 'name', headerName: 'Name', width: 100 },
-          { field: 'country', headerName: 'Country', width: 100 },
+          { field: 'name', headerName: t('manufacturers.fields.name'), width: 100 },
+          { field: 'country', headerName: t('manufacturers.fields.country'), width: 100 },
           {
             field: 'cars_count',
-            headerName: 'Cars',
+            headerName: t('manufacturers.fields.cars'),
             width: 100,
             type: 'number',
           },
           {
             field: 'dealers_count',
-            headerName: 'Dealers',
+            headerName: t('manufacturers.fields.dealers'),
             width: 100,
             type: 'number',
           },
           {
             field: 'actions',
-            headerName: 'Actions',
+            headerName: t('manufacturers.fields.actions'),
             width: 150,
             sortable: false,
             filterable: false,
@@ -92,12 +81,18 @@ export default function ManufacturersPage() {
                 <EditIconButton onClick={() => router.push(`/manufacturers/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {
-                    if (await confirm('Delete Manufacturer', 'Delete this manufacturer?')) {
+                    if (
+                      await confirm(
+                        t('frontend.confirm.delete_manufacturer.title'),
+                        t('frontend.confirm.delete_manufacturer.message'),
+                      )
+                    ) {
                       try {
                         await ManufacturersAPI.delete(params.row.id);
-                        setRefresh((current) => !current);
+                        refetch();
+                        showSnackbar(t('toast.deleted'), 'success');
                       } catch {
-                        showSnackbar('Failed to delete manufacturer', 'error');
+                        showSnackbar(t('error.cannot_delete_manufacturer'), 'error');
                       }
                     }
                   }}

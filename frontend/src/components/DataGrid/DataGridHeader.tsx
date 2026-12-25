@@ -1,6 +1,15 @@
-import { TableCell, TableRow, TableSortLabel, TextField } from '@mui/material';
+import {
+  FormControl,
+  MenuItem,
+  Select,
+  TableCell,
+  TableRow,
+  TableSortLabel,
+  TextField,
+} from '@mui/material';
 import { ColumnDefinition } from './DataGrid';
 import { useEffect, useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 interface DataGridHeaderProps<T> {
   columns: ColumnDefinition<T>[];
@@ -25,6 +34,7 @@ export function DataGridHeader<T>({
 }: DataGridHeaderProps<T>) {
   const [prevFilters, setPrevFilters] = useState<Record<string, string>>(filters);
   const [localFilters, setLocalFilters] = useState<Record<string, string>>(filters);
+  const t = useTranslations('common');
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -82,7 +92,46 @@ export function DataGridHeader<T>({
       <TableRow>
         {columns.map((column) => (
           <TableCell key={`filter-${column.field}`}>
-            {column.filterable !== false && (
+            {column.filterValues && (
+              <FormControl fullWidth size="small">
+                <Select
+                  displayEmpty
+                  value={localFilters[column.field] ?? ''}
+                  onChange={(e) => {
+                    handleFilterChange(column.field, e.target.value);
+                  }}
+                  renderValue={(selected) => {
+                    if (!selected) {
+                      return t('all');
+                    }
+                    for (const entry of column.filterValues ?? []) {
+                      if (selected in entry) {
+                        return entry[selected];
+                      }
+                    }
+                    return String(selected);
+                  }}
+                  sx={{
+                    '& .MuiInputBase-input': {
+                      fontSize: '13px',
+                      lineHeight: 1.2,
+                      padding: '4px 6px',
+                    },
+                  }}
+                >
+                  <MenuItem value="">{t('all')}</MenuItem>
+                  {column.filterValues?.flatMap((entry) =>
+                    Object.entries(entry).map(([key, label]) => (
+                      <MenuItem key={key} value={key}>
+                        {label}
+                      </MenuItem>
+                    )),
+                  )}
+                </Select>
+              </FormControl>
+            )}
+
+            {!column.filterValues && column.filterable !== false && (
               <TextField
                 size="small"
                 sx={{
@@ -97,9 +146,9 @@ export function DataGridHeader<T>({
                 onChange={(e) => {
                   handleFilterChange(column.field, e.target.value);
                 }}
-                placeholder={`Filter by ${column.headerName}`}
+                placeholder={`${column.headerName}`}
                 inputProps={{
-                  'aria-label': `Filter by ${column.headerName}`,
+                  'aria-label': `${column.headerName}`,
                 }}
               />
             )}

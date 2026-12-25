@@ -2,57 +2,47 @@
 
 import { useRouter } from 'next/navigation';
 import { DataGrid } from '@/src/components/DataGrid/DataGrid';
-import { useEffect, useState } from 'react';
 import useFilters from '@/src/components/DataGrid/hooks/useFilters';
 import usePage from '@/src/components/DataGrid/hooks/usePage';
 import useSort from '@/src/components/DataGrid/hooks/useSort';
-import { User } from '@/src/types/User';
 import { UsersAPI } from '@/src/api/Users';
-import { Box, Typography, Container } from '@mui/material';
-import { CreateButton, EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import { Box, Container } from '@mui/material';
+import { EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
 import { useConfirm } from '@/src/providers/ConfirmProvider';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import DateCell from '@/src/components/DataGrid/DateCell';
+import { useTranslations } from 'next-intl';
+import { useQuery } from '@tanstack/react-query';
 
 export default function UsersPage() {
   const { confirm } = useConfirm();
   const { showSnackbar } = useSnackbar();
-  const [users, setUsers] = useState<User[]>([]);
-  const [total, setTotal] = useState<number>(0);
-  const [refresh, setRefresh] = useState(false);
+  const t = useTranslations('frontend');
+
+  const router = useRouter();
 
   const { filters, setAllFilters } = useFilters();
   const { page, limit, setPageAndLimit, resetPage } = usePage();
   const { sort, setAllSort } = useSort();
 
-  const router = useRouter();
-
-  useEffect(() => {
-    const fetchData = async () => {
-      const response = await UsersAPI.list({ filters, sort, page, limit });
-
-      setUsers(response.data);
-      setTotal(response.total);
-    };
-
-    fetchData();
-  }, [filters, page, limit, sort, refresh]);
+  const { data, refetch, isLoading } = useQuery({
+    queryKey: ['users', { filters, page, limit, sort }],
+    queryFn: () => UsersAPI.list({ filters, sort, page, limit }),
+    staleTime: 5000,
+  });
 
   return (
     <Container maxWidth="lg">
-      <Box sx={{ mb: 4, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-        <Typography variant="h4" sx={{ fontWeight: 600 }}>
-          Users
-        </Typography>
-        <CreateButton href="/users/create">Create</CreateButton>
-      </Box>
-
       <DataGrid
-        rows={users}
-        rowCount={total}
+        title={t('users.page.list')}
+        createHref="/users/create"
+        rows={data?.data ?? []}
+        rowCount={data?.total ?? 0}
         filters={filters}
         sort={sort}
         page={page}
         limit={limit}
+        loading={isLoading}
         onFilterChange={(newFilters) => {
           setAllFilters(newFilters);
           resetPage();
@@ -66,27 +56,43 @@ export default function UsersPage() {
         }}
         getRowId={(row) => row.id}
         columns={[
-          { field: 'id', headerName: 'ID', width: 50 },
-          { field: 'name', headerName: 'Name', width: 200 },
-          { field: 'email', headerName: 'Email', width: 200 },
-          { field: 'employee_id', headerName: 'Employee ID', width: 120 },
-          { field: 'created_at', headerName: 'Created At', width: 150 },
-          { field: 'updated_at', headerName: 'Updated At', width: 150 },
+          { field: 'id', headerName: t('datagrid.header.id'), width: 50 },
+          { field: 'name', headerName: t('datagrid.header.name'), width: 200 },
+          { field: 'email', headerName: t('datagrid.header.email'), width: 200 },
+          { field: 'employee_id', headerName: t('datagrid.header.employee_id'), width: 120 },
+          {
+            field: 'created_at',
+            headerName: t('datagrid.header.created_at'),
+            width: 150,
+            renderCell: (params) => <DateCell value={params.row.created_at} />,
+          },
+          {
+            field: 'updated_at',
+            headerName: t('datagrid.header.updated_at'),
+            width: 150,
+            renderCell: (params) => <DateCell value={params.row.updated_at} />,
+          },
           {
             field: 'actions',
-            headerName: 'Actions',
+            headerName: t('datagrid.header.actions'),
             width: 200,
             sortable: false,
             filterable: false,
             renderCell: (params) => (
-              <Box sx={{ display: 'flex', gap: 1 }}>
-                <EditIconButton onClick={() => router.push(`/users/${params.row.id}`)} />
+              <Box className="flex gap-1">
+                <EditIconButton onClick={() => router.push(`/manufacturers/${params.row.id}`)} />
                 <DeleteIconButton
                   onClick={async () => {
-                    if (await confirm('Delete User', 'Delete this user?')) {
+                    if (
+                      await confirm(
+                        t('confirm.delete_user.title'),
+                        t('confirm.delete_user.message'),
+                      )
+                    ) {
                       try {
                         await UsersAPI.delete(params.row.id);
-                        setRefresh((current) => !current);
+                        refetch();
+                        showSnackbar(t('toast.deleted'), 'success');
                       } catch {
                         showSnackbar('Failed to delete user', 'error');
                       }

@@ -21,7 +21,7 @@ export const PasswordStrength = ({ password }: { password: string }) => {
   const color: 'success' | 'warning' | 'error' =
     strength === 100 ? 'success' : strength === 50 ? 'warning' : 'error';
   return (
-    <Box sx={{ mt: 1 }}>
+    <Box className="mt-1">
       <LinearProgress variant="determinate" value={strength} color={color} />
       <Typography variant="caption">Strength</Typography>
     </Box>

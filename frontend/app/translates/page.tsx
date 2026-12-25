@@ -2,8 +2,9 @@
 
 import { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
-import { Typography, Container, Paper } from '@mui/material';
+import { Container } from '@mui/material';
 import { DataGrid } from '@/src/components/DataGrid/DataGrid';
+import PageHeader from '@/src/components/PageHeader';
 import { Translates, Translate } from '@/src/api/Translates';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
@@ -48,29 +49,26 @@ export default function TranslatesPage() {
   ];
 
   return (
-    <Container maxWidth="lg" className="mt-4">
-      <Typography variant="h4" gutterBottom>
-        Translations
-      </Typography>
-      <Paper className="p-2">
-        <DataGrid
-          rows={rows}
-          rowCount={rowCount}
-          columns={columns}
-          filters={filters}
-          sort={sort}
-          page={page}
-          limit={limit}
-          onFilterChange={setFilters}
-          onSortChange={setSort}
-          onPaginationChange={(p, l) => {
-            setPage(p);
-            setLimit(l);
-          }}
-          loading={loading}
-          getRowId={(row) => row.id}
-        />
-      </Paper>
+    <Container maxWidth="lg">
+      <DataGrid
+        title={t('frontend.translates.page.list')}
+        createHref="/translates/create"
+        rows={rows}
+        rowCount={rowCount}
+        columns={columns}
+        filters={filters}
+        sort={sort}
+        page={page}
+        limit={limit}
+        onFilterChange={setFilters}
+        onSortChange={setSort}
+        onPaginationChange={(p, l) => {
+          setPage(p);
+          setLimit(l);
+        }}
+        loading={loading}
+        getRowId={(row) => row.id}
+      />
     </Container>
   );
 }

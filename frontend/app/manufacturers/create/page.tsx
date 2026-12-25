@@ -8,10 +8,12 @@ import { ManufacturersAPI } from '@/src/api/Manufacturers';
 import { DealersAPI } from '@/src/api/Dealers';
 import { ManufacturerInput } from '@/src/types/Manufacturer';
 import { FormTextField } from '@/src/components/Form/FormTextField';
-import { FormSelectField } from '@/src/components/Form/FormSelectField';
-import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { Container } from '@mui/material';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import PageHeader from '@/src/components/PageHeader';
+import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import { FormMultiSelectField } from '@/src/components/Form/FormMultiSelectField';
+import Loading from '@/src/components/Loading/Loading';
 
 export default function ManufacturerCreatePage() {
   const router = useRouter();
@@ -37,38 +39,33 @@ export default function ManufacturerCreatePage() {
     },
   });
 
-  if (isLoading)
-    return (
-      <Box className="flex justify-center p-4">
-        <CircularProgress />
-      </Box>
-    );
+  if (isLoading) return <Loading />;
 
   return (
     <Container maxWidth="sm" className="mt-4">
-      <Box className="mb-4 flex items-center">
-        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
-          <ArrowBackIcon />
-        </Button>
-        <Typography variant="h5" className="font-semibold">
-          Create Manufacturer
-        </Typography>
-      </Box>
+      <PageHeader title={t('manufacturers.page.create')} />
       <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
-        <FormTextField name="name" control={control} label="Name" required />
-        <FormTextField name="country" control={control} label="Country" required />
+        <FormTextField
+          name="name"
+          control={control}
+          label={t('manufacturers.fields.name')}
+          required
+        />
+        <FormTextField
+          name="country"
+          control={control}
+          label={t('manufacturers.fields.country')}
+          required
+        />
 
-        {/* Dealer selection needs MultiSelect, using SelectField as a placeholder for now */}
-        <FormSelectField
+        <FormMultiSelectField
           name="dealer_id"
           control={control}
-          label="Dealers"
+          label={t('manufacturers.fields.dealers')}
           options={dealersData?.data.map((d) => ({ label: d.name, value: d.id })) ?? []}
         />
 
-        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
-          Create
-        </Button>
+        <UpdateButton />
       </form>
     </Container>
   );

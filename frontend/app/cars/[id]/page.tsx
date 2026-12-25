@@ -10,24 +10,33 @@ import { ManufacturersAPI } from '@/src/api/Manufacturers';
 import { CarInput } from '@/src/types/Car';
 import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormSelectField } from '@/src/components/Form/FormSelectField';
-import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { Container } from '@mui/material';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import PageHeader from '@/src/components/PageHeader';
+import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import {
+  bodyTypeList,
+  carConditionList,
+  carTrimList,
+  driveTypeList,
+  fuelTypeList,
+  transmissionList,
+} from '@/src/types/enums';
+import Loading from '@/src/components/Loading/Loading';
 
 export default function CarsEditPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const queryClient = useQueryClient();
   const t = useTranslations('frontend');
+  const statusT = useTranslations('enum');
   const { showSnackbar } = useSnackbar();
   const id = Number(params.id);
 
-  const { data: carResponse, isLoading: isCarLoading } = useQuery({
+  const { data: car, isLoading: isCarLoading } = useQuery({
     queryKey: ['cars', id],
     queryFn: () => CarsAPI.get(id),
   });
-
-  const car = carResponse;
 
   const { data: manufacturersData, isLoading: isManufacturersLoading } = useQuery({
     queryKey: ['manufacturers'],
@@ -73,50 +82,137 @@ export default function CarsEditPage() {
     },
   });
 
-  if (isCarLoading || isManufacturersLoading || isDealersLoading) {
-    return (
-      <Box className="flex justify-center p-4">
-        <CircularProgress />
-      </Box>
-    );
+  if (isCarLoading) {
+    return <Loading />;
   }
 
   return (
     <Container maxWidth="sm" className="mt-4">
-      <Box className="mb-4 flex items-center">
-        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
-          <ArrowBackIcon />
-        </Button>
-        <Typography variant="h5" className="font-semibold">
-          Edit Car
-        </Typography>
-      </Box>
+      <PageHeader title={t('cars.page.edit', { id })} />
       <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
-        <FormTextField name="model" control={control} label="Model" required />
-        <FormTextField name="color" control={control} label="Color" required />
-        <FormTextField name="vin" control={control} label="VIN" required />
-        <FormTextField name="year" control={control} label="Year" type="number" required />
-        <FormTextField name="price" control={control} label="Price (USD)" type="number" required />
+        <FormTextField name="model" control={control} label={t('cars.fields.model')} required />
+        <FormTextField name="color" control={control} label={t('cars.fields.color')} required />
+        <FormTextField name="vin" control={control} label={t('cars.fields.VIN')} required />
+
+        <FormSelectField
+          name="status"
+          control={control}
+          label={t('cars.fields.status')}
+          options={[
+            { value: 'in_transit', label: statusT('car_status.in_transit') },
+            { value: 'in_stock', label: statusT('car_status.in_stock') },
+            { value: 'reserved', label: statusT('car_status.reserved') },
+            { value: 'sold', label: statusT('car_status.sold') },
+            { value: 'withdrawn', label: statusT('car_status.withdrawn') },
+          ]}
+          required
+        />
+
+        <FormSelectField
+          name="body_type"
+          control={control}
+          label={t('cars.fields.body_type')}
+          options={bodyTypeList.map((item) => ({ value: item.enum, label: statusT(item.label) }))}
+          required
+        />
+
+        <FormSelectField
+          name="condition"
+          control={control}
+          label={t('cars.fields.condition')}
+          options={carConditionList.map((item) => ({
+            value: item.enum,
+            label: statusT(item.label),
+          }))}
+          required
+        />
+
+        <FormSelectField
+          name="drive_type"
+          control={control}
+          label={t('cars.fields.drive_type')}
+          options={driveTypeList.map((item) => ({
+            value: item.enum,
+            label: statusT(item.label),
+          }))}
+          required
+        />
+
+        <FormTextField
+          name="engine_volume"
+          control={control}
+          label={t('cars.fields.engine_volume')}
+          type="number"
+        />
+
+        <FormSelectField
+          name="fuel_type"
+          control={control}
+          label={t('cars.fields.fuel_type')}
+          options={fuelTypeList.map((item) => ({
+            value: item.enum,
+            label: statusT(item.label),
+          }))}
+          required
+        />
+
+        <FormSelectField
+          name="transmission"
+          control={control}
+          label={t('cars.fields.transmission')}
+          options={transmissionList.map((item) => ({
+            value: item.enum,
+            label: statusT(item.label),
+          }))}
+          required
+        />
+
+        <FormSelectField
+          name="trim_level"
+          control={control}
+          label={t('cars.fields.trim_level')}
+          options={carTrimList.map((item) => ({
+            value: item.enum,
+            label: statusT(item.label),
+          }))}
+          required
+        />
+
+        <FormTextField
+          name="year"
+          control={control}
+          label={t('cars.fields.year')}
+          type="number"
+          required
+        />
+
+        <FormTextField
+          name="price"
+          control={control}
+          label={t('cars.fields.price')}
+          type="number"
+          required
+        />
 
         <FormSelectField
           name="manufacturer_id"
           control={control}
-          label="Manufacturer"
+          label={t('cars.fields.manufacturer')}
           options={manufacturersData?.data.map((m) => ({ label: m.name, value: m.id })) ?? []}
+          disabled={isManufacturersLoading}
           required
         />
 
         <FormSelectField
           name="dealer_id"
           control={control}
-          label="Dealer"
+          label={t('cars.fields.dealer')}
           options={dealersData?.data.map((d) => ({ label: d.name, value: d.id })) ?? []}
+          disabled={isDealersLoading}
           required
         />
 
-        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
-          Save
-        </Button>
+        <UpdateButton />
       </form>
     </Container>
   );

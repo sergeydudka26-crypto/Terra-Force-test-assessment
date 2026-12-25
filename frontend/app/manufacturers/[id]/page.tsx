@@ -9,9 +9,11 @@ import { DealersAPI } from '@/src/api/Dealers';
 import { ManufacturerInput } from '@/src/types/Manufacturer';
 import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormMultiSelectField } from '@/src/components/Form/FormMultiSelectField';
-import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { Container } from '@mui/material';
+import PageHeader from '@/src/components/PageHeader';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import Loading from '@/src/components/Loading/Loading';
 
 export default function ManufacturersEditPage() {
   const params = useParams<{ id: string }>();
@@ -44,7 +46,7 @@ export default function ManufacturersEditPage() {
     mutationFn: (values: ManufacturerInput) => ManufacturersAPI.update(id, values),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['manufacturers'] });
-      showSnackbar(t('toast.saved'), 'success');
+      showSnackbar(t('toast.updated'), 'success');
       router.back();
     },
     onError: () => {
@@ -53,38 +55,35 @@ export default function ManufacturersEditPage() {
   });
 
   if (isManufacturerLoading || dealersLoading) {
-    return (
-      <Box className="flex justify-center p-4">
-        <CircularProgress />
-      </Box>
-    );
+    return <Loading />;
   }
 
   return (
     <Container maxWidth="sm" className="mt-4">
-      <Box className="mb-4 flex items-center">
-        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
-          <ArrowBackIcon />
-        </Button>
-        <Typography variant="h5" className="font-semibold">
-          Edit Manufacturer
-        </Typography>
-      </Box>
+      <PageHeader title={t('manufacturers.page.edit', { id })} />
       <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
-        <FormTextField name="name" control={control} label="Name" required />
-        <FormTextField name="country" control={control} label="Country" required />
+        <FormTextField
+          name="name"
+          control={control}
+          label={t('manufacturers.fields.name')}
+          required
+        />
+        <FormTextField
+          name="country"
+          control={control}
+          label={t('manufacturers.fields.country')}
+          required
+        />
 
         <FormMultiSelectField
           name="dealer_id"
           control={control}
-          label="Dealers"
+          label={t('manufacturers.fields.dealers')}
           options={dealersData?.data.map((d) => ({ label: d.name, value: d.id })) ?? []}
           required
         />
 
-        <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
-          Save
-        </Button>
+        <UpdateButton />
       </form>
     </Container>
   );

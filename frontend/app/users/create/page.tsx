@@ -9,10 +9,11 @@ import { EmployeesAPI } from '@/src/api/Employees';
 import { UserInput } from '@/src/types/User';
 import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormSelectField } from '@/src/components/Form/FormSelectField';
-import { Box, Button, Typography, Container, CircularProgress } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { Button, Box, Container } from '@mui/material';
+import PageHeader from '@/src/components/PageHeader';
 import { PasswordGenerator, PasswordStrength } from '@/src/components/Form/PasswordGenerator';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
+import Loading from '@/src/components/Loading/Loading';
 
 export default function UserCreatePage() {
   const router = useRouter();
@@ -20,7 +21,7 @@ export default function UserCreatePage() {
   const t = useTranslations('frontend');
   const { showSnackbar } = useSnackbar();
   const { control, handleSubmit, setValue, watch } = useForm<UserInput>();
-  const password = watch('password');
+  const password = watch('password') ?? '';
 
   const { data: employeesData, isLoading: isEmployeesLoading } = useQuery({
     queryKey: ['employees'],
@@ -39,56 +40,54 @@ export default function UserCreatePage() {
     },
   });
 
-  if (isEmployeesLoading) return <CircularProgress />;
+  if (isEmployeesLoading) return <Loading />;
 
   return (
     <Container maxWidth="sm" className="mt-4">
-      <Box className="mb-4 flex items-center">
-        <Button onClick={() => router.back()} className="text-[#8A8F98] mr-2">
-          <ArrowBackIcon />
-        </Button>
-        <Typography variant="h5" className="font-semibold">
-          Create User
-        </Typography>
-      </Box>
+      <PageHeader title={t('frontend.users.page.create')} />
       <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
-        <FormTextField name="name" control={control} label="Name" required />
-        <FormTextField name="email" control={control} label="Email" required type="email" />
-
+        <FormTextField
+          name="name"
+          control={control}
+          label={t('frontend.users.form.name')}
+          required
+        />
+        <FormTextField
+          name="email"
+          control={control}
+          label={t('frontend.users.form.email')}
+          required
+          type="email"
+        />
         <Box className="relative">
           <FormTextField
             name="password"
             control={control}
-            label="Password"
+            label={t('frontend.users.form.password')}
             required
             type="password"
           />
           <PasswordGenerator onGenerate={(p) => setValue('password', p)} />
         </Box>
         <PasswordStrength password={password || ''} />
-
         <FormTextField
           name="confirm_password"
           control={control}
-          label="Confirm Password"
+          label={t('frontend.users.form.confirm_password')}
           required
           type="password"
         />
-
         <FormSelectField
           name="employee_id"
           control={control}
-          label="Employee"
-          options={
-            employeesData?.data.map((e) => ({
-              label: `${e.first_name} ${e.last_name}`,
-              value: e.id,
-            })) ?? []
-          }
+          label={t('frontend.users.form.employee')}
+          options={(employeesData?.data ?? []).map((e) => ({
+            label: `${e.first_name} ${e.last_name}`,
+            value: e.id,
+          }))}
         />
-
         <Button type="submit" variant="contained" className="mt-2 bg-brand rounded-[6px]">
-          Create
+          {t('frontend.users.button.create')}
         </Button>
       </form>
     </Container>

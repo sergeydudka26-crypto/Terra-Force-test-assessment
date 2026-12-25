@@ -1,8 +1,6 @@
 'use client';
 
 import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
-import Loading from '@/src/components/Loading/Loading';
-
 import { useRouter } from 'next/navigation';
 import { request } from '@/src/api/client';
 import { API_CONFIG } from '@/src/config/api';
@@ -12,9 +10,13 @@ interface User {
   email: string;
 }
 
+export type AuthStatus = 'loading' | 'authenticated' | 'anonymous';
+
 interface AuthContextType {
   token: string | null;
   user: User | null;
+  status: AuthStatus;
+  isLoading: boolean;
   login: (token: string) => void;
   logout: () => void;
   isAuthenticated: boolean;
@@ -23,10 +25,29 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType>({
   token: null,
   user: null,
+  status: 'loading',
+  isLoading: true,
   login: () => {},
   logout: () => {},
   isAuthenticated: false,
 });
+
+function readStoredUser(): User | null {
+  if (typeof window === 'undefined') {
+    return null;
+  }
+
+  const raw = localStorage.getItem('user');
+  if (!raw) {
+    return null;
+  }
+
+  try {
+    return JSON.parse(raw) as User;
+  } catch {
+    return null;
+  }
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [token, setToken] = useState<string | null>(() => {
@@ -35,41 +56,64 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
     return null;
   });
-  const [status, setStatus] = useState<'loading' | 'authenticated' | 'anonymous'>('loading');
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<User | null>(readStoredUser);
+  const [status, setStatus] = useState<AuthStatus>(() => {
+    if (typeof window !== 'undefined' && localStorage.getItem('token')) {
+      return 'loading';
+    }
+    return 'anonymous';
+  });
   const router = useRouter();
 
   useEffect(() => {
     const storedToken = localStorage.getItem('token');
 
-    if (storedToken) {
-      request<User>(API_CONFIG.AUTH.ME)
-        .then((user) => {
-          setUser(user);
-          setStatus('authenticated');
-        })
-        .catch(() => {
-          localStorage.removeItem('token');
-          localStorage.removeItem('user');
-          setToken(null);
-          setUser(null);
-          setStatus('anonymous');
-        });
-    } else {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- Auth initialization requires async status update
-      setStatus('anonymous');
+    if (!storedToken) {
+      return;
     }
+
+    let cancelled = false;
+
+    request<User>(API_CONFIG.AUTH.ME)
+      .then((fetchedUser) => {
+        if (cancelled) return;
+        localStorage.setItem('user', JSON.stringify(fetchedUser));
+        setUser(fetchedUser);
+        setStatus('authenticated');
+      })
+      .catch(() => {
+        if (cancelled) return;
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        setToken(null);
+        setUser(null);
+        setStatus('anonymous');
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const login = (newToken: string) => {
     localStorage.setItem('token', newToken);
     setToken(newToken);
-    request<User>(API_CONFIG.AUTH.ME).then((user) => {
-      localStorage.setItem('user', JSON.stringify(user));
-      setUser(user);
-      setStatus('authenticated');
-      router.push('/');
-    });
+    setStatus('loading');
+
+    request<User>(API_CONFIG.AUTH.ME)
+      .then((fetchedUser) => {
+        localStorage.setItem('user', JSON.stringify(fetchedUser));
+        setUser(fetchedUser);
+        setStatus('authenticated');
+        router.push('/');
+      })
+      .catch(() => {
+        localStorage.removeItem('token');
+        localStorage.removeItem('user');
+        setToken(null);
+        setUser(null);
+        setStatus('anonymous');
+      });
   };
 
   const logout = () => {
@@ -83,11 +127,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     });
   };
 
-  if (status === 'loading') return <Loading />;
-
   return (
     <AuthContext.Provider
-      value={{ token, user, login, logout, isAuthenticated: status === 'authenticated' }}
+      value={{
+        token,
+        user,
+        status,
+        isLoading: status === 'loading',
+        login,
+        logout,
+        isAuthenticated: status === 'authenticated',
+      }}
     >
       {children}
     </AuthContext.Provider>

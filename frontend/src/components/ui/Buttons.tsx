@@ -1,40 +1,36 @@
-import { Button, IconButton } from '@mui/material';
-import AddIcon from '@mui/icons-material/Add';
+'use client';
+
+import { IconButton } from '@mui/material';
 import EditIcon from '@mui/icons-material/Edit';
 import DeleteIcon from '@mui/icons-material/Delete';
-import Link from 'next/link';
-import React from 'react';
+import { useTranslations } from 'next-intl';
 
-export const CreateButton = ({ href, children }: { href: string; children: React.ReactNode }) => (
-  <Button
-    component={Link}
-    href={href}
-    variant="contained"
-    startIcon={<AddIcon />}
-    sx={{ backgroundColor: 'primary.main', borderRadius: '6px' }}
-  >
-    {children}
-  </Button>
-);
+export const EditIconButton = ({ onClick }: { onClick: () => void }) => {
+  const t = useTranslations('button');
+  return (
+    <IconButton
+      onClick={onClick}
+      color="primary"
+      size="small"
+      title={t('edit')}
+      aria-label={t('edit')}
+    >
+      <EditIcon fontSize="small" />
+    </IconButton>
+  );
+};
 
-export const EditIconButton = ({ onClick }: { onClick: () => void }) => (
-  <IconButton
-    onClick={onClick}
-    color="primary"
-    size="small"
-    sx={{ border: '1px solid', borderColor: 'divider', borderRadius: '6px' }}
-  >
-    <EditIcon fontSize="small" />
-  </IconButton>
-);
-
-export const DeleteIconButton = ({ onClick }: { onClick: () => void }) => (
-  <IconButton
-    onClick={onClick}
-    color="error"
-    size="small"
-    sx={{ border: '1px solid', borderColor: 'divider', borderRadius: '6px' }}
-  >
-    <DeleteIcon fontSize="small" />
-  </IconButton>
-);
+export const DeleteIconButton = ({ onClick }: { onClick: () => void }) => {
+  const t = useTranslations('button');
+  return (
+    <IconButton
+      onClick={onClick}
+      color="error"
+      size="small"
+      title={t('delete')}
+      aria-label={t('delete')}
+    >
+      <DeleteIcon fontSize="small" />
+    </IconButton>
+  );
+};

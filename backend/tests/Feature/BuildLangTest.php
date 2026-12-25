@@ -130,6 +130,8 @@ class BuildLangTest extends TestCase
         $frontend = json_decode(File::get($this->tempFrontendDir.'/en.json'), true);
 
         $this->assertArrayHasKey('common.alias', $backend);
-        $this->assertArrayHasKey('common.alias', $frontend);
+        $this->assertArrayHasKey('common', $frontend);
+        $this->assertArrayHasKey('alias', $frontend['common']);
+        $this->assertEquals('Common', $frontend['common']['alias']);
     }
 }
