@@ -1,9 +1,10 @@
-import { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { PasswordGenerator, PasswordStrength } from './PasswordGenerator';
 
 const meta = {
   title: 'Form/Password',
   component: PasswordGenerator,
+  tags: ['autodocs'],
   parameters: {
     layout: 'centered',
   },

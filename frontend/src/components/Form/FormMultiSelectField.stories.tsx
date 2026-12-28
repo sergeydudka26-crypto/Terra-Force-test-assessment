@@ -1,4 +1,4 @@
-import { Meta, StoryObj } from '@storybook/react';
+import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { FormMultiSelectField } from './FormMultiSelectField';
 import { useForm, FormProvider } from 'react-hook-form';
 import React from 'react';
@@ -6,6 +6,7 @@ import React from 'react';
 const meta = {
   title: 'Form/FormMultiSelectField',
   component: FormMultiSelectField,
+  tags: ['autodocs'],
   parameters: {
     layout: 'centered',
   },
