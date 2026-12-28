@@ -1,0 +1,309 @@
+{
+    "enum": {
+        "body_type": {
+            "sedan": "Sedán",
+            "hatchback": "Hatchback",
+            "liftback": "Liftback",
+            "wagon": "Familiar",
+            "coupe": "Coupé",
+            "convertible": "Descapotable",
+            "suv": "SUV",
+            "crossover": "Crossover",
+            "minivan": "Monovolumen",
+            "pickup": "Pickup",
+            "van": "Furgoneta"
+        },
+        "car_condition": {
+            "new": "Nuevo",
+            "used": "Usado",
+            "refurbished": "Reacondicionado"
+        },
+        "car_status": {
+            "in_transit": "En tránsito",
+            "in_stock": "En stock",
+            "reserved": "Reservado",
+            "sold": "Vendido",
+            "withdrawn": "Retirado"
+        },
+        "car_trim": {
+            "base": "Base",
+            "comfort": "Confort",
+            "business": "Ejecutivo",
+            "premium": "Premium",
+            "sport": "Deportivo"
+        },
+        "drive_type": {
+            "fwd": "Tracción delantera",
+            "rwd": "Tracción trasera",
+            "awd": "Tracción total (AWD)",
+            "4wd": "Tracción 4x4"
+        },
+        "employee_status": {
+            "active": "Activo",
+            "inactive": "Inactivo"
+        },
+        "fuel_type": {
+            "petrol": "Gasolina",
+            "diesel": "Diésel",
+            "hybrid": "Híbrido",
+            "plug_in_hybrid": "Híbrido enchufable",
+            "electric": "Eléctrico",
+            "lpg": "GLP"
+        },
+        "transmission": {
+            "manual": "Manual",
+            "automatic": "Automática",
+            "cvt": "CVT",
+            "dual_clutch": "Doble embrague",
+            "amt": "AMT"
+        }
+    },
+    "common": {
+        "yes": "Sí",
+        "no": "No",
+        "all": "Todos"
+    },
+    "frontend": {
+        "toast": {
+            "created": "Creado con éxito.",
+            "updated": "Actualizado con éxito.",
+            "deleted": "Eliminado con éxito."
+        },
+        "navbar": {
+            "home": "Inicio",
+            "cars": "Coches",
+            "dealers": "Concesionarios",
+            "manufacturers": "Fabricantes",
+            "employees": "Empleados",
+            "sales": "Ventas",
+            "users": "Usuarios",
+            "translates": "Traducciones",
+            "logout": "Cerrar sesión",
+            "user": "Usuario",
+            "language": "Idioma"
+        },
+        "cars": {
+            "error": {
+                "delete": "No se puede eliminar el coche! Puede que tenga relaciones."
+            },
+            "page": {
+                "list": "Coches",
+                "create": "Crear coche",
+                "edit": "Editar coche: {id}"
+            },
+            "fields": {
+                "model": "Modelo",
+                "color": "Color",
+                "VIN": "VIN",
+                "body_type": "Tipo de carrocería",
+                "condition": "Estado",
+                "drive_type": "Tracción",
+                "engine_volume": "Cilindrada",
+                "fuel_type": "Tipo de combustible",
+                "transmission": "Transmisión",
+                "trim_level": "Acabado",
+                "manufacturer": "Fabricante",
+                "dealer": "Concesionario",
+                "year": "Año",
+                "price": "Precio (USD)",
+                "status": "Estado",
+                "actions": "Acciones"
+            }
+        },
+        "confirm": {
+            "delete_car": {
+                "title": "¿Eliminar coche?",
+                "message": "¿Estás seguro de que quieres eliminar este coche?"
+            },
+            "delete_dealer": {
+                "title": "¿Eliminar concesionario?",
+                "message": "¿Estás seguro de que quieres eliminar este concesionario?"
+            },
+            "delete_manufacturer": {
+                "title": "¿Eliminar fabricante?",
+                "message": "¿Estás seguro de que quieres eliminar este fabricante?"
+            },
+            "delete_employee": {
+                "title": "¿Eliminar empleado?",
+                "message": "¿Estás seguro de que quieres eliminar a este empleado?"
+            },
+            "delete_sale": {
+                "title": "¿Eliminar venta?",
+                "message": "¿Estás seguro de que quieres eliminar esta venta?"
+            },
+            "delete_user": {
+                "title": "Eliminar",
+                "message": "¿Estás seguro de que quieres eliminar a este usuario?"
+            }
+        },
+        "dealers": {
+            "error": {
+                "delete": "No se puede eliminar el concesionario! Puede que tenga relaciones."
+            },
+            "page": {
+                "list": "Concesionarios",
+                "create": "Crear concesionario",
+                "edit": "Editar concesionario: {id}"
+            },
+            "fields": {
+                "name": "Nombre",
+                "country": "País",
+                "city": "Ciudad",
+                "cars": "Coches",
+                "employees": "Empleados",
+                "actions": "Acciones",
+                "manufacturers": "Fabricantes"
+            }
+        },
+        "manufacturers": {
+            "error": {
+                "delete": "No se puede eliminar el fabricante! Puede que tenga relaciones."
+            },
+            "page": {
+                "list": "Fabricantes",
+                "create": "Crear fabricante",
+                "edit": "Editar fabricante: {id}"
+            },
+            "fields": {
+                "name": "Nombre",
+                "country": "País",
+                "cars": "Coches",
+                "dealers": "Concesionarios",
+                "actions": "Acciones"
+            }
+        },
+        "employees": {
+            "page": {
+                "list": "Empleados",
+                "create": "Crear empleado",
+                "edit": "Editar empleado: {id}"
+            },
+            "fields": {
+                "first_name": "Nombre",
+                "last_name": "Apellido",
+                "email": "Correo electrónico",
+                "dealer": "Concesionario",
+                "status": "Estado",
+                "actions": "Acciones",
+                "phone": "Teléfono",
+                "position": "Puesto",
+                "department": "Departamento",
+                "salary": "Salario",
+                "hire_date": "Fecha de contratación",
+                "fire_date": "Fecha de baja"
+            }
+        },
+        "sales": {
+            "page": {
+                "list": "Ventas",
+                "create": "Crear venta",
+                "edit": "Editar venta"
+            },
+            "fields": {
+                "car": "Coche",
+                "dealer": "Concesionario",
+                "employee": "Empleado",
+                "list_price": "Precio de lista",
+                "sold_price": "Precio de venta",
+                "sold_date": "Fecha de venta"
+            }
+        },
+        "users": {
+            "title": "Usuarios",
+            "list": "Usuarios",
+            "create": "Crear usuario",
+            "edit": "Editar usuario",
+            "page": {
+                "list": "Usuarios",
+                "create": "Crear usuario",
+                "update": "Actualizar usuario: {id}"
+            },
+            "fields": {
+                "name": "Nombre",
+                "email": "Correo electrónico",
+                "employee": "Empleado",
+                "created_at": "Creado el",
+                "updated_at": "Actualizado el",
+                "actions": "Acciones",
+                "password": "Contraseña",
+                "confirm_password": "Confirmar contraseña"
+            },
+            "form": {
+                "name": "Nombre",
+                "email": "Correo electrónico",
+                "password": "Contraseña",
+                "new_password": "Nueva contraseña",
+                "confirm_password": "Confirmar contraseña",
+                "employee": "Empleado",
+                "no_employee": "Sin empleado",
+                "generate_password": "Generar contraseña",
+                "password_strength": "Seguridad de la contraseña",
+                "password_mismatch": "Las contraseñas no coinciden."
+            }
+        },
+        "datagrid": {
+            "header": {
+                "id": "ID",
+                "name": "Nombre",
+                "email": "Correo electrónico",
+                "employee_id": "ID de empleado",
+                "color": "Color",
+                "vin": "VIN",
+                "created_at": "Creado el",
+                "updated_at": "Actualizado el",
+                "actions": "Acciones"
+            }
+        },
+        "error": {
+            "not_found": "No encontrado.",
+            "server_error": "Ocurrió un error.",
+            "login_failed": "No se pudo iniciar sesión. Inténtalo de nuevo."
+        },
+        "translates": {
+            "page": {
+                "list": "Traducciones"
+            }
+        },
+        "auth": {
+            "login": {
+                "title": "Iniciar sesión",
+                "email": "Dirección de correo electrónico",
+                "password": "Contraseña",
+                "submit": "Iniciar sesión"
+            }
+        }
+    },
+    "validation": {
+        "required": "El campo :attribute es obligatorio.",
+        "string": "El campo :attribute debe ser una cadena.",
+        "email": "El campo :attribute debe ser una dirección de correo electrónico válida.",
+        "integer": "El campo :attribute debe ser un número entero.",
+        "numeric": "El campo :attribute debe ser un número.",
+        "decimal": "El campo :attribute debe tener :places decimales.",
+        "min": {
+            "string": "El campo :attribute debe tener al menos :min caracteres.",
+            "numeric": "El campo :attribute debe ser al menos :min."
+        },
+        "max": {
+            "string": "El campo :attribute no debe tener más de :max caracteres.",
+            "numeric": "El campo :attribute no debe ser mayor que :max."
+        },
+        "date": "El campo :attribute no es una fecha válida.",
+        "after": "El campo :attribute debe ser una fecha posterior a :date.",
+        "array": "El campo :attribute debe ser un array.",
+        "distinct": "El campo :attribute tiene un valor duplicado.",
+        "exists": "El :attribute seleccionado no es válido.",
+        "unique": "El :attribute ya está en uso.",
+        "in": "El :attribute seleccionado no es válido."
+    },
+    "button": {
+        "create": "Crear",
+        "update": "Actualizar",
+        "edit": "Editar",
+        "delete": "Eliminar",
+        "back": "Volver",
+        "theme_light": "Tema claro",
+        "theme_dark": "Tema oscuro",
+        "theme_system": "Tema del sistema"
+    }
+}

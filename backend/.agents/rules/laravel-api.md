@@ -6,7 +6,7 @@ Follow [target] rules in all new code.
 ## Controllers and requests
 
 - BE-1 [convention] Controllers stay thin: take validated input, call the model or a service, return a Resource. Filter, sort and pagination are built only by `App\Support\ListQuery`, configured per resource with a field map (field -> column | relation | count). Hand-written `foreach ($input['filter'] ...)` in a controller is forbidden. When `ListQuery` changes, every list controller is migrated in the same change.
-- BE-2 [target] One FormRequest per action: `List<Name>Request`, `Store<Name>Request`, `Update<Name>Request` (store and update may share a base class or trait). Do not branch on `isMethod('GET')` inside one request. Scramble reads `rules()` per FormRequest, so this also keeps the API docs correct (API-2).
+- BE-2 [target] One FormRequest per action: `List<Name>Request`, `Store<Name>Request`, `Update<Name>Request` (store and update may share a base class or trait). Do not branch on `isMethod('GET')` inside one request.
 - BE-3 [convention] Routes use `Route::apiResource` inside the `v1` group. Non-CRUD actions get explicit routes with a clear verb-style name.
 
 ## Responses and errors

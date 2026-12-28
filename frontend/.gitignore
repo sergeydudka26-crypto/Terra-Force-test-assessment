@@ -50,5 +50,3 @@ next-env.d.ts
 /install.log
 /.storybook/storybook.lock
 
-# translation folders
-/langs/

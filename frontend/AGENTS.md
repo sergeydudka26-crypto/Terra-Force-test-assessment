@@ -2,7 +2,7 @@
 
 Stack: Next.js 16 (App Router, Turbopack, `cacheComponents` enabled), React 19, TypeScript strict,
 Tailwind 4 (the only styling system, UI-1), MUI 5 (`@mui/material`: component behavior; no MUI X; `src/components/DataGrid` is our own wrapper on MUI `Table`), TanStack Query 5, react-hook-form, Vitest, Prettier, Storybook, Testing Library + MSW.
-Planned (not installed yet): generated API types (`.agents/rules/docs.md`), Zod + `@hookform/resolvers` (`forms.md`).
+Planned (not installed yet): Zod + `@hookform/resolvers` (`forms.md`).
 Import alias: `@/*` maps to `frontend/*`, so write `@/src/...`, not `../../`.
 API base URL: `NEXT_PUBLIC_API_URL` (default `http://127.0.0.1:8000/api/v1`).
 Routes follow `app/<resource>/page.tsx` (list), `create/page.tsx`, `[id]/page.tsx` (edit).
@@ -48,7 +48,7 @@ Each of these happened. Find the rule before you start, not after.
 A frontend resource is one contract spread across these files. Check and update every
 one that the change touches:
 
-type (generated from the API spec after DOC-2; hand-written until then) -> API module -> query keys -> form schema -> form component -> stories -> list page -> create/edit pages -> navbar link
+type -> API module -> query keys -> form schema -> form component -> stories -> list page -> create/edit pages -> navbar link
 
 Cross-check with the backend: the form must expose every field the backend FormRequest accepts,
 and the input type must contain only fields the API accepts.

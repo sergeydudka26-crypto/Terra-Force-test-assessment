@@ -1,92 +1,104 @@
-# Backend
+# Terra Force: Backend
 
-Laravel 13 REST API for authentication, users, cars, dealers, employees, manufacturers, sales, and translations.
+Laravel 13 REST API for authentication, users, manufacturers, dealers, cars, employees, sales and translations.
 
 ## Requirements
 
-- PHP 8.4+
-- Composer
-- PHP SQLite extension (`pdo_sqlite`)
+- PHP 8.4+ with `pdo_sqlite`, `mbstring`, `curl`, `zip`, `dom`, `libxml`, `pcntl`
+- Composer 2
 
 ## Setup
 
-From the project root, install all project dependencies:
+From the project root, `npm run setup` prepares the backend together with the frontend. To set up only the backend:
 
-```powershell
-npm run setup
-```
-
-For first-time local setup, create `.env` and the SQLite database if they do not exist:
-
-```powershell
-if (-not (Test-Path .env)) { Copy-Item .env.example .env }
-New-Item -ItemType File -Path database\database.sqlite -Force
+```bash
+composer install
+cp .env.example .env              # on Windows: copy .env.example .env
 php artisan key:generate
 php artisan migrate --seed
 php artisan app:build-lang
+php artisan serve
 ```
 
-If setup has already been completed, do not rerun seeders against a database containing data unless that is intended. The root `npm run setup` command performs the project-level setup.
+The API is served at http://127.0.0.1:8000/api/v1.
 
-## Run
+## Commands
 
-From the project root:
+| Command                                          | Purpose                                                                           |
+| ------------------------------------------------ | --------------------------------------------------------------------------------- |
+| `php artisan test`                               | Run feature tests                                                                 |
+| `php artisan test --coverage --min=70`           | Run tests with the coverage gate (needs PCOV or Xdebug)                           |
+| `./vendor/bin/pint --test`                       | Check code style (`./vendor/bin/pint` fixes it). On Windows use `vendor\bin\pint` |
+| `./vendor/bin/phpstan analyse --memory-limit=1G` | Static analysis with Larastan, level 6                                            |
+| `php artisan app:build-lang`                     | Regenerate translation files for backend and frontend                             |
+| `php artisan migrate:fresh --seed`               | Reset the database and seed sample data                                           |
 
-```powershell
-npm run dev:backend
+## Project layout
+
+```text
+app/
+  Enums/              Canonical enums, including App\Enums\Language (locale registry)
+  Exceptions/         DomainConflictException, rendered as HTTP 409 in bootstrap/app.php
+  Http/Controllers/   Endpoint orchestration
+  Http/Requests/      Input validation (FormRequest classes)
+  Http/Resources/     JSON serialization (API Resources)
+  Models/             Eloquent models and relations
+  Support/            ListQuery: whitelisted filters, sorting and pagination
+routes/api.php        Versioned routes under /api/v1
+tests/Feature/        API tests per resource and the response contract test
 ```
 
-Or from this directory:
+## Conventions
 
-```powershell
-composer run dev
-```
+- Every successful response goes through an API Resource.
+- Validation lives in FormRequest classes, not in controllers.
+- Filter and sort fields are whitelisted in the controller and applied through `ListQuery`.
+- Responses: `{ "data": ... }`; paginated lists add `links` and `meta`; errors use `message` and optional `errors`; no-content responses return 204.
+- Every PHP file declares `strict_types`, enforced by Pint.
 
-## API
+## Authentication
 
-Base URL: `http://127.0.0.1:8000/api/v1`
+Laravel Sanctum API tokens.
 
-| Resource      | Endpoint         |
-| ------------- | ---------------- |
-| Authentication | `/auth/login`, `/auth/logout`, `/auth/me` |
-| Users         | `/users`         |
-| Cars          | `/cars`          |
-| Dealers       | `/dealers`       |
-| Employees     | `/employees`    |
-| Manufacturers | `/manufacturers` |
-| Sales         | `/sales` (read-only) |
-| Translations  | `/translates`    |
+1. `POST /api/v1/auth/login` with `email` and `password`.
+2. Take `data.access_token` from the response.
+3. Send it on every protected request: `Authorization: Bearer <token>`.
 
-Resource endpoints use JSON Resources. Successful resource responses use a `data` field; paginated collections also include `links` and `meta`. JSON errors use `message` and may include field-level `errors`. Delete and logout success responses return HTTP 204 without a body.
+Local sample account after seeding: `test@gmail.com` / `12345678`. Development only.
 
-List endpoints support pagination, filtering, and sorting through the validated query parameters `page`, `limit`, `filter[field]`, and `sort[field]`. Except for login, API routes require a Sanctum bearer token.
+## Endpoints
+
+All routes are under `/api/v1`. Only the login route is public.
+
+| Method      | Path                    | Description                         |
+| ----------- | ----------------------- | ----------------------------------- |
+| POST        | `/auth/login`           | Log in and receive a token          |
+| POST        | `/auth/logout`          | Revoke the current token            |
+| GET         | `/auth/me`              | Current user                        |
+| apiResource | `/users`                | Users CRUD                          |
+| apiResource | `/manufacturers`        | Manufacturers CRUD                  |
+| apiResource | `/dealers`              | Dealers CRUD                        |
+| apiResource | `/cars`                 | Cars CRUD, with filters and sorting |
+| apiResource | `/employees`            | Employees CRUD                      |
+| GET         | `/sales`, `/sales/{id}` | Sales list and details (read-only)  |
+| apiResource | `/translates`           | Translation entries CRUD            |
+
+`apiResource` means the standard index, show, store, update and destroy actions.
+
+### Cars list
+
+`GET /api/v1/cars` supports:
+
+- Filters: `model`, `color`, `vin`, `status`, `manufacturer`, `dealer`
+- Sorting: `id`, `model`, `year`, `price`
+- Pagination: `page`, `limit`
+
+Filters and sorts outside the whitelist are rejected.
+
+## Environment
+
+`.env.example` documents every variable. SQLite is the default, and the database file `database/database.sqlite` is ignored by git.
 
 ## Tests
 
-From this directory:
-
-```powershell
-php artisan test
-```
-
-## Database commands
-
-Apply new migrations:
-
-```powershell
-php artisan migrate
-```
-
-Build backend and frontend language files from seeded translation records:
-
-```powershell
-php artisan app:build-lang
-```
-
-Seed sample data:
-
-```powershell
-php artisan db:seed
-```
-
-The current seeder is intended for initial sample data; avoid running it repeatedly against the same database.
+Feature tests live in `tests/Feature/`, one file per resource. `ApiResponseContractTest` checks the response shapes. Run `php artisan test` from this folder or `npm run backend-test` from the root.

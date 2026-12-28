@@ -37,8 +37,7 @@ Server-Component target in `react-next.md` where compatible with their behavior.
 - There is no general-purpose `src/components/ui/` directory; components are
   grouped by responsibility.
 
-There is no `src/features/` or top-level `src/hooks/` directory yet. API types are
-not generated from OpenAPI yet. Do not describe these targets as implemented.
+There is no `src/features/` or top-level `src/hooks/` directory yet.
 
 ## Verification
 

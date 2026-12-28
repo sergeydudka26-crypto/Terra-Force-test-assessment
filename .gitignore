@@ -2,4 +2,3 @@
 /backend/database/*.sqlite
 # translation folders
 /backend/lang/
-/frontend/langs/

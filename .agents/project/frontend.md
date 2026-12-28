@@ -19,6 +19,6 @@ TypeScript. Stack-specific instructions are in `frontend/AGENTS.md`.
 - Tests: Vitest tests live beside source files or beside App Router pages;
   `frontend/src/test/` contains fixtures, MSW handlers, and render helpers.
 
-Feature folders such as `src/features/`, a general hooks directory, and generated
-API types are not currently present. Treat their use in target rules as future
-architecture, not as existing code.
+Feature folders such as `src/features/` and a general hooks directory are not
+currently present. Treat their use in target rules as future architecture, not
+as existing code.

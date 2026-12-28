@@ -28,9 +28,3 @@ PHPStan level comes from `backend/phpstan.neon`. Do not pass `--level` on the co
 - Build: `npm run build`
 - Dev server: `npm run dev`
 
-## Planned (not installed yet)
-
-These are not part of the definition of done until they are installed and the rule that needs them changes its tag (CORE-20).
-
-- API spec export (`backend/`): `php artisan scramble:export`
-- API types (`frontend/`): `npm run api:types`
