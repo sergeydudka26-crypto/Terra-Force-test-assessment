@@ -7,14 +7,13 @@ import ThemeSwitcher from './ThemeSwitcher';
 import { useTranslations } from 'next-intl';
 
 interface NavbarLayoutProps {
+  userName: string | null;
   onLogout: () => void;
 }
 
-export function NavbarLayout({ onLogout }: NavbarLayoutProps) {
+export function NavbarLayout({ userName, onLogout }: NavbarLayoutProps) {
   const t = useTranslations('frontend');
   const { user } = useAuth();
-
-  const userName = user?.employee?.full_name ?? user?.name;
 
   return (
     <AppBar
