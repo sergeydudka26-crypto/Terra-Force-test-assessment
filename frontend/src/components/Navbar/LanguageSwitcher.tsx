@@ -1,19 +1,28 @@
 import React from 'react';
-import { languages } from '../../config/languages';
+import { defaultLocale, isLocale } from '@/i18n/request';
+import { languages } from '@/src/config/languages';
 import { MenuItem, Select, SelectChangeEvent, Box, Typography } from '@mui/material';
+import { useTranslations } from 'next-intl';
 
 export const LanguageSwitcher: React.FC = () => {
-  const currentLocale =
+  const t = useTranslations('frontend');
+  const cookieLocale =
     typeof document !== 'undefined'
       ? document.cookie
           .split('; ')
           .find((row) => row.startsWith('NEXT_LOCALE='))
-          ?.split('=')[1] || 'en'
-      : 'en';
+          ?.split('=')[1]
+      : undefined;
+  const currentLocale = cookieLocale && isLocale(cookieLocale) ? cookieLocale : defaultLocale;
 
   const handleChange = (event: SelectChangeEvent) => {
     const langCode = event.target.value;
+    if (!isLocale(langCode)) {
+      throw new Error(`Unsupported locale selected: ${langCode}`);
+    }
+
     document.cookie = `NEXT_LOCALE=${langCode}; path=/; max-age=31536000`;
+    localStorage.setItem('locale', langCode);
     window.location.reload();
   };
 
@@ -24,7 +33,10 @@ export const LanguageSwitcher: React.FC = () => {
       variant="standard"
       disableUnderline
       autoWidth={true}
-      inputProps={{ className: 'flex gap-3 items-center' }}
+      SelectDisplayProps={{
+        className: 'language-switcher-display',
+        'aria-label': t('navbar.language'),
+      }}
     >
       {languages.map((lang) => (
         <MenuItem key={lang.code} value={lang.code} className="flex items-center gap-3">
@@ -32,7 +44,9 @@ export const LanguageSwitcher: React.FC = () => {
             component="img"
             src={lang.flag}
             alt={lang.name}
-            className="h-5 w-8 border rounded-sm"
+            width={32}
+            height={20}
+            className="border rounded-sm"
           />
           <Typography variant="body2">{lang.name}</Typography>
         </MenuItem>

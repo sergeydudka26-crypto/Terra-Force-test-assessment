@@ -7,7 +7,7 @@ import usePage from '@/src/components/DataGrid/hooks/usePage';
 import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { UsersAPI } from '@/src/api/Users';
 import { Box, Container } from '@mui/material';
-import { EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import IconButton from '@/src/components/IconButtons/IconButton';
 import { useConfirm } from '@/src/providers/ConfirmProvider';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
 import DateCell from '@/src/components/DataGrid/DateCell';
@@ -18,6 +18,7 @@ export default function UsersPage() {
   const { confirm } = useConfirm();
   const { showSnackbar } = useSnackbar();
   const t = useTranslations('frontend');
+  const buttonT = useTranslations('button');
 
   const router = useRouter();
 
@@ -80,8 +81,14 @@ export default function UsersPage() {
             filterable: false,
             renderCell: (params) => (
               <Box className="flex gap-1">
-                <EditIconButton onClick={() => router.push(`/manufacturers/${params.row.id}`)} />
-                <DeleteIconButton
+                <IconButton
+                  variant="edit"
+                  label={`${buttonT('edit')} ${params.row.name}`}
+                  onClick={() => router.push(`/users/${params.row.id}`)}
+                />
+                <IconButton
+                  variant="delete"
+                  label={`${buttonT('delete')} ${params.row.name}`}
                   onClick={async () => {
                     if (
                       await confirm(

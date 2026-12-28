@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRouter, useParams } from 'next/navigation';
@@ -10,14 +11,22 @@ import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormSelectField } from '@/src/components/Form/FormSelectField';
 import { DealersAPI } from '@/src/api/Dealers';
 import { Container } from '@mui/material';
-import PageHeader from '@/src/components/PageHeader';
+import PageHeader from '@/src/components/Layout/PageHeader';
 import { useEffect } from 'react';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
-import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import Button from '@/src/components/Buttons/Button';
 import { employeeStatusList } from '@/src/types/enums';
 import Loading from '@/src/components/Loading/Loading';
 
 export default function EmployeeEditPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <EmployeeEditForm />
+    </Suspense>
+  );
+}
+
+function EmployeeEditForm() {
   const router = useRouter();
   const params = useParams();
   const id = Number(params.id);
@@ -42,7 +51,7 @@ export default function EmployeeEditPage() {
 
   useEffect(() => {
     if (data) {
-      reset(data);
+      reset({ ...data, hire_date: data.hire_date.slice(0, 10) });
     }
   }, [data, reset]);
 
@@ -54,7 +63,7 @@ export default function EmployeeEditPage() {
       router.push('/employees');
     },
     onError: () => {
-      showSnackbar(t('error.save_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     },
   });
 
@@ -136,7 +145,7 @@ export default function EmployeeEditPage() {
           required
         />
 
-        <UpdateButton />
+        <Button variant="update" />
       </form>
     </Container>
   );

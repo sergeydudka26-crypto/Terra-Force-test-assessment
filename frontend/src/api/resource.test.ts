@@ -33,7 +33,7 @@ describe('createResource', () => {
   });
 
   it('get sends GET to /path/:id', async () => {
-    mockedRequest.mockResolvedValue({ id: 2, name: 'B' });
+    mockedRequest.mockResolvedValue({ data: { id: 2, name: 'B' }, meta: {} });
 
     const result = await api.get(2);
 
@@ -42,7 +42,7 @@ describe('createResource', () => {
   });
 
   it('create sends POST with JSON body', async () => {
-    mockedRequest.mockResolvedValue({ id: 3, name: 'C' });
+    mockedRequest.mockResolvedValue({ data: { id: 3, name: 'C' } });
 
     const result = await api.create({ name: 'C' });
 
@@ -54,7 +54,7 @@ describe('createResource', () => {
   });
 
   it('update sends PUT to /path/:id with JSON body', async () => {
-    mockedRequest.mockResolvedValue({ id: 4, name: 'D' });
+    mockedRequest.mockResolvedValue({ data: { id: 4, name: 'D' } });
 
     const result = await api.update(4, { name: 'D' });
 

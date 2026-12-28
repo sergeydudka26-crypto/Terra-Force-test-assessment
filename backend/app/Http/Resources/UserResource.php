@@ -9,8 +9,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class UserResource extends JsonResource
 {
-    public static $wrap = null;
-
     /**
      * Transform the resource into an array.
      *
@@ -23,8 +21,25 @@ class UserResource extends JsonResource
             'name' => $this->resource->name,
             'email' => $this->resource->email,
             'employee_id' => $this->resource->employee_id,
+            'employee' => $this->whenLoaded('employee', fn () => $this->employeeSummary()),
             'created_at' => $this->resource->created_at,
             'updated_at' => $this->resource->updated_at,
+        ];
+    }
+
+    /**
+     * @return array{full_name: string}|null
+     */
+    private function employeeSummary(): ?array
+    {
+        $employee = $this->resource->employee;
+
+        if ($employee === null) {
+            return null;
+        }
+
+        return [
+            'full_name' => trim($employee->first_name.' '.$employee->last_name),
         ];
     }
 }

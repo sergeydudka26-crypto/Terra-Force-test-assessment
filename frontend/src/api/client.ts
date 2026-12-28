@@ -1,3 +1,5 @@
+import { defaultLocale, locales } from '@/langs/locales';
+
 export class ApiError extends Error {
   constructor(
     public status: number,
@@ -11,10 +13,10 @@ export class ApiError extends Error {
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL ?? 'http://127.0.0.1:8000/api/v1';
 
-const SUPPORTED_LOCALES = ['en', 'uk', 'es', 'fr', 'de'];
+const SUPPORTED_LOCALES: readonly string[] = locales;
 
 function resolveAcceptLanguage(): string {
-  if (typeof window === 'undefined') return 'en';
+  if (typeof window === 'undefined') return defaultLocale;
   try {
     const stored = localStorage.getItem('locale');
     if (stored && SUPPORTED_LOCALES.includes(stored)) {
@@ -23,9 +25,9 @@ function resolveAcceptLanguage(): string {
   } catch {
     // localStorage may be unavailable
   }
-  const nav = navigator.language ?? navigator.languages?.[0] ?? 'en';
+  const nav = navigator.language ?? navigator.languages?.[0] ?? defaultLocale;
   const primary = nav.split('-')[0].toLowerCase();
-  return SUPPORTED_LOCALES.includes(primary) ? primary : 'en';
+  return SUPPORTED_LOCALES.includes(primary) ? primary : defaultLocale;
 }
 
 export async function request<T>(path: string, init?: RequestInit): Promise<T> {

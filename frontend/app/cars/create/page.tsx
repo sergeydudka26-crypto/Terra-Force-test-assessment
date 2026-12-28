@@ -12,8 +12,8 @@ import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormSelectField } from '@/src/components/Form/FormSelectField';
 import { Container } from '@mui/material';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
-import PageHeader from '@/src/components/PageHeader';
-import CreateButton from '@/src/components/Buttons/CreateButton';
+import PageHeader from '@/src/components/Layout/PageHeader';
+import Button from '@/src/components/Buttons/Button';
 import {
   bodyTypeList,
   carConditionList,
@@ -51,7 +51,7 @@ export default function CarsCreatePage() {
       router.push('/cars');
     },
     onError: () => {
-      showSnackbar(t('error.save_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     },
   });
 
@@ -175,7 +175,7 @@ export default function CarsCreatePage() {
           required
         />
 
-        <CreateButton />
+        <Button variant="create" />
       </form>
     </Container>
   );

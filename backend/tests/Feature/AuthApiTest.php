@@ -16,7 +16,9 @@ class AuthApiTest extends TestCase
 
     public function test_protected_routes_require_authentication(): void
     {
-        $this->getJson('/api/v1/auth/me')->assertUnauthorized();
+        $this->getJson('/api/v1/auth/me')
+            ->assertUnauthorized()
+            ->assertJsonStructure(['message']);
         $this->postJson('/api/v1/auth/logout')->assertUnauthorized();
 
         $this->getJson('/api/v1/users')->assertUnauthorized();
@@ -40,7 +42,7 @@ class AuthApiTest extends TestCase
             'email' => 'test@example.com',
             'password' => 'password',
         ])->assertOk()
-            ->assertJsonStructure(['access_token', 'token_type']);
+            ->assertJsonStructure(['data' => ['access_token', 'token_type']]);
     }
 
     public function test_login_fails_with_wrong_password(): void
@@ -104,7 +106,10 @@ class AuthApiTest extends TestCase
 
     public function test_me_returns_user(): void
     {
-        $employee = Employee::factory()->create();
+        $employee = Employee::factory()->create([
+            'first_name' => 'Lukas',
+            'last_name' => 'Bauer',
+        ]);
         $user = User::create([
             'name' => 'Test User',
             'email' => 'test@example.com',
@@ -117,6 +122,31 @@ class AuthApiTest extends TestCase
         $this->getJson('/api/v1/auth/me', [
             'Authorization' => 'Bearer '.$token,
         ])->assertOk()
-            ->assertJsonPath('email', 'test@example.com');
+            ->assertJsonPath('data.email', 'test@example.com')
+            ->assertJsonPath('data.employee.full_name', 'Lukas Bauer');
+    }
+
+    public function test_me_returns_null_employee_for_user_without_employee(): void
+    {
+        $user = User::factory()->create();
+        $token = $user->createToken('test')->plainTextToken;
+
+        $this->getJson('/api/v1/auth/me', [
+            'Authorization' => 'Bearer '.$token,
+        ])->assertOk()
+            ->assertJsonPath('data.employee', null);
+    }
+
+    public function test_logout_returns_no_content_and_revokes_the_token(): void
+    {
+        $user = User::factory()->create();
+        $token = $user->createToken('test');
+        $headers = ['Authorization' => 'Bearer '.$token->plainTextToken];
+
+        $this->postJson('/api/v1/auth/logout', [], $headers)->assertNoContent();
+
+        $this->assertDatabaseMissing('personal_access_tokens', [
+            'id' => $token->accessToken->id,
+        ]);
     }
 }

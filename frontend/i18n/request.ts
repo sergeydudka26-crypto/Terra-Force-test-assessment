@@ -1,6 +1,10 @@
-export const locales = ['en', 'uk', 'es', 'fr', 'de'] as const;
-export type Locale = (typeof locales)[number];
+import { defaultLocale, locales } from '@/langs/locales';
+import type { Locale } from '@/langs/locales';
 
-export const defaultLocale: Locale = 'en';
-
+export { defaultLocale, locales };
+export type { Locale } from '@/langs/locales';
 export const localePrefix = 'never';
+
+export function isLocale(value: string): value is Locale {
+  return locales.some((locale) => locale === value);
+}

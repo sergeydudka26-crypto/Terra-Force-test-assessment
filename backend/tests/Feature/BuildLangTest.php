@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Enums\Language;
 use App\Enums\Service;
 use App\Models\Translate;
+use Database\Seeders\TranslateSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\File;
@@ -57,10 +59,26 @@ class BuildLangTest extends TestCase
 
         $this->assertEquals(0, $exitCode);
 
-        foreach (['en', 'uk', 'es', 'fr', 'de'] as $locale) {
+        $localeValues = array_map(
+            fn (Language $language): string => $language->value,
+            Language::cases(),
+        );
+
+        foreach ($localeValues as $locale) {
             $this->assertTrue(File::exists($this->tempBackendDir.'/'.$locale.'.json'), 'backend '.$locale.'.json missing');
             $this->assertTrue(File::exists($this->tempFrontendDir.'/'.$locale.'.json'), 'frontend '.$locale.'.json missing');
         }
+
+        $locales = File::get($this->tempFrontendDir.'/locales.ts');
+        $quotedLocales = implode(
+            ', ',
+            array_map(fn (string $locale): string => "'".$locale."'", $localeValues),
+        );
+        $this->assertStringContainsString("export const locales = [{$quotedLocales}] as const;", $locales);
+        $this->assertStringContainsString(
+            "export const defaultLocale: Locale = '".Language::En->value."';",
+            $locales,
+        );
 
         $content = json_decode(File::get($this->tempBackendDir.'/en.json'), true);
         $this->assertArrayHasKey('test.alias', $content);
@@ -133,5 +151,21 @@ class BuildLangTest extends TestCase
         $this->assertArrayHasKey('common', $frontend);
         $this->assertArrayHasKey('alias', $frontend['common']);
         $this->assertEquals('Common', $frontend['common']['alias']);
+    }
+
+    public function test_seeded_login_and_translations_menu_messages_are_generated(): void
+    {
+        $this->seed(TranslateSeeder::class);
+
+        $exitCode = Artisan::call('app:build-lang', [
+            '--backend-path' => $this->tempBackendDir,
+            '--frontend-path' => $this->tempFrontendDir,
+        ]);
+
+        $this->assertSame(0, $exitCode);
+
+        $messages = json_decode(File::get($this->tempFrontendDir.'/en.json'), true);
+        $this->assertSame('Sign in', $messages['frontend']['auth']['login']['title']);
+        $this->assertSame('Translations', $messages['frontend']['navbar']['translates']);
     }
 }

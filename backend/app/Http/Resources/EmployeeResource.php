@@ -9,8 +9,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class EmployeeResource extends JsonResource
 {
-    public static $wrap = null;
-
     /**
      * @return array<string, mixed>
      */
@@ -21,8 +19,16 @@ class EmployeeResource extends JsonResource
             'first_name' => $this->resource->first_name,
             'last_name' => $this->resource->last_name,
             'email' => $this->resource->email,
+            'phone' => $this->resource->phone,
             'dealer' => new DealerResource($this->whenLoaded('dealer')),
             'status' => $this->resource->status,
+            'salary' => $this->resource->salary,
+            'dealer_id' => $this->resource->dealer_id,
+            'position' => $this->resource->position,
+            'hire_date' => $this->resource->hire_date,
+            'fired_date' => $this->resource->fired_date,
+            'department' => $this->resource->department,
+            'address' => $this->resource->address,
         ];
     }
 }

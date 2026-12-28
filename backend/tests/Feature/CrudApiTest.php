@@ -53,7 +53,7 @@ class CrudApiTest extends TestCase
         ], $this->headers());
 
         $create->assertCreated()
-            ->assertJsonPath('name', 'Test Manufacturer');
+            ->assertJsonPath('data.name', 'Test Manufacturer');
 
         $manufacturer = Manufacturer::query()->where('name', 'Test Manufacturer')->firstOrFail();
         $this->assertTrue($manufacturer->dealers()->whereKey($dealer->id)->exists());
@@ -63,7 +63,7 @@ class CrudApiTest extends TestCase
             'country' => 'Updated Country',
             'dealer_id' => [],
         ], $this->headers())->assertOk()
-            ->assertJsonPath('name', 'Updated Manufacturer');
+            ->assertJsonPath('data.name', 'Updated Manufacturer');
 
         $this->assertFalse($manufacturer->fresh()->dealers()->exists());
     }
@@ -83,7 +83,7 @@ class CrudApiTest extends TestCase
         ], $this->headers());
 
         $create->assertCreated()
-            ->assertJsonPath('name', 'Test Dealer');
+            ->assertJsonPath('data.name', 'Test Dealer');
 
         $dealer = Dealer::query()->where('name', 'Test Dealer')->firstOrFail();
         $this->assertTrue($dealer->manufacturers()->whereKey($manufacturer->id)->exists());
@@ -193,20 +193,20 @@ class CrudApiTest extends TestCase
 
         $create = $this->postJson('/api/v1/employees', $payload, $this->headers());
         $create->assertCreated()
-            ->assertJsonPath('first_name', 'John')
-            ->assertJsonPath('dealer.id', $dealer->id);
+            ->assertJsonPath('data.first_name', 'John')
+            ->assertJsonPath('data.dealer.id', $dealer->id);
 
         $employee = Employee::query()->where('email', 'john.employee@example.com')->firstOrFail();
 
         $this->getJson("/api/v1/employees/{$employee->id}", $this->headers())
             ->assertOk()
-            ->assertJsonPath('email', 'john.employee@example.com');
+            ->assertJsonPath('data.email', 'john.employee@example.com');
 
         $this->putJson("/api/v1/employees/{$employee->id}", [
             ...$payload,
             'first_name' => 'Jane',
         ], $this->headers())->assertOk()
-            ->assertJsonPath('first_name', 'Jane');
+            ->assertJsonPath('data.first_name', 'Jane');
 
         $this->getJson('/api/v1/employees?sort[id]=desc', $this->headers())
             ->assertOk()

@@ -90,7 +90,7 @@ class DealerApiTest extends TestCase
         $this->postJson('/api/v1/dealers', $this->dealerPayload(), $this->headers())
             ->assertCreated()
             ->assertJsonStructure([
-                'id', 'name', 'city', 'country', 'manufacturers',
+                'data' => ['id', 'name', 'city', 'country', 'manufacturers'],
             ]);
 
         $this->assertDatabaseHas('dealers', ['name' => 'Test Dealer', 'city' => 'Test City']);
@@ -117,9 +117,9 @@ class DealerApiTest extends TestCase
 
         $this->getJson("/api/v1/dealers/{$dealer->id}", $this->headers())
             ->assertOk()
-            ->assertJsonPath('id', $dealer->id)
+            ->assertJsonPath('data.id', $dealer->id)
             ->assertJsonStructure([
-                'id', 'name', 'city', 'country', 'manufacturers', 'cars_count', 'employees_count',
+                'data' => ['id', 'name', 'city', 'country', 'manufacturers', 'cars_count', 'employees_count'],
             ]);
     }
 
@@ -132,7 +132,7 @@ class DealerApiTest extends TestCase
             'name' => 'Updated Dealer',
         ], $this->headers())
             ->assertOk()
-            ->assertJsonPath('name', 'Updated Dealer');
+            ->assertJsonPath('data.name', 'Updated Dealer');
 
         $this->assertDatabaseHas('dealers', ['id' => $dealer->id, 'name' => 'Updated Dealer']);
     }
@@ -153,7 +153,8 @@ class DealerApiTest extends TestCase
         Car::factory()->create(['dealer_id' => $dealer->id]);
 
         $this->deleteJson("/api/v1/dealers/{$dealer->id}", [], $this->headers())
-            ->assertStatus(409);
+            ->assertStatus(409)
+            ->assertJsonStructure(['message']);
     }
 
     public function test_cannot_delete_dealer_with_employees(): void

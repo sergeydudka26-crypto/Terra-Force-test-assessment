@@ -4,11 +4,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from 'react
 import { useRouter } from 'next/navigation';
 import { request } from '@/src/api/client';
 import { API_CONFIG } from '@/src/config/api';
-
-interface User {
-  name: string;
-  email: string;
-}
+import type { User } from '@/src/types/User';
 
 export type AuthStatus = 'loading' | 'authenticated' | 'anonymous';
 
@@ -17,7 +13,7 @@ interface AuthContextType {
   user: User | null;
   status: AuthStatus;
   isLoading: boolean;
-  login: (token: string) => void;
+  login: (email: string, password: string) => Promise<void>;
   logout: () => void;
   isAuthenticated: boolean;
 }
@@ -27,7 +23,7 @@ const AuthContext = createContext<AuthContextType>({
   user: null,
   status: 'loading',
   isLoading: true,
-  login: () => {},
+  login: async () => {},
   logout: () => {},
   isAuthenticated: false,
 });
@@ -74,8 +70,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     let cancelled = false;
 
-    request<User>(API_CONFIG.AUTH.ME)
-      .then((fetchedUser) => {
+    request<{ data: User }>(API_CONFIG.AUTH.ME)
+      .then(({ data: fetchedUser }) => {
         if (cancelled) return;
         localStorage.setItem('user', JSON.stringify(fetchedUser));
         setUser(fetchedUser);
@@ -95,25 +91,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
   }, []);
 
-  const login = (newToken: string) => {
-    localStorage.setItem('token', newToken);
-    setToken(newToken);
+  const login = async (email: string, password: string): Promise<void> => {
+    localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    setToken(null);
+    setUser(null);
     setStatus('loading');
 
-    request<User>(API_CONFIG.AUTH.ME)
-      .then((fetchedUser) => {
-        localStorage.setItem('user', JSON.stringify(fetchedUser));
-        setUser(fetchedUser);
-        setStatus('authenticated');
-        router.push('/');
-      })
-      .catch(() => {
-        localStorage.removeItem('token');
-        localStorage.removeItem('user');
-        setToken(null);
-        setUser(null);
-        setStatus('anonymous');
+    try {
+      const { data: credentials } = await request<{
+        data: { access_token: string };
+      }>(API_CONFIG.AUTH.LOGIN, {
+        method: 'POST',
+        body: JSON.stringify({ email, password }),
       });
+      localStorage.setItem('token', credentials.access_token);
+      setToken(credentials.access_token);
+
+      const { data: fetchedUser } = await request<{ data: User }>(API_CONFIG.AUTH.ME);
+      localStorage.setItem('user', JSON.stringify(fetchedUser));
+      setUser(fetchedUser);
+      setStatus('authenticated');
+    } catch (error) {
+      localStorage.removeItem('token');
+      localStorage.removeItem('user');
+      setToken(null);
+      setUser(null);
+      setStatus('anonymous');
+      throw error;
+    }
   };
 
   const logout = () => {

@@ -28,7 +28,7 @@ Follow [target] rules in all new code.
 ## Authorization and authentication
 
 - BE-12 [convention] All routes except `POST auth/login` live inside the `auth:sanctum` group. A new route goes into that group. There are no roles: any authenticated user may do anything.
-- BE-16 [convention] The login route has the `throttle` middleware. Validation and auth messages come from `lang/` (publish with `php artisan lang:publish`). Locale is chosen from `Accept-Language` (en, uk, ru; default en).
+- BE-16 [convention] Login has one rate-limiting implementation (middleware or controller limiter), configured and tested together; do not layer two independent limits. Validation and auth messages come from `lang/` (publish with `php artisan lang:publish`). Locale is chosen from `Accept-Language` using the supported locales in `App\Enums\Language` (default en).
 
 ## Types and static analysis
 
@@ -40,3 +40,9 @@ Follow [target] rules in all new code.
   - Every model using the `HasFactory` trait has `/** @use HasFactory<XFactory> */` and an existing factory; if the factory is unused, the trait is not connected (CORE-17).
   - `auth()` is never null: write `auth()->id()`, not `auth()?->id()`.
   - `phpstan-baseline.neon` only shrinks; new errors are never added to it.
+
+- BE-20 [target] Every successful JSON API response follows the documented response contract: resource payloads use `data`; paginated collections use `data`, `links`, and `meta`; endpoints with no response body use 204. Errors use `message` and may include field `errors`. Do not return models or ad hoc JSON from controllers. Contract tests cover resource, collection, auth, validation, not-found, forbidden, and domain-conflict responses.
+
+- BE-21 [convention] Authentication is not authorization. Any action-specific restriction (for example, preventing self-deletion) is explicit in code and has a test for both the allowed and forbidden path. Do not assume roles or ownership rules that the project has not defined.
+
+- BE-22 [convention] A Resource includes every response field and loaded relation required by its consumers. When replacing direct model serialization, preserve the existing public fields unless an intentional API-contract change is documented and tested.

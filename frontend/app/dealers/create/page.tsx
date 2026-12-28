@@ -11,8 +11,8 @@ import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormMultiSelectField } from '@/src/components/Form/FormMultiSelectField';
 import { Container } from '@mui/material';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
-import PageHeader from '@/src/components/PageHeader';
-import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import PageHeader from '@/src/components/Layout/PageHeader';
+import Button from '@/src/components/Buttons/Button';
 import Loading from '@/src/components/Loading/Loading';
 
 export default function DealerCreatePage() {
@@ -44,7 +44,7 @@ export default function DealerCreatePage() {
       router.push('/dealers');
     },
     onError: () => {
-      showSnackbar(t('error.save_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     },
   });
 
@@ -56,19 +56,24 @@ export default function DealerCreatePage() {
     <Container maxWidth="sm" className="mt-4">
       <PageHeader title={t('dealers.page.create')} />
       <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
-        <FormTextField name="name" control={control} label="Name" required />
-        <FormTextField name="city" control={control} label="City" required />
-        <FormTextField name="country" control={control} label="Country" required />
+        <FormTextField name="name" control={control} label={t('dealers.fields.name')} required />
+        <FormTextField name="city" control={control} label={t('dealers.fields.city')} required />
+        <FormTextField
+          name="country"
+          control={control}
+          label={t('dealers.fields.country')}
+          required
+        />
 
         <FormMultiSelectField
           name="manufacturer_id"
           control={control}
-          label="Manufacturers"
+          label={t('dealers.fields.manufacturers')}
           options={manufacturersData?.data.map((m) => ({ label: m.name, value: m.id })) ?? []}
           required
         />
 
-        <UpdateButton />
+        <Button variant="create" />
       </form>
     </Container>
   );

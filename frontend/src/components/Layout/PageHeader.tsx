@@ -1,9 +1,9 @@
 'use client';
 
-import { Box, Button, Typography } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { Box, Typography } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import CreateButton from './Buttons/CreateButton';
+import Button from '@/src/components/Buttons/Button';
+import IconButton from '@/src/components/IconButtons/IconButton';
 
 interface PageHeaderProps {
   title: string;
@@ -19,16 +19,14 @@ export function PageHeader({ title, createHref }: PageHeaderProps) {
         <Typography variant="h5" className="font-semibold">
           {title}
         </Typography>
-        <CreateButton href={createHref} />
+        <Button variant="create" href={createHref} />
       </Box>
     );
   }
 
   return (
     <Box className="mb-4 flex items-center gap-2">
-      <Button onClick={() => router.back()} className="text-fg-muted">
-        <ArrowBackIcon />
-      </Button>
+      <IconButton variant="back" onClick={() => router.back()} />
       <Typography variant="h5" className="font-semibold">
         {title}
       </Typography>

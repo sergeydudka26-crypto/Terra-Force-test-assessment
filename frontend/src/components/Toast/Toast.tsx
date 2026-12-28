@@ -9,7 +9,7 @@ interface ToastProps {
   onClose: () => void;
 }
 
-export const Toast: React.FC<ToastProps> = ({ message, severity, onClose }) => {
+export default function Toast({ message, severity, onClose }: ToastProps) {
   return (
     <div className="fixed bottom-0 right-0 m-4 z-[1400]">
       <Alert
@@ -22,4 +22,4 @@ export const Toast: React.FC<ToastProps> = ({ message, severity, onClose }) => {
       </Alert>
     </div>
   );
-};
+}

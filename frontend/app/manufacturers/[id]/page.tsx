@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRouter, useParams } from 'next/navigation';
@@ -10,12 +11,20 @@ import { ManufacturerInput } from '@/src/types/Manufacturer';
 import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormMultiSelectField } from '@/src/components/Form/FormMultiSelectField';
 import { Container } from '@mui/material';
-import PageHeader from '@/src/components/PageHeader';
+import PageHeader from '@/src/components/Layout/PageHeader';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
-import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import Button from '@/src/components/Buttons/Button';
 import Loading from '@/src/components/Loading/Loading';
 
 export default function ManufacturersEditPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <ManufacturersEditForm />
+    </Suspense>
+  );
+}
+
+function ManufacturersEditForm() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -50,7 +59,7 @@ export default function ManufacturersEditPage() {
       router.back();
     },
     onError: () => {
-      showSnackbar(t('error.save_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     },
   });
 
@@ -83,7 +92,7 @@ export default function ManufacturersEditPage() {
           required
         />
 
-        <UpdateButton />
+        <Button variant="update" />
       </form>
     </Container>
   );

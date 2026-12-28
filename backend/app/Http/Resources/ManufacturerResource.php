@@ -9,8 +9,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 
 class ManufacturerResource extends JsonResource
 {
-    public static $wrap = null;
-
     /**
      * @return array<string, mixed>
      */
@@ -20,6 +18,7 @@ class ManufacturerResource extends JsonResource
             'id' => $this->resource->id,
             'name' => $this->resource->name,
             'country' => $this->resource->country,
+            'dealers' => DealerResource::collection($this->whenLoaded('dealers')),
             'cars_count' => $this->resource->cars_count ?? 0,
             'dealers_count' => $this->resource->dealers_count ?? 0,
         ];

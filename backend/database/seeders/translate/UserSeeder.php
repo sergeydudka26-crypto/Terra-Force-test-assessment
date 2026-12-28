@@ -43,6 +43,10 @@ class UserSeeder extends Seeder
             ['alias' => 'frontend.users.form.new_password', 'service' => Service::Front, 'english' => 'New Password', 'ukrainian' => 'Новий пароль', 'spain' => 'Nueva contraseña', 'french' => 'Nouveau mot de passe', 'german' => 'Neues Passwort'],
             ['alias' => 'frontend.users.form.confirm_password', 'service' => Service::Front, 'english' => 'Confirm Password', 'ukrainian' => 'Підтвердити пароль', 'spain' => 'Confirmar contraseña', 'french' => 'Confirmer le mot de passe', 'german' => 'Passwort bestätigen'],
             ['alias' => 'frontend.users.form.employee', 'service' => Service::Front, 'english' => 'Employee', 'ukrainian' => 'Працівник', 'spain' => 'Empleado', 'french' => 'Employé', 'german' => 'Mitarbeiter'],
+            ['alias' => 'frontend.users.form.no_employee', 'service' => Service::Front, 'english' => 'No employee', 'ukrainian' => 'Без працівника', 'spain' => 'Sin empleado', 'french' => 'Aucun employé', 'german' => 'Kein Mitarbeiter'],
+            ['alias' => 'frontend.users.form.generate_password', 'service' => Service::Front, 'english' => 'Generate password', 'ukrainian' => 'Згенерувати пароль', 'spain' => 'Generar contraseña', 'french' => 'Générer un mot de passe', 'german' => 'Passwort generieren'],
+            ['alias' => 'frontend.users.form.password_strength', 'service' => Service::Front, 'english' => 'Password strength', 'ukrainian' => 'Надійність пароля', 'spain' => 'Seguridad de la contraseña', 'french' => 'Robustesse du mot de passe', 'german' => 'Passwortstärke'],
+            ['alias' => 'frontend.users.form.password_mismatch', 'service' => Service::Front, 'english' => 'Passwords do not match.', 'ukrainian' => 'Паролі не збігаються.', 'spain' => 'Las contraseñas no coinciden.', 'french' => 'Les mots de passe ne correspondent pas.', 'german' => 'Passwörter stimmen nicht überein.'],
 
             // Datagrid headers (kept for compatibility with existing aliases)
             ['alias' => 'frontend.datagrid.header.id', 'service' => Service::Front, 'english' => 'ID', 'ukrainian' => 'ID', 'spain' => 'ID', 'french' => 'ID', 'german' => 'ID'],

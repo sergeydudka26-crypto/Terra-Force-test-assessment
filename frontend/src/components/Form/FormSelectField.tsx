@@ -29,22 +29,6 @@ export function FormSelectField<T extends FieldValues>(props: FormSelectFieldPro
         fullWidth
         error={!!error}
         helperText={error?.message}
-        sx={{
-          '& .MuiOutlinedInput-root': {
-            borderRadius: '6px',
-            backgroundColor: '#121417',
-            '& fieldset': { borderColor: 'rgba(255, 255, 255, 0.08)' },
-            '&:hover fieldset': { borderColor: 'rgba(255, 255, 255, 0.16)' },
-            '&.Mui-focused fieldset': { borderColor: '#5E6AD2', borderWidth: '2px' },
-          },
-          '& .MuiInputBase-input': {
-            fontSize: '14px',
-            color: '#F4F5F6',
-            display: 'flex',
-            alignItems: 'center',
-          },
-          '& .MuiInputLabel-root': { color: '#8A8F98', fontSize: '14px' },
-        }}
       >
         {options.map((option) => (
           <MenuItem key={option.value} value={option.value}>

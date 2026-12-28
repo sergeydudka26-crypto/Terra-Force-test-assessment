@@ -10,8 +10,8 @@ import { ManufacturerInput } from '@/src/types/Manufacturer';
 import { FormTextField } from '@/src/components/Form/FormTextField';
 import { Container } from '@mui/material';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
-import PageHeader from '@/src/components/PageHeader';
-import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import PageHeader from '@/src/components/Layout/PageHeader';
+import Button from '@/src/components/Buttons/Button';
 import { FormMultiSelectField } from '@/src/components/Form/FormMultiSelectField';
 import Loading from '@/src/components/Loading/Loading';
 
@@ -35,7 +35,7 @@ export default function ManufacturerCreatePage() {
       router.push('/manufacturers');
     },
     onError: () => {
-      showSnackbar(t('error.save_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     },
   });
 
@@ -65,7 +65,7 @@ export default function ManufacturerCreatePage() {
           options={dealersData?.data.map((d) => ({ label: d.name, value: d.id })) ?? []}
         />
 
-        <UpdateButton />
+        <Button variant="create" />
       </form>
     </Container>
   );

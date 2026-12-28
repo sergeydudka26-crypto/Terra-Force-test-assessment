@@ -20,6 +20,10 @@ class NavbarSeeder extends Seeder
             ['alias' => 'frontend.navbar.employees', 'service' => Service::Front, 'english' => 'Employees', 'ukrainian' => 'Працівники', 'spain' => 'Empleados', 'french' => 'Employés', 'german' => 'Mitarbeiter'],
             ['alias' => 'frontend.navbar.sales', 'service' => Service::Front, 'english' => 'Sales', 'ukrainian' => 'Продажі', 'spain' => 'Ventas', 'french' => 'Ventes', 'german' => 'Verkäufe'],
             ['alias' => 'frontend.navbar.users', 'service' => Service::Front, 'english' => 'Users', 'ukrainian' => 'Користувачі', 'spain' => 'Usuarios', 'french' => 'Utilisateurs', 'german' => 'Benutzer'],
+            ['alias' => 'frontend.navbar.translates', 'service' => Service::Front, 'english' => 'Translations', 'ukrainian' => 'Переклади', 'spain' => 'Traducciones', 'french' => 'Traductions', 'german' => 'Übersetzungen'],
+            ['alias' => 'frontend.navbar.logout', 'service' => Service::Front, 'english' => 'Logout', 'ukrainian' => 'Вийти', 'spain' => 'Cerrar sesión', 'french' => 'Déconnexion', 'german' => 'Abmelden'],
+            ['alias' => 'frontend.navbar.user', 'service' => Service::Front, 'english' => 'User', 'ukrainian' => 'Користувач', 'spain' => 'Usuario', 'french' => 'Utilisateur', 'german' => 'Benutzer'],
+            ['alias' => 'frontend.navbar.language', 'service' => Service::Front, 'english' => 'Language', 'ukrainian' => 'Мова', 'spain' => 'Idioma', 'french' => 'Langue', 'german' => 'Sprache'],
         ];
 
         foreach ($translates as $translate) {

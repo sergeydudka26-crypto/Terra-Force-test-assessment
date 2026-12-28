@@ -19,13 +19,13 @@ describe.each([{ method: 'GET', url }])('Translates.$method $url', ({ method: _m
   });
 
   it('get calls request with GET to url/:id', async () => {
-    mockedRequest.mockResolvedValue({ id: 1 });
+    mockedRequest.mockResolvedValue({ data: { id: 1 } });
     await Translates.get(1);
     expect(mockedRequest).toHaveBeenCalledWith(`${url}/1`);
   });
 
   it('create calls request with POST and JSON body', async () => {
-    mockedRequest.mockResolvedValue({ id: 1 });
+    mockedRequest.mockResolvedValue({ data: { id: 1 } });
     await Translates.create(translateInputFixture);
     expect(mockedRequest).toHaveBeenCalledWith(url, {
       method: 'POST',
@@ -34,7 +34,7 @@ describe.each([{ method: 'GET', url }])('Translates.$method $url', ({ method: _m
   });
 
   it('update calls request with PUT to url/:id and JSON body', async () => {
-    mockedRequest.mockResolvedValue({ id: 1 });
+    mockedRequest.mockResolvedValue({ data: { id: 1 } });
     await Translates.update(1, translateInputFixture);
     expect(mockedRequest).toHaveBeenCalledWith(`${url}/1`, {
       method: 'PUT',

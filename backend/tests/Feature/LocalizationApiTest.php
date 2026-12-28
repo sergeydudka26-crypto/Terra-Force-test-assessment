@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Tests\Feature;
 
+use App\Enums\Language;
 use App\Models\Car;
 use App\Models\Dealer;
 use App\Models\Employee;
@@ -96,10 +97,10 @@ class LocalizationApiTest extends TestCase
             ->assertStatus(403);
     }
 
-    public function test_logout_returns_translated_message_ukrainian(): void
+    public function test_logout_returns_no_content(): void
     {
         $this->postJson('/api/v1/auth/logout', [], $this->headers('uk'))
-            ->assertOk();
+            ->assertNoContent();
     }
 
     public function test_login_failed_returns_translated_message_ukrainian(): void
@@ -149,25 +150,55 @@ class LocalizationApiTest extends TestCase
 
             $aliases = Translate::pluck('alias')->toArray();
 
-            foreach (['en', 'uk', 'es', 'fr', 'de'] as $locale) {
+            $locales = array_map(
+                fn (Language $language): string => $language->value,
+                Language::cases(),
+            );
+
+            foreach ($locales as $locale) {
                 $backend = json_decode(File::get($tempDir.'/backend/'.$locale.'.json'), true);
                 $frontend = json_decode(File::get($tempDir.'/frontend/'.$locale.'.json'), true);
 
                 $backendAliases = array_keys($backend);
-                $frontendAliases = array_keys($frontend);
+                $frontendAliases = $this->flattenAliases($frontend);
 
                 foreach ($aliases as $alias) {
                     $service = Translate::where('alias', $alias)->value('service');
                     if ($service === 'common' || $service === 'back') {
-                        $this->assertArrayHasKey($alias, $backend, "Drift: {$alias} missing from backend {$locale}.json");
+                        $this->assertContains($alias, $backendAliases, "Drift: {$alias} missing from backend {$locale}.json");
                     }
                     if ($service === 'common' || $service === 'front') {
-                        $this->assertArrayHasKey($alias, $frontend, "Drift: {$alias} missing from frontend {$locale}.json");
+                        $this->assertContains($alias, $frontendAliases, "Drift: {$alias} missing from frontend {$locale}.json");
                     }
+                }
+
+                $generatedLocales = File::get($tempDir.'/frontend/locales.ts');
+                foreach ($locales as $locale) {
+                    $this->assertStringContainsString("'{$locale}'", $generatedLocales);
                 }
             }
         } finally {
             File::deleteDirectory($tempDir);
         }
+    }
+
+    /**
+     * @param  array<string, mixed>  $messages
+     * @return list<string>
+     */
+    private function flattenAliases(array $messages, string $prefix = ''): array
+    {
+        $aliases = [];
+
+        foreach ($messages as $key => $value) {
+            $alias = $prefix === '' ? $key : $prefix.'.'.$key;
+            if (is_array($value)) {
+                array_push($aliases, ...$this->flattenAliases($value, $alias));
+            } else {
+                $aliases[] = $alias;
+            }
+        }
+
+        return $aliases;
     }
 }

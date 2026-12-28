@@ -59,6 +59,20 @@ class BuildLang extends Command
             }
         }
 
+        $localeValues = array_map(
+            fn (Language $language): string => "'".$language->value."'",
+            $languages,
+        );
+        $localeContent = sprintf(
+            "export const locales = [%s] as const;\nexport type Locale = (typeof locales)[number];\nexport const defaultLocale: Locale = '%s';\n",
+            implode(', ', $localeValues),
+            Language::En->value,
+        );
+        File::put(
+            rtrim($this->option('frontend-path') ?? base_path('../frontend/langs'), '/').'/locales.ts',
+            $localeContent,
+        );
+
         $this->info('Language files built successfully.');
     }
 

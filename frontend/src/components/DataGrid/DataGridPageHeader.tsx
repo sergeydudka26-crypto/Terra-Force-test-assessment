@@ -1,7 +1,7 @@
 'use client';
 
 import { Box, Typography } from '@mui/material';
-import CreateButton from '../Buttons/CreateButton';
+import Button from '@/src/components/Buttons/Button';
 
 interface PageHeaderProps {
   title: string;
@@ -14,7 +14,7 @@ export default function DataGridPageHeader({ title, href }: PageHeaderProps) {
       <Typography variant="h5" className="font-semibold">
         {title}
       </Typography>
-      {href && <CreateButton href={href} />}
+      {href && <Button variant="create" href={href} />}
     </Box>
   );
 }

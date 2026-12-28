@@ -36,6 +36,21 @@ describe('request', () => {
     expect(headers?.get('Authorization')).toBe('Bearer secret-token');
   });
 
+  it('uses a supported stored locale for the Accept-Language header', async () => {
+    localStorage.setItem('locale', 'de');
+    let capturedLanguage: string | null = null;
+    server.use(
+      http.get(`${BASE_URL}/test`, async ({ request }) => {
+        capturedLanguage = request.headers.get('Accept-Language');
+        return json({ ok: true });
+      }),
+    );
+
+    await request('/test');
+
+    expect(capturedLanguage).toBe('de');
+  });
+
   it('does not send Authorization header when no token', async () => {
     let capturedInit: RequestInit | undefined;
     server.use(

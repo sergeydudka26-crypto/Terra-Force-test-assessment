@@ -14,19 +14,19 @@ const baseUrl = 'http://127.0.0.1:8000/api/v1';
 export const handlers = [
   // Auth
   http.post(`${baseUrl}/auth/login`, () =>
-    HttpResponse.json({ token: 'test-token', user: userFixture }),
+    HttpResponse.json({ data: { access_token: 'test-token', token_type: 'Bearer' } }),
   ),
   http.post(`${baseUrl}/auth/logout`, () => new HttpResponse(null, { status: 204 })),
-  http.get(`${baseUrl}/auth/me`, () => HttpResponse.json(userFixture)),
+  http.get(`${baseUrl}/auth/me`, () => HttpResponse.json({ data: userFixture })),
 
   // Cars
   http.get(`${baseUrl}/cars`, () => HttpResponse.json({ data: [carFixture], meta: { total: 1 } })),
   http.get(`${baseUrl}/cars/:id`, ({ params }) =>
-    HttpResponse.json({ ...carFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...carFixture, id: Number(params.id) } }),
   ),
-  http.post(`${baseUrl}/cars`, () => HttpResponse.json(carFixture, { status: 201 })),
+  http.post(`${baseUrl}/cars`, () => HttpResponse.json({ data: carFixture }, { status: 201 })),
   http.put(`${baseUrl}/cars/:id`, ({ params }) =>
-    HttpResponse.json({ ...carFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...carFixture, id: Number(params.id) } }),
   ),
   http.delete(`${baseUrl}/cars/:id`, () => new HttpResponse(null, { status: 204 })),
 
@@ -35,11 +35,13 @@ export const handlers = [
     HttpResponse.json({ data: [dealerFixture], meta: { total: 1 } }),
   ),
   http.get(`${baseUrl}/dealers/:id`, ({ params }) =>
-    HttpResponse.json({ ...dealerFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...dealerFixture, id: Number(params.id) } }),
   ),
-  http.post(`${baseUrl}/dealers`, () => HttpResponse.json(dealerFixture, { status: 201 })),
+  http.post(`${baseUrl}/dealers`, () =>
+    HttpResponse.json({ data: dealerFixture }, { status: 201 }),
+  ),
   http.put(`${baseUrl}/dealers/:id`, ({ params }) =>
-    HttpResponse.json({ ...dealerFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...dealerFixture, id: Number(params.id) } }),
   ),
   http.delete(`${baseUrl}/dealers/:id`, () => new HttpResponse(null, { status: 204 })),
 
@@ -48,11 +50,13 @@ export const handlers = [
     HttpResponse.json({ data: [employeeFixture], meta: { total: 1 } }),
   ),
   http.get(`${baseUrl}/employees/:id`, ({ params }) =>
-    HttpResponse.json({ ...employeeFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...employeeFixture, id: Number(params.id) } }),
   ),
-  http.post(`${baseUrl}/employees`, () => HttpResponse.json(employeeFixture, { status: 201 })),
+  http.post(`${baseUrl}/employees`, () =>
+    HttpResponse.json({ data: employeeFixture }, { status: 201 }),
+  ),
   http.put(`${baseUrl}/employees/:id`, ({ params }) =>
-    HttpResponse.json({ ...employeeFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...employeeFixture, id: Number(params.id) } }),
   ),
   http.delete(`${baseUrl}/employees/:id`, () => new HttpResponse(null, { status: 204 })),
 
@@ -61,13 +65,13 @@ export const handlers = [
     HttpResponse.json({ data: [manufacturerFixture], meta: { total: 1 } }),
   ),
   http.get(`${baseUrl}/manufacturers/:id`, ({ params }) =>
-    HttpResponse.json({ ...manufacturerFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...manufacturerFixture, id: Number(params.id) } }),
   ),
   http.post(`${baseUrl}/manufacturers`, () =>
-    HttpResponse.json(manufacturerFixture, { status: 201 }),
+    HttpResponse.json({ data: manufacturerFixture }, { status: 201 }),
   ),
   http.put(`${baseUrl}/manufacturers/:id`, ({ params }) =>
-    HttpResponse.json({ ...manufacturerFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...manufacturerFixture, id: Number(params.id) } }),
   ),
   http.delete(`${baseUrl}/manufacturers/:id`, () => new HttpResponse(null, { status: 204 })),
 
@@ -76,11 +80,11 @@ export const handlers = [
     HttpResponse.json({ data: [userFixture], meta: { total: 1 } }),
   ),
   http.get(`${baseUrl}/users/:id`, ({ params }) =>
-    HttpResponse.json({ ...userFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...userFixture, id: Number(params.id) } }),
   ),
-  http.post(`${baseUrl}/users`, () => HttpResponse.json(userFixture, { status: 201 })),
+  http.post(`${baseUrl}/users`, () => HttpResponse.json({ data: userFixture }, { status: 201 })),
   http.put(`${baseUrl}/users/:id`, ({ params }) =>
-    HttpResponse.json({ ...userFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...userFixture, id: Number(params.id) } }),
   ),
   http.delete(`${baseUrl}/users/:id`, () => new HttpResponse(null, { status: 204 })),
 
@@ -89,11 +93,11 @@ export const handlers = [
     HttpResponse.json({ data: [saleFixture], meta: { total: 1 } }),
   ),
   http.get(`${baseUrl}/sales/:id`, ({ params }) =>
-    HttpResponse.json({ ...saleFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...saleFixture, id: Number(params.id) } }),
   ),
-  http.post(`${baseUrl}/sales`, () => HttpResponse.json(saleFixture, { status: 201 })),
+  http.post(`${baseUrl}/sales`, () => HttpResponse.json({ data: saleFixture }, { status: 201 })),
   http.put(`${baseUrl}/sales/:id`, ({ params }) =>
-    HttpResponse.json({ ...saleFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...saleFixture, id: Number(params.id) } }),
   ),
   http.delete(`${baseUrl}/sales/:id`, () => new HttpResponse(null, { status: 204 })),
 
@@ -102,11 +106,13 @@ export const handlers = [
     HttpResponse.json({ data: [translateFixture], meta: { total: 1 } }),
   ),
   http.get(`${baseUrl}/translates/:id`, ({ params }) =>
-    HttpResponse.json({ ...translateFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...translateFixture, id: Number(params.id) } }),
   ),
-  http.post(`${baseUrl}/translates`, () => HttpResponse.json(translateFixture, { status: 201 })),
+  http.post(`${baseUrl}/translates`, () =>
+    HttpResponse.json({ data: translateFixture }, { status: 201 }),
+  ),
   http.put(`${baseUrl}/translates/:id`, ({ params }) =>
-    HttpResponse.json({ ...translateFixture, id: Number(params.id) }),
+    HttpResponse.json({ data: { ...translateFixture, id: Number(params.id) } }),
   ),
   http.delete(`${baseUrl}/translates/:id`, () => new HttpResponse(null, { status: 204 })),
 ];

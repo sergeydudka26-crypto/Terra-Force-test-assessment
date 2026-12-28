@@ -6,6 +6,7 @@ namespace Database\Seeders;
 
 use App\Enums\Service;
 use App\Models\Translate;
+use Database\Seeders\Translate\AuthSeeder;
 use Database\Seeders\Translate\ButtonSeeder;
 use Database\Seeders\Translate\CarSeeder;
 use Database\Seeders\Translate\CommonSeeder;
@@ -25,6 +26,7 @@ class TranslateSeeder extends Seeder
     public function run(): void
     {
         $this->call([
+            AuthSeeder::class,
             EnumSeeder::class,
             CommonSeeder::class,
             ToastSeeder::class,
@@ -40,9 +42,9 @@ class TranslateSeeder extends Seeder
         ]);
 
         $translates = [
-            // Frontend errors (общее)
             ['alias' => 'frontend.error.not_found', 'service' => Service::Front, 'english' => 'Not found.', 'ukrainian' => 'Не знайдено.', 'spain' => 'No encontrado.', 'french' => 'Introuvable.', 'german' => 'Nicht gefunden.'],
             ['alias' => 'frontend.error.server_error', 'service' => Service::Front, 'english' => 'An error occurred.', 'ukrainian' => 'Сталася помилка.', 'spain' => 'Ocurrió un error.', 'french' => 'Une erreur est survenue.', 'german' => 'Ein Fehler ist aufgetreten.'],
+            ['alias' => 'frontend.translates.page.list', 'service' => Service::Front, 'english' => 'Translations', 'ukrainian' => 'Переклади', 'spain' => 'Traducciones', 'french' => 'Traductions', 'german' => 'Übersetzungen'],
 
             // Backend errors
             ['alias' => 'backend.error.cannot_delete_with_relations', 'service' => Service::Back, 'english' => 'You can\'t delete entity with relations.', 'ukrainian' => 'Не можна видалити сутність з зв\'язками.', 'spain' => 'No se puede eliminar la entidad con relaciones.', 'french' => 'Vous ne pouvez pas supprimer cette entité avec des relations.', 'german' => 'Entität mit Beziehungen kann nicht gelöscht werden.'],

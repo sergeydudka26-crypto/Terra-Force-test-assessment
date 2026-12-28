@@ -1,6 +1,7 @@
 'use client';
 
-import { defaultLocale, Locale, locales } from '@/i18n/request';
+import { defaultLocale, isLocale } from '@/i18n/request';
+import type { Locale } from '@/i18n/request';
 import { createContext, ReactNode, useEffect, useState } from 'react';
 import { IntlProvider as NextIntlProvider } from 'next-intl';
 import enMessages from '@/langs/en.json';
@@ -19,8 +20,8 @@ export const IntlProvider = ({ children }: { children: ReactNode }) => {
   const [locale, _setLocale] = useState<Locale>(() => {
     if (typeof window === 'undefined') return defaultLocale;
     const cookie = document.cookie.split('; ').find((row) => row.startsWith('NEXT_LOCALE='));
-    const value = cookie?.split('=')[1] as Locale | undefined;
-    return value && locales.includes(value) ? value : defaultLocale;
+    const value = cookie?.split('=')[1];
+    return value && isLocale(value) ? value : defaultLocale;
   });
 
   const [messages, setMessages] = useState<Record<string, unknown>>(enMessages);

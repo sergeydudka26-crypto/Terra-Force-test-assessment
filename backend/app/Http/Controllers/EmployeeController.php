@@ -49,21 +49,23 @@ class EmployeeController extends Controller
 
         $employee = DB::transaction(fn (): Employee => Employee::create($data));
 
-        return response()->json($employee->load(['dealer']), 201);
+        return (new EmployeeResource($employee->load(['dealer'])))
+            ->response()
+            ->setStatusCode(201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Employee $employee): JsonResponse
+    public function show(Employee $employee): EmployeeResource
     {
-        return response()->json($employee->load(['dealer']));
+        return new EmployeeResource($employee->load(['dealer']));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(EmployeeRequest $request, Employee $employee): JsonResponse
+    public function update(EmployeeRequest $request, Employee $employee): EmployeeResource
     {
         $data = $request->validated();
 
@@ -71,7 +73,7 @@ class EmployeeController extends Controller
             $employee->update($data);
         });
 
-        return response()->json($employee->load(['dealer']));
+        return new EmployeeResource($employee->load(['dealer']));
     }
 
     /**

@@ -3,12 +3,18 @@
 import { useAuth } from '@/src/providers/AuthProvider';
 import { Box, Button, Typography, AppBar, Toolbar } from '@mui/material';
 import { LanguageSwitcher } from './LanguageSwitcher';
-import ThemeSwitcher from '../ThemeSwitcher';
+import ThemeSwitcher from './ThemeSwitcher';
+import { useTranslations } from 'next-intl';
 
-export default function Navbar() {
-  const { isAuthenticated, logout, user } = useAuth();
+interface NavbarLayoutProps {
+  onLogout: () => void;
+}
 
-  if (!isAuthenticated) return null;
+export function NavbarLayout({ onLogout }: NavbarLayoutProps) {
+  const t = useTranslations('frontend');
+  const { user } = useAuth();
+
+  const userName = user?.employee?.full_name ?? user?.name;
 
   return (
     <AppBar
@@ -18,18 +24,33 @@ export default function Navbar() {
         backgroundColor: 'background.grey',
         borderBottom: '1px solid',
         borderColor: 'divider',
+        color: 'text.primary',
       }}
     >
-      <Toolbar sx={{ justifyContent: 'flex-end' }}>
+      <Toolbar sx={{ justifyContent: 'space-between' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
-          <Typography variant="subtitle2">{user?.name ?? 'User'}</Typography>
           <LanguageSwitcher />
           <ThemeSwitcher />
-          <Button onClick={logout} variant="outlined" size="small">
-            Logout
+        </Box>
+        <Box sx={{ display: 'flex', alignItems: 'center', gap: 2 }}>
+          <Typography variant="subtitle2" sx={{ whiteSpace: 'nowrap' }}>
+            {userName || t('navbar.user')}
+          </Typography>
+          <Button onClick={onLogout} variant="outlined" size="small">
+            {t('navbar.logout')}
           </Button>
         </Box>
       </Toolbar>
     </AppBar>
+  );
+}
+
+export default function Navbar() {
+  const { isAuthenticated, logout, user } = useAuth();
+
+  if (!isAuthenticated) return null;
+
+  return (
+    <NavbarLayout userName={user?.employee?.full_name || user?.name || null} onLogout={logout} />
   );
 }

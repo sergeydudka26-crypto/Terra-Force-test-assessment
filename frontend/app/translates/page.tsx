@@ -4,7 +4,6 @@ import { useState, useEffect, useCallback } from 'react';
 import { useTranslations } from 'next-intl';
 import { Container } from '@mui/material';
 import { DataGrid } from '@/src/components/DataGrid/DataGrid';
-import PageHeader from '@/src/components/PageHeader';
 import { Translates, Translate } from '@/src/api/Translates';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
 
@@ -26,7 +25,7 @@ export default function TranslatesPage() {
       setRows(response.data);
       setRowCount(response.total);
     } catch {
-      showSnackbar(t('error.load_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     } finally {
       setLoading(false);
     }
@@ -51,7 +50,7 @@ export default function TranslatesPage() {
   return (
     <Container maxWidth="lg">
       <DataGrid
-        title={t('frontend.translates.page.list')}
+        title={t('translates.page.list')}
         createHref="/translates/create"
         rows={rows}
         rowCount={rowCount}

@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
-use App\Http\Requests\UserRequest;
+use App\Http\Requests\ListUserRequest;
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 use App\Http\Resources\UserResource;
 use App\Models\User;
 use App\Support\ListQuery;
@@ -14,7 +16,7 @@ use Illuminate\Support\Facades\Hash;
 
 class UserController extends Controller
 {
-    public function index(UserRequest $request): AnonymousResourceCollection
+    public function index(ListUserRequest $request): AnonymousResourceCollection
     {
         $query = User::query();
 
@@ -31,22 +33,22 @@ class UserController extends Controller
         return UserResource::collection($paginator);
     }
 
-    public function store(UserRequest $request): JsonResponse
+    public function store(StoreUserRequest $request): JsonResponse
     {
         $validated = $request->validated();
         $validated['password'] = Hash::make($validated['password']);
 
         $user = User::create($validated);
 
-        return response()->json($user, 201);
+        return (new UserResource($user))->response()->setStatusCode(201);
     }
 
-    public function show(User $user): JsonResponse
+    public function show(User $user): UserResource
     {
-        return response()->json($user);
+        return new UserResource($user);
     }
 
-    public function update(UserRequest $request, User $user): JsonResponse
+    public function update(UpdateUserRequest $request, User $user): UserResource
     {
         $validated = $request->validated();
         if (isset($validated['password'])) {
@@ -57,7 +59,7 @@ class UserController extends Controller
 
         $user->update($validated);
 
-        return response()->json($user);
+        return new UserResource($user);
     }
 
     public function destroy(User $user): JsonResponse

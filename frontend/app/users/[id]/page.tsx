@@ -1,44 +1,88 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { useForm } from 'react-hook-form';
+import { useForm, useWatch } from 'react-hook-form';
 import { useRouter, useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { UsersAPI } from '@/src/api/Users';
+import { EmployeesAPI } from '@/src/api/Employees';
 import { UserInput } from '@/src/types/User';
 import { FormTextField } from '@/src/components/Form/FormTextField';
-import { Button, Box, Container } from '@mui/material';
-import ArrowBackIcon from '@mui/icons-material/ArrowBack';
+import { Box, Container } from '@mui/material';
 import { useEffect } from 'react';
-import PageHeader from '@/src/components/PageHeader';
+import PageHeader from '@/src/components/Layout/PageHeader';
+import Button from '@/src/components/Buttons/Button';
+import IconButton from '@/src/components/IconButtons/IconButton';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
 import Loading from '@/src/components/Loading/Loading';
+import { FormSelectField } from '@/src/components/Form/FormSelectField';
+import { PasswordGenerator, PasswordStrength } from '@/src/components/Form/PasswordGenerator';
+
+type EditUserFormValues = Omit<UserInput, 'employee_id'> & {
+  employee_id: number | '';
+  confirm_password: string;
+};
 
 export default function UserEditPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <UserEditForm />
+    </Suspense>
+  );
+}
+
+function UserEditForm() {
   const router = useRouter();
   const params = useParams();
   const id = Number(params.id);
   const queryClient = useQueryClient();
   const t = useTranslations('frontend');
   const { showSnackbar } = useSnackbar();
-  const { control, handleSubmit, reset } = useForm<UserInput>();
+  const { control, handleSubmit, reset, setValue, getValues } = useForm<EditUserFormValues>({
+    defaultValues: {
+      name: '',
+      email: '',
+      password: '',
+      confirm_password: '',
+      employee_id: '',
+    },
+  });
+  const password = useWatch({ control, name: 'password' }) ?? '';
 
   const { data, isLoading, isError } = useQuery({
     queryKey: ['users', id],
     queryFn: () => UsersAPI.get(id),
   });
 
+  const {
+    data: employeesData,
+    isLoading: isEmployeesLoading,
+    isError: isEmployeesError,
+  } = useQuery({
+    queryKey: ['employees'],
+    queryFn: () => EmployeesAPI.list({ limit: 100 }),
+  });
+
   useEffect(() => {
     if (data) {
-      reset(data);
+      reset({
+        name: data.name,
+        email: data.email,
+        password: '',
+        confirm_password: '',
+        employee_id: data.employee_id ?? '',
+      });
     }
   }, [data, reset]);
 
+  const hasQueryError = isError || isEmployeesError;
+
   useEffect(() => {
-    if (isError) {
-      showSnackbar(t('error.save_failed'), 'error');
+    if (hasQueryError) {
+      showSnackbar(t('error.server_error'), 'error');
     }
-  }, [isError, t, showSnackbar]);
+  }, [hasQueryError, t, showSnackbar]);
 
   const mutation = useMutation({
     mutationFn: (values: UserInput) => UsersAPI.update(id, values),
@@ -48,18 +92,18 @@ export default function UserEditPage() {
       router.push('/users');
     },
     onError: () => {
-      showSnackbar(t('error.save_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     },
   });
 
-  if (isLoading) {
+  if (isLoading || isEmployeesLoading) {
     return <Loading />;
   }
 
-  if (isError) {
+  if (hasQueryError) {
     return (
       <Container maxWidth="sm" className="mt-4">
-        <Box className="mb-4 text-red-500">{t('error.save_failed')}</Box>
+        <Box className="mb-4 text-red-500">{t('error.server_error')}</Box>
       </Container>
     );
   }
@@ -67,36 +111,75 @@ export default function UserEditPage() {
   return (
     <Container maxWidth="sm" className="mt-4">
       <Box className="mb-4 flex items-center">
-        <Button onClick={() => router.back()} className="text-fg-muted mr-2">
-          <ArrowBackIcon />
-        </Button>
-        <PageHeader title={t('frontend.users.page.update', { id })} />
+        <IconButton variant="back" onClick={() => router.back()} />
+        <PageHeader title={t('users.page.update', { id })} />
       </Box>
-      <form onSubmit={handleSubmit((data) => mutation.mutate(data))}>
-        <FormTextField
-          name="name"
-          control={control}
-          label={t('frontend.users.form.name')}
-          required
-        />
+      <form
+        onSubmit={handleSubmit((formData) =>
+          mutation.mutate({
+            name: formData.name,
+            email: formData.email,
+            employee_id: formData.employee_id === '' ? null : formData.employee_id,
+            ...(formData.password ? { password: formData.password } : {}),
+          }),
+        )}
+      >
+        <FormTextField name="name" control={control} label={t('users.form.name')} required />
         <FormTextField
           name="email"
           control={control}
-          label={t('frontend.users.form.email')}
+          label={t('users.form.email')}
           required
           type="email"
           inputProps={{ readOnly: true }}
         />
+        <Box className="relative">
+          <FormTextField
+            name="password"
+            control={control}
+            label={t('users.form.new_password')}
+            type="password"
+          />
+          <PasswordGenerator
+            label={t('users.form.generate_password')}
+            onGenerate={(generatedPassword) => {
+              setValue('password', generatedPassword, { shouldDirty: true, shouldValidate: true });
+              setValue('confirm_password', generatedPassword, {
+                shouldDirty: true,
+                shouldValidate: true,
+              });
+            }}
+          />
+        </Box>
+        {password && (
+          <PasswordStrength label={t('users.form.password_strength')} password={password} />
+        )}
         <FormTextField
-          name="password"
+          name="confirm_password"
           control={control}
-          label={t('frontend.users.form.new_password')}
+          label={t('users.form.confirm_password')}
           type="password"
+          rules={{
+            validate: (value) =>
+              (!value && !getValues('password')) ||
+              value === getValues('password') ||
+              t('users.form.password_mismatch'),
+          }}
+        />
+        <FormSelectField
+          name="employee_id"
+          control={control}
+          label={t('users.form.employee')}
+          options={[
+            { label: t('users.form.no_employee'), value: '' },
+            ...(employeesData?.data ?? []).map((employee) => ({
+              label: `${employee.first_name} ${employee.last_name}`,
+              value: employee.id,
+            })),
+          ]}
         />
 
-        <Button type="submit" variant="contained" className="mt-2 bg-accent rounded-[6px]">
-          Update
-        </Button>
+        <Button variant="update" />
       </form>
     </Container>
   );

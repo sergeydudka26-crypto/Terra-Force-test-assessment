@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -11,6 +12,8 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
+use Laravel\Sanctum\Contracts\HasAbilities;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthController extends Controller
 {
@@ -46,8 +49,10 @@ class AuthController extends Controller
         $token = $user->createToken('auth_token')->plainTextToken;
 
         return response()->json([
-            'access_token' => $token,
-            'token_type' => 'Bearer',
+            'data' => [
+                'access_token' => $token,
+                'token_type' => 'Bearer',
+            ],
         ]);
     }
 
@@ -55,13 +60,23 @@ class AuthController extends Controller
     {
         /** @var User $user */
         $user = $request->user();
-        $user->currentAccessToken()->delete();
+        $this->revokeAccessToken($user->currentAccessToken());
 
-        return response()->json(['message' => __('backend.auth.logged_out')]);
+        return response()->json(null, 204);
     }
 
-    public function me(Request $request): JsonResponse
+    public function me(Request $request): UserResource
     {
-        return response()->json($request->user());
+        /** @var User $user */
+        $user = $request->user();
+
+        return new UserResource($user->loadMissing('employee'));
+    }
+
+    private function revokeAccessToken(HasAbilities $accessToken): void
+    {
+        if ($accessToken instanceof PersonalAccessToken) {
+            $accessToken->delete();
+        }
     }
 }

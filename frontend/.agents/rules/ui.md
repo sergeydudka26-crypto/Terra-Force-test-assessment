@@ -14,10 +14,13 @@ Status tags are defined in `.agents/rules/00-core.md` at the repo root.
 
 ## Shared components
 
-- UI-19 [target] `src/components/ui/Dialog.tsx` — a thin wrapper around MUI `Dialog` that forwards `children` and `props`. All dialogs use this wrapper instead of MUI `Dialog` directly.
-- UI-20 [target] `src/components/ui/ConfirmDialog.tsx` — shared confirm dialog with `title`, `message`, `onClose`, `onConfirm` props. Labels come from next-intl `common` namespace (`common.yes`, `common.no`). Used for all destructive actions instead of `window.confirm`.
+- UI-19 [target] `src/components/Dialog/Dialog.tsx` — a thin wrapper around MUI `Dialog` that forwards `children` and `props`. All dialogs use this wrapper instead of MUI `Dialog` directly.
+- UI-20 [target] `src/components/ConfirmDialog/ConfirmDialog.tsx` — shared confirm dialog with `title`, `message`, `onClose`, `onConfirm` props. Labels come from next-intl `common` namespace (`common.yes`, `common.no`). Used for all destructive actions instead of `window.confirm`.
 - UI-21 [target] `src/providers/SnackbarProvider.tsx` — shared toast stack. Fixed bottom-right container (`z-[1400]`, `aria-live="polite"`), max 5 simultaneous toasts, auto-close (error 10s, success/info 6s), per-toast close button, MUI `Alert role="alert"`. Exposed through `useSnackbar()`: `showSnackbar(message, severity)` and `showError(err, fallback?)`. Severity is exactly `error`|`info`|`success` (no `warning`).
 - UI-22 [target] `window.alert` / `window.confirm` are banned ESLint-wide (`no-restricted-globals` for `alert`/`confirm`, `no-restricted-properties` for `window.alert`/`window.confirm`). Destructive actions use `ConfirmDialog` (UI-4); failures show through the shared toast (UI-5).
+- UI-23 [convention] Create and update actions use `src/components/Buttons/Button.tsx` with `variant="create"` or `variant="update"`. It owns common icons, translated labels, and submit/link behavior.
+- UI-24 [convention] With Next.js 16 Cache Components, navigation hooks that can suspend during prerender (`usePathname`, `useParams`, `useSearchParams`, and selected-segment hooks) must render inside a `Suspense` boundary with an appropriate fallback. Put the boundary above the component calling the hook; verify dynamic routes with `npm run build`.
+- UI-25 [convention] Icon-only actions use `src/components/IconButtons/IconButton.tsx` variants. It owns the icon, translated default `aria-label`/`title`, and toggle state; set its `label` prop to a translated, row-specific label (for example, “Edit Toyota”) in data tables. Do not render raw MUI `IconButton` for application controls.
 
 ## Interaction
 

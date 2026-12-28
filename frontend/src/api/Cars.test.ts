@@ -20,13 +20,13 @@ describe.each([{ method: 'GET', url: API_CONFIG.CARS }])(
     });
 
     it('get calls request with GET to url/:id', async () => {
-      mockedRequest.mockResolvedValue({ id: 1 });
+      mockedRequest.mockResolvedValue({ data: { id: 1 } });
       await CarsAPI.get(1);
       expect(mockedRequest).toHaveBeenCalledWith(`${url}/1`);
     });
 
     it('create calls request with POST and JSON body', async () => {
-      mockedRequest.mockResolvedValue({ id: 1 });
+      mockedRequest.mockResolvedValue({ data: { id: 1 } });
       await CarsAPI.create(carInputFixture);
       expect(mockedRequest).toHaveBeenCalledWith(url, {
         method: 'POST',
@@ -35,7 +35,7 @@ describe.each([{ method: 'GET', url: API_CONFIG.CARS }])(
     });
 
     it('update calls request with PUT to url/:id and JSON body', async () => {
-      mockedRequest.mockResolvedValue({ id: 1 });
+      mockedRequest.mockResolvedValue({ data: { id: 1 } });
       await CarsAPI.update(1, carInputFixture);
       expect(mockedRequest).toHaveBeenCalledWith(`${url}/1`, {
         method: 'PUT',

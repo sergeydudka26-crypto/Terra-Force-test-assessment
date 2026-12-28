@@ -8,7 +8,7 @@ import React, {
   useEffect,
   ReactNode,
 } from 'react';
-import { Alert } from '@mui/material';
+import Snackbar from '@/src/components/Snackbar/Snackbar';
 
 export type Severity = 'success' | 'error' | 'info';
 
@@ -56,12 +56,14 @@ export const SnackbarProvider = ({ children }: { children: ReactNode }) => {
   );
 
   useEffect(() => {
+    const timers: ReturnType<typeof setTimeout>[] = [];
     toasts.forEach((toast) => {
       const timer = setTimeout(() => {
         setToasts((prev) => prev.filter((t) => t.id !== toast.id));
       }, AUTO_CLOSE_MS[toast.severity]);
-      return () => clearTimeout(timer);
+      timers.push(timer);
     });
+    return () => timers.forEach((timer) => clearTimeout(timer));
   }, [toasts]);
 
   const removeToast = useCallback((id: string) => {
@@ -71,19 +73,7 @@ export const SnackbarProvider = ({ children }: { children: ReactNode }) => {
   return (
     <SnackbarContext.Provider value={{ showSnackbar, showError }}>
       {children}
-      <div className="fixed bottom-0 right-0 m-4 z-[1400] flex flex-col gap-2">
-        {toasts.map((toast) => (
-          <Alert
-            key={toast.id}
-            severity={toast.severity}
-            onClose={() => removeToast(toast.id)}
-            className="rounded-lg shadow-lg border border-white/20"
-            role="alert"
-          >
-            {toast.message}
-          </Alert>
-        ))}
-      </div>
+      <Snackbar toasts={toasts} onClose={removeToast} />
     </SnackbarContext.Provider>
   );
 };

@@ -13,6 +13,7 @@ Before changing anything under `backend/`, read:
 - `.agents/rules/api-docs.md`
 
 - `.agents/rules/testing.md`
+- `.agents/project/backend.md`
 
 ## Feature contract (single source of truth)
 

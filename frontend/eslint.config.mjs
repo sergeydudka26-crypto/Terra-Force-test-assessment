@@ -45,7 +45,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "storybook-static/**",
+    "coverage/**",
     "next-env.d.ts",
+    "public/mockServiceWorker.js",
   ]),
 ]);
 

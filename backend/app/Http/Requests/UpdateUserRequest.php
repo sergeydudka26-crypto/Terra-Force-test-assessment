@@ -8,20 +8,11 @@ use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
-class UserRequest extends FormRequest
+class UpdateUserRequest extends FormRequest
 {
     /** @return array<string, ValidationRule|array<mixed>|string> */
     public function rules(): array
     {
-        if ($this->isMethod('GET')) {
-            return [
-                'filter' => ['sometimes', 'array:name,email'],
-                'filter.*' => ['string', 'max:255'],
-                'sort' => ['sometimes', 'array:id,name,email,created_at'],
-                'sort.*' => ['in:asc,desc'],
-            ];
-        }
-
         $userId = $this->route('user')?->id;
 
         return [
@@ -31,9 +22,10 @@ class UserRequest extends FormRequest
                 'email',
                 Rule::unique('users', 'email')->ignore($userId),
             ],
-            'password' => $this->isMethod('POST') ? 'required|string|min:8' : 'nullable|string|min:8',
+            'password' => 'nullable|string|min:8',
             'employee_id' => [
                 'sometimes',
+                'nullable',
                 'integer',
                 Rule::exists('employees', 'id'),
                 Rule::unique('users', 'employee_id')->ignore($userId),

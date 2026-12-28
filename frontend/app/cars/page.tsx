@@ -9,7 +9,7 @@ import usePage from '@/src/components/DataGrid/hooks/usePage';
 import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { useTranslations } from 'next-intl';
 import { Box, Container } from '@mui/material';
-import { EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import IconButton from '@/src/components/IconButtons/IconButton';
 import { useConfirm } from '@/src/providers/ConfirmProvider';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
 import PriceCell from '@/src/components/DataGrid/PriceCell';
@@ -17,6 +17,7 @@ import { carStatusList } from '@/src/types/enums';
 
 export default function CarsPage() {
   const t = useTranslations('frontend');
+  const buttonT = useTranslations('button');
   const statusT = useTranslations('enum');
 
   const { filters, setAllFilters } = useFilters();
@@ -97,8 +98,14 @@ export default function CarsPage() {
             filterable: false,
             renderCell: (params) => (
               <Box className="flex gap-1">
-                <EditIconButton onClick={() => router.push(`/cars/${params.row.id}`)} />
-                <DeleteIconButton
+                <IconButton
+                  variant="edit"
+                  label={`${buttonT('edit')} ${params.row.model}`}
+                  onClick={() => router.push(`/cars/${params.row.id}`)}
+                />
+                <IconButton
+                  variant="delete"
+                  label={`${buttonT('delete')} ${params.row.model}`}
                   onClick={async () => {
                     if (
                       await confirm(t('confirm.delete_car.title'), t('confirm.delete_car.message'))

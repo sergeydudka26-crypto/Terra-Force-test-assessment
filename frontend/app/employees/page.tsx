@@ -8,13 +8,14 @@ import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { EmployeesAPI } from '@/src/api/Employees';
 import { useTranslations } from 'next-intl';
 import { Box, Container } from '@mui/material';
-import { EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import IconButton from '@/src/components/IconButtons/IconButton';
 import { useConfirm } from '@/src/providers/ConfirmProvider';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
 import { useQuery } from '@tanstack/react-query';
 
 export default function EmployeesPage() {
   const t = useTranslations('frontend');
+  const buttonT = useTranslations('button');
   const statusT = useTranslations('enum');
 
   const { confirm } = useConfirm();
@@ -82,8 +83,14 @@ export default function EmployeesPage() {
             filterable: false,
             renderCell: (params) => (
               <Box sx={{ display: 'flex', gap: 1 }}>
-                <EditIconButton onClick={() => router.push(`/employees/${params.row.id}`)} />
-                <DeleteIconButton
+                <IconButton
+                  variant="edit"
+                  label={`${buttonT('edit')} ${params.row.first_name} ${params.row.last_name}`}
+                  onClick={() => router.push(`/employees/${params.row.id}`)}
+                />
+                <IconButton
+                  variant="delete"
+                  label={`${buttonT('delete')} ${params.row.first_name} ${params.row.last_name}`}
                   onClick={async () => {
                     if (
                       await await confirm(

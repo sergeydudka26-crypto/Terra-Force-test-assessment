@@ -1,14 +1,12 @@
 'use client';
 
-import * as React from 'react';
+import React from 'react';
 import { Dialog as MuiDialog, DialogProps as MuiDialogProps } from '@mui/material';
 
 interface DialogProps extends Omit<MuiDialogProps, 'children'> {
   children: React.ReactNode;
 }
 
-const Dialog: React.FC<DialogProps> = ({ children, ...props }) => {
+export default function Dialog({ children, ...props }: DialogProps) {
   return <MuiDialog {...props}>{children}</MuiDialog>;
-};
-
-export default Dialog;
+}

@@ -88,7 +88,7 @@ class ManufacturerApiTest extends TestCase
         ]), $this->headers())
             ->assertCreated()
             ->assertJsonStructure([
-                'id', 'name', 'country', 'dealers',
+                'data' => ['id', 'name', 'country', 'dealers'],
             ]);
 
         $this->assertDatabaseHas('manufacturers', ['name' => 'Test Manufacturer']);
@@ -114,9 +114,9 @@ class ManufacturerApiTest extends TestCase
 
         $this->getJson("/api/v1/manufacturers/{$manufacturer->id}", $this->headers())
             ->assertOk()
-            ->assertJsonPath('id', $manufacturer->id)
+            ->assertJsonPath('data.id', $manufacturer->id)
             ->assertJsonStructure([
-                'id', 'name', 'country', 'dealers', 'cars_count', 'dealers_count',
+                'data' => ['id', 'name', 'country', 'dealers', 'cars_count', 'dealers_count'],
             ]);
     }
 
@@ -129,7 +129,7 @@ class ManufacturerApiTest extends TestCase
             'name' => 'Updated Manufacturer',
         ], $this->headers())
             ->assertOk()
-            ->assertJsonPath('name', 'Updated Manufacturer');
+            ->assertJsonPath('data.name', 'Updated Manufacturer');
 
         $this->assertDatabaseHas('manufacturers', ['id' => $manufacturer->id, 'name' => 'Updated Manufacturer']);
     }
@@ -150,7 +150,8 @@ class ManufacturerApiTest extends TestCase
         Car::factory()->create(['manufacturer_id' => $manufacturer->id]);
 
         $this->deleteJson("/api/v1/manufacturers/{$manufacturer->id}", [], $this->headers())
-            ->assertStatus(409);
+            ->assertStatus(409)
+            ->assertJsonStructure(['message']);
     }
 
     public function test_can_list_manufacturers_with_cars_count_filter(): void

@@ -20,13 +20,13 @@ describe.each([{ method: 'GET', url: API_CONFIG.USERS }])(
     });
 
     it('get calls request with GET to url/:id', async () => {
-      mockedRequest.mockResolvedValue({ id: 1 });
+      mockedRequest.mockResolvedValue({ data: { id: 1 } });
       await UsersAPI.get(1);
       expect(mockedRequest).toHaveBeenCalledWith(`${url}/1`);
     });
 
     it('create calls request with POST and JSON body', async () => {
-      mockedRequest.mockResolvedValue({ id: 1 });
+      mockedRequest.mockResolvedValue({ data: { id: 1 } });
       await UsersAPI.create(userInputFixture);
       expect(mockedRequest).toHaveBeenCalledWith(url, {
         method: 'POST',
@@ -35,7 +35,7 @@ describe.each([{ method: 'GET', url: API_CONFIG.USERS }])(
     });
 
     it('update calls request with PUT to url/:id and JSON body', async () => {
-      mockedRequest.mockResolvedValue({ id: 1 });
+      mockedRequest.mockResolvedValue({ data: { id: 1 } });
       await UsersAPI.update(1, userInputFixture);
       expect(mockedRequest).toHaveBeenCalledWith(`${url}/1`, {
         method: 'PUT',

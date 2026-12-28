@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRouter, useParams } from 'next/navigation';
@@ -10,12 +11,20 @@ import { DealerInput } from '@/src/types/Dealer';
 import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormMultiSelectField } from '@/src/components/Form/FormMultiSelectField';
 import { Container } from '@mui/material';
-import PageHeader from '@/src/components/PageHeader';
+import PageHeader from '@/src/components/Layout/PageHeader';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
-import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import Button from '@/src/components/Buttons/Button';
 import Loading from '@/src/components/Loading/Loading';
 
 export default function DealersEditPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <DealersEditForm />
+    </Suspense>
+  );
+}
+
+function DealersEditForm() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -50,7 +59,7 @@ export default function DealersEditPage() {
       router.back();
     },
     onError: () => {
-      showSnackbar(t('error.save_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     },
   });
 
@@ -79,7 +88,7 @@ export default function DealersEditPage() {
           required
         />
 
-        <UpdateButton />
+        <Button variant="update" />
       </form>
     </Container>
   );

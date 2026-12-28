@@ -25,8 +25,9 @@ export const Default: StoryObj<typeof FormSelectField> = {
     </FormWrapper>
   ),
   args: {
-    label: 'Test Select',
+    label: 'Employee',
     options: [
+      { label: 'No employee', value: '' },
       { label: 'Option 1', value: '1' },
       { label: 'Option 2', value: '2' },
     ],

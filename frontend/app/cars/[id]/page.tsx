@@ -1,5 +1,6 @@
 'use client';
 
+import { Suspense } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { useRouter, useParams } from 'next/navigation';
@@ -12,8 +13,8 @@ import { FormTextField } from '@/src/components/Form/FormTextField';
 import { FormSelectField } from '@/src/components/Form/FormSelectField';
 import { Container } from '@mui/material';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
-import PageHeader from '@/src/components/PageHeader';
-import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import PageHeader from '@/src/components/Layout/PageHeader';
+import Button from '@/src/components/Buttons/Button';
 import {
   bodyTypeList,
   carConditionList,
@@ -25,6 +26,14 @@ import {
 import Loading from '@/src/components/Loading/Loading';
 
 export default function CarsEditPage() {
+  return (
+    <Suspense fallback={<Loading />}>
+      <CarsEditForm />
+    </Suspense>
+  );
+}
+
+function CarsEditForm() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const queryClient = useQueryClient();
@@ -78,7 +87,7 @@ export default function CarsEditPage() {
       router.back();
     },
     onError: () => {
-      showSnackbar(t('error.save_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     },
   });
 
@@ -212,7 +221,7 @@ export default function CarsEditPage() {
           required
         />
 
-        <UpdateButton />
+        <Button variant="update" />
       </form>
     </Container>
   );

@@ -11,7 +11,7 @@ export const router = {
 export const useRouter = () => router;
 export const usePathname = () => '/';
 export const useSearchParams = () => new URLSearchParams();
-export const useParams = () => ({});
+export const useParams = vi.fn(() => ({}));
 
 export const resetNavigationMock = () => {
   vi.clearAllMocks();

@@ -12,32 +12,33 @@ Before changing anything under `frontend/`, read:
 - `.agents/rules/react-next.md`
 - `.agents/rules/data-fetching.md`
 - `.agents/rules/forms.md`
+- `.agents/rules/i18n.md`
 - `.agents/rules/ui.md`
 - `.agents/rules/quality.md`
 - `.agents/rules/storybook.md`
+- `.agents/rules/design.md`
 
 - `.agents/rules/testing.md`
+- `.agents/project/frontend.md`
 
 ## Known failure modes
 
 Each of these happened. Find the rule before you start, not after.
 
-| Failure                                                                       | Rules                            |
-| ----------------------------------------------------------------------------- | -------------------------------- |
-| Form missing fields the API requires, or the wrong shape (scalar/array)       | FORM-3, FORM-9, FORM-10, FORM-14 |
-| Silent failure on 409 / 422 / 401                                             | QUAL-8, DATA-13, DATA-15, UI-4   |
-| Data not refreshed after a change                                             | DATA-3, DATA-12, DATA-16         |
-| `sx`, inline styles, hardcoded colors, unreadable inputs                      | UI-1, UI-9, UI-10, design.md 7-9 |
-| Copy-pasted pages and loading blocks                                          | FE-4, FE-12, QUAL-7              |
-| Dead files, narration comments, "for now" stubs                               | QUAL-3, QUAL-4, QUAL-5           |
-| Numbers submitted as strings, mixed id types                                  | FORM-11, FE-9                    |
-| Blank screen or endless spinner                                               | UI-16, DATA-9, DATA-17, FE-13    |
-| Green build, broken screen                                                    | QUAL-11, FTEST-7                 |
-| Tests cannot import `'`' (see below for file content), placeholder test in CI | FTEST-1, FTEST-6                 |
-| Rules out of date after a change                                              | CORE-20                          |
-
-- `.agents/rules/design.md`
-- `.agents/rules/storybook.md`
+| Failure                                                                        | Rules                            |
+| ------------------------------------------------------------------------------ | -------------------------------- |
+| Form missing fields the API requires, or the wrong shape (scalar/array)        | FORM-3, FORM-9, FORM-10, FORM-14 |
+| Silent failure on 409 / 422 / 401                                              | QUAL-8, DATA-13, DATA-15, UI-4   |
+| Data not refreshed after a change                                              | DATA-3, DATA-12, DATA-16         |
+| `sx`, inline styles, hardcoded colors, unreadable inputs                       | UI-1, UI-9, UI-10, design.md 7-9 |
+| Copy-pasted pages and loading blocks                                           | FE-4, FE-12, QUAL-7              |
+| Dead files, narration comments, "for now" stubs                                | QUAL-3, QUAL-4, QUAL-5           |
+| Numbers submitted as strings, mixed id types                                   | FORM-11, FE-9                    |
+| Blank screen or endless spinner                                                | UI-16, DATA-9, DATA-17, FE-13    |
+| Static shell build fails because a navigation hook suspends outside `Suspense` | UI-24                            |
+| Green build, broken screen                                                     | QUAL-11, FTEST-7                 |
+| Tests cannot import `'`' (see below for file content), placeholder test in CI  | FTEST-1, FTEST-6                 |
+| Rules out of date after a change                                               | CORE-20                          |
 
 ## Resource contract
 
@@ -51,6 +52,9 @@ type (generated from the API spec after DOC-2; hand-written until then) -> API m
 
 Cross-check with the backend: the form must expose every field the backend FormRequest accepts,
 and the input type must contain only fields the API accepts.
+
+API success responses use the `data` envelope; paginated lists also include `links` and `meta`.
+Keep the API client, tests, and MSW handlers aligned with this contract.
 
 ## Done means
 

@@ -13,7 +13,12 @@ A task is NOT complete until every applicable item passes. Report the result of 
 - No unrelated files modified.
 - **Multilingualism**:
   - Do not hardcode static text. Always check `translates` table first. If missing, create/update entry.
-  - After every task, run `app:build-lang` (backend) and equivalent frontend build command.
+  - After every task, run `php artisan app:build-lang` from `backend/`. It generates backend and frontend language files; there is no separate frontend language-generation command.
+  - `App\Enums\Language` is the canonical locale registry; the frontend locale list and generated messages must stay aligned.
+- **API responses**:
+  - Successful resources use `{ "data": ... }`; paginated collections include `data`, `links`, and `meta`.
+  - No-content operations return 204. JSON errors use `message` and may include `errors`.
+  - API response changes require backend contract tests and matching frontend client/handler updates.
 - If something could not be run, say so explicitly. Never claim a check passed without running it.
 
 ## How rules are organised
@@ -25,6 +30,8 @@ Rules are layered. Load only what the task needs.
 | Always   | this file, `.agents/rules/00-core.md`, `.agents/rules/commands.md`, `.agents/rules/docs.md` | every task                   |
 | Backend  | `backend/AGENTS.md` + `backend/.agents/rules/*.md`                 | any change under `backend/`  |
 | Frontend | `frontend/AGENTS.md` + `frontend/.agents/rules/*.md`               | any change under `frontend/` |
+
+Project maps live in `.agents/project/`; the stack-specific architecture maps are linked from `backend/AGENTS.md` and `frontend/AGENTS.md`.
 
 The nearest `AGENTS.md` to the file you are editing wins on conflicts.
 Shared rules live in the root `.agents/rules/`, stack rules in `<stack>/.agents/rules/`.

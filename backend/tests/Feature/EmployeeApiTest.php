@@ -89,7 +89,10 @@ class EmployeeApiTest extends TestCase
     {
         $this->postJson('/api/v1/employees', $this->employeePayload(), $this->headers())
             ->assertCreated()
-            ->assertJsonStructure(['id', 'first_name', 'last_name', 'email', 'status', 'dealer']);
+            ->assertJsonStructure(['data' => [
+                'id', 'first_name', 'last_name', 'email', 'status', 'dealer', 'phone',
+                'salary', 'dealer_id', 'position', 'hire_date', 'fired_date', 'department', 'address',
+            ]]);
 
         $this->assertDatabaseHas('employees', ['first_name' => 'John', 'last_name' => 'Doe']);
     }
@@ -100,8 +103,8 @@ class EmployeeApiTest extends TestCase
 
         $this->getJson("/api/v1/employees/{$employee->id}", $this->headers())
             ->assertOk()
-            ->assertJsonPath('id', $employee->id)
-            ->assertJsonStructure(['id', 'first_name', 'last_name', 'email', 'dealer', 'status']);
+            ->assertJsonPath('data.id', $employee->id)
+            ->assertJsonStructure(['data' => ['id', 'first_name', 'last_name', 'email', 'dealer', 'status']]);
     }
 
     public function test_can_update_employee(): void
@@ -113,7 +116,7 @@ class EmployeeApiTest extends TestCase
             'first_name' => 'Updated',
         ], $this->headers())
             ->assertOk()
-            ->assertJsonPath('first_name', 'Updated');
+            ->assertJsonPath('data.first_name', 'Updated');
 
         $this->assertDatabaseHas('employees', ['id' => $employee->id, 'first_name' => 'Updated']);
     }
@@ -139,7 +142,8 @@ class EmployeeApiTest extends TestCase
         ]);
 
         $this->deleteJson("/api/v1/employees/{$employee->id}", [], $this->headers())
-            ->assertStatus(409);
+            ->assertStatus(409)
+            ->assertJsonStructure(['message']);
     }
 
     public function test_can_list_employees_with_dealer_id_filter(): void

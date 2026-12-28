@@ -8,13 +8,14 @@ import useSort from '@/src/components/DataGrid/hooks/useSort';
 import { ManufacturersAPI } from '@/src/api/Manufacturers';
 import { useTranslations } from 'next-intl';
 import { Box, Container } from '@mui/material';
-import { EditIconButton, DeleteIconButton } from '@/src/components/ui/Buttons';
+import IconButton from '@/src/components/IconButtons/IconButton';
 import { useConfirm } from '@/src/providers/ConfirmProvider';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
 import { useQuery } from '@tanstack/react-query';
 
 export default function ManufacturersPage() {
   const t = useTranslations('frontend');
+  const buttonT = useTranslations('button');
   const { confirm } = useConfirm();
   const { showSnackbar } = useSnackbar();
 
@@ -78,13 +79,19 @@ export default function ManufacturersPage() {
             filterable: false,
             renderCell: (params) => (
               <Box sx={{ display: 'flex', gap: 1 }}>
-                <EditIconButton onClick={() => router.push(`/manufacturers/${params.row.id}`)} />
-                <DeleteIconButton
+                <IconButton
+                  variant="edit"
+                  label={`${buttonT('edit')} ${params.row.name}`}
+                  onClick={() => router.push(`/manufacturers/${params.row.id}`)}
+                />
+                <IconButton
+                  variant="delete"
+                  label={`${buttonT('delete')} ${params.row.name}`}
                   onClick={async () => {
                     if (
                       await confirm(
-                        t('frontend.confirm.delete_manufacturer.title'),
-                        t('frontend.confirm.delete_manufacturer.message'),
+                        t('confirm.delete_manufacturer.title'),
+                        t('confirm.delete_manufacturer.message'),
                       )
                     ) {
                       try {

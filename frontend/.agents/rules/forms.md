@@ -11,6 +11,8 @@
 - FORM-15 [convention] Destructive actions (delete) use `ConfirmDialog` (UI-4) instead of `window.confirm`. On confirm, the write goes through `useMutation` with `onError` showing the server message (DATA-13).
 - FORM-16 [convention] Successful create/edit mutations show a shared toast via `useSnackbar()` (`showSnackbar(t('toast.created'), 'success')` or `showSnackbar(t('toast.updated'), 'success')`) and failures show `showSnackbar(t('error.server_error'), 'error')` or the server message. Never `alert()`.
 
+- FORM-17 [convention] UI-only fields (for example, password confirmation) are not part of the API input type or request body. Map form values to the API input explicitly and test the submitted payload.
+
 ## Match the API contract
 
 - FORM-9 [convention] Before you build or edit a form, open the backend `FormRequest` and list every key in its POST/PUT `rules()`. Every `required` key is a visible field, or is set from a constant explained in a comment. Put the list next to the form's fields in your report. Once the generated API types exist (DOC-2), take the field list from them first; this manual check stays for rules the spec cannot express. Seen: the Car form lacked `engine_volume`, `status`, `transmission`, `drive_type`, `fuel_type`, `body_type`, `trim_level` and `condition`; the Employee form lacked `status` and `dealer_id`. Neither could submit successfully.

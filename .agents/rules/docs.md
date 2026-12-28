@@ -11,3 +11,5 @@ Purpose: documentation exists so the owner can learn how the system works. Gener
 - DOC-3 [target] A change to a route, FormRequest, Resource or enum re-exports the spec and regenerates the types in the same change. Check: `git diff --exit-code` is clean after both commands.
 - DOC-4 [target] Frontend API types come only from the generated file. Do not hand-write a second copy of an API shape (FE-8, FORM-9).
 - DOC-5 [target] A change to how a shared component looks or behaves updates its stories in the same change (SB-1).
+- DOC-6 [target] JSON API success, pagination, no-content, and error response shapes are documented in one contract and verified by backend contract tests. Frontend API clients, test handlers, and generated types follow the same contract.
+- DOC-7 [target] OpenAPI export and frontend API-type generation are evaluated only after the response contract is stable. New tooling requires owner approval (CORE-3); once installed, API contract changes regenerate and verify both artifacts.

@@ -20,13 +20,13 @@ describe.each([{ method: 'GET', url: API_CONFIG.MANUFACTURERS }])(
     });
 
     it('get calls request with GET to url/:id', async () => {
-      mockedRequest.mockResolvedValue({ id: 1 });
+      mockedRequest.mockResolvedValue({ data: { id: 1 } });
       await ManufacturersAPI.get(1);
       expect(mockedRequest).toHaveBeenCalledWith(`${url}/1`);
     });
 
     it('create calls request with POST and JSON body', async () => {
-      mockedRequest.mockResolvedValue({ id: 1 });
+      mockedRequest.mockResolvedValue({ data: { id: 1 } });
       await ManufacturersAPI.create(manufacturerInputFixture);
       expect(mockedRequest).toHaveBeenCalledWith(url, {
         method: 'POST',
@@ -35,7 +35,7 @@ describe.each([{ method: 'GET', url: API_CONFIG.MANUFACTURERS }])(
     });
 
     it('update calls request with PUT to url/:id and JSON body', async () => {
-      mockedRequest.mockResolvedValue({ id: 1 });
+      mockedRequest.mockResolvedValue({ data: { id: 1 } });
       await ManufacturersAPI.update(1, manufacturerInputFixture);
       expect(mockedRequest).toHaveBeenCalledWith(`${url}/1`, {
         method: 'PUT',

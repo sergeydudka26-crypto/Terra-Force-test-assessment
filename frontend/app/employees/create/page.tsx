@@ -7,13 +7,14 @@ import { useTranslations } from 'next-intl';
 import { EmployeesAPI } from '@/src/api/Employees';
 import { EmployeeInput } from '@/src/types/Employee';
 import { FormTextField } from '@/src/components/Form/FormTextField';
-import { Button, Container } from '@mui/material';
+import { Container } from '@mui/material';
 import { useSnackbar } from '@/src/providers/SnackbarProvider';
-import PageHeader from '@/src/components/PageHeader';
-import UpdateButton from '@/src/components/Buttons/UpdateButton';
+import PageHeader from '@/src/components/Layout/PageHeader';
+import Button from '@/src/components/Buttons/Button';
 import { DealersAPI } from '@/src/api/Dealers';
 import { FormSelectField } from '@/src/components/Form/FormSelectField';
 import { employeeStatusList } from '@/src/types/enums';
+import Loading from '@/src/components/Loading/Loading';
 
 export default function EmployeeCreatePage() {
   const router = useRouter();
@@ -36,9 +37,11 @@ export default function EmployeeCreatePage() {
       router.push('/employees');
     },
     onError: () => {
-      showSnackbar(t('error.save_failed'), 'error');
+      showSnackbar(t('error.server_error'), 'error');
     },
   });
+
+  if (isDealersLoading) return <Loading />;
 
   return (
     <Container maxWidth="sm" className="mt-4">
@@ -115,7 +118,7 @@ export default function EmployeeCreatePage() {
           required
         />
 
-        <UpdateButton />
+        <Button variant="create" />
       </form>
     </Container>
   );

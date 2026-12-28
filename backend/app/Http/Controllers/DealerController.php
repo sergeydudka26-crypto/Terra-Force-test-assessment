@@ -59,21 +59,23 @@ class DealerController extends Controller
             return $dealer;
         });
 
-        return response()->json($dealer->load('manufacturers'), 201);
+        return (new DealerResource($dealer->load('manufacturers')->loadCount(['cars', 'employees'])))
+            ->response()
+            ->setStatusCode(201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Dealer $dealer): JsonResponse
+    public function show(Dealer $dealer): DealerResource
     {
-        return response()->json($dealer->load('manufacturers')->loadCount(['cars', 'employees']));
+        return new DealerResource($dealer->load('manufacturers')->loadCount(['cars', 'employees']));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(DealerRequest $request, Dealer $dealer): JsonResponse
+    public function update(DealerRequest $request, Dealer $dealer): DealerResource
     {
         $data = $request->validated();
 
@@ -85,7 +87,7 @@ class DealerController extends Controller
             $dealer->manufacturers()->sync($manufacturersIds);
         });
 
-        return response()->json($dealer->load('manufacturers'));
+        return new DealerResource($dealer->load('manufacturers')->loadCount(['cars', 'employees']));
     }
 
     /**

@@ -1,17 +1,11 @@
-import { screen, fireEvent, waitFor } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import LoginPage from './page';
 import * as AuthProvider from '@/src/providers/AuthProvider';
-import { http, HttpResponse } from 'msw';
-import { server } from '@/src/test/server';
 import { renderWithProviders } from '@/src/test/renderWithProviders';
-
-vi.mock('next/navigation', () => ({
-  useRouter: () => ({ push: vi.fn(), replace: vi.fn() }),
-  usePathname: () => '/',
-  useSearchParams: () => new URLSearchParams(),
-  useParams: () => ({}),
-}));
+import { ApiError } from '@/src/api/client';
+import { router } from '@/src/test/navigationMock';
 
 vi.mock('@/src/providers/AuthProvider', async () => {
   const actual = await vi.importActual<typeof AuthProvider>('@/src/providers/AuthProvider');
@@ -22,57 +16,89 @@ vi.mock('@/src/providers/AuthProvider', async () => {
 });
 
 describe('LoginPage', () => {
-  const mockLogin = vi.fn();
+  const mockLogin = vi.fn(async (_email: string, _password: string) => {});
 
   beforeEach(() => {
+    mockLogin.mockClear();
+    router.replace.mockClear();
     vi.mocked(AuthProvider.useAuth).mockReturnValue({
       token: null,
       user: null,
       login: mockLogin,
       logout: vi.fn(),
       isAuthenticated: false,
+      status: 'anonymous',
+      isLoading: false,
     });
   });
 
   it('renders login form and handles login', async () => {
-    server.use(
-      http.post('*/auth/login', () => {
-        return HttpResponse.json({ access_token: 'fake-token' });
-      }),
-    );
+    const user = userEvent.setup();
 
     renderWithProviders(<LoginPage />);
 
-    expect(screen.getByRole('heading', { name: /sign in/i })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Sign in' })).toBeInTheDocument();
+    const loginPanel = screen.getByRole('region', { name: 'Sign in' });
+    expect(loginPanel).toHaveAttribute('data-theme-mode', 'system');
+    expect(screen.getByRole('button', { name: 'Light theme' })).toBeInTheDocument();
 
-    fireEvent.change(screen.getByLabelText(/email address/i), {
-      target: { value: 'test@example.com' },
-    });
-    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'password' } });
-    fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
+    await user.click(screen.getByRole('button', { name: 'Dark theme' }));
+    expect(loginPanel).toHaveAttribute('data-theme-mode', 'dark');
+    await user.click(screen.getByRole('button', { name: 'Light theme' }));
+    expect(loginPanel).toHaveAttribute('data-theme-mode', 'light');
+
+    await user.type(screen.getByRole('textbox', { name: 'Email Address' }), 'test@example.com');
+    await user.type(screen.getByLabelText(/Password/), 'password');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
 
     await waitFor(() => {
-      expect(mockLogin).toHaveBeenCalledWith('fake-token');
+      expect(mockLogin).toHaveBeenCalledWith('test@example.com', 'password');
     });
   });
 
   it('shows error message on failed login', async () => {
-    server.use(
-      http.post('*/auth/login', () => {
-        return HttpResponse.json({ message: 'Login failed' }, { status: 401 });
-      }),
-    );
+    const user = userEvent.setup();
+    mockLogin.mockRejectedValueOnce(new ApiError(401, 'Login failed'));
 
     renderWithProviders(<LoginPage />);
 
-    fireEvent.change(screen.getByLabelText(/email address/i), {
-      target: { value: 'test@example.com' },
+    await user.type(screen.getByRole('textbox', { name: 'Email Address' }), 'test@example.com');
+    await user.type(screen.getByLabelText(/Password/), 'password');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent('Login failed');
+  });
+
+  it('shows the translated fallback when login fails without an API error', async () => {
+    const user = userEvent.setup();
+    mockLogin.mockRejectedValueOnce(new Error('Network unavailable'));
+
+    renderWithProviders(<LoginPage />);
+
+    await user.type(screen.getByRole('textbox', { name: 'Email Address' }), 'test@example.com');
+    await user.type(screen.getByLabelText(/Password/), 'password');
+    await user.click(screen.getByRole('button', { name: 'Sign in' }));
+
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'We could not sign you in. Please try again.',
+    );
+  });
+
+  it('redirects authenticated users from login to the home page', async () => {
+    vi.mocked(AuthProvider.useAuth).mockReturnValue({
+      token: 'fake-token',
+      user: { id: 1, name: 'Test User', email: 'test@example.com' },
+      login: mockLogin,
+      logout: vi.fn(),
+      isAuthenticated: true,
+      status: 'authenticated',
+      isLoading: false,
     });
-    fireEvent.change(screen.getByLabelText(/password/i), { target: { value: 'password' } });
-    fireEvent.click(screen.getByRole('button', { name: /sign in/i }));
+
+    renderWithProviders(<LoginPage />);
 
     await waitFor(() => {
-      expect(screen.getByText(/login failed/i)).toBeInTheDocument();
+      expect(router.replace).toHaveBeenCalledWith('/');
     });
   });
 });

@@ -52,8 +52,10 @@
 
 ## Shared UI Components
 
-- **Dialog (`src/components/ui/Dialog.tsx`)**: thin wrapper around MUI `Dialog` that forwards `children` and `props`. Use this for all dialogs instead of importing MUI `Dialog` directly.
-- **ConfirmDialog (`src/components/ui/ConfirmDialog.tsx`)**: shared confirm dialog with `title`, `message`, `onClose`, `onConfirm` props. Button labels come from next-intl `common` namespace (`common.yes`, `common.no`). Use for all destructive actions instead of `window.confirm`.
+- **Button (`src/components/Buttons/Button.tsx`)**: one shared text button with `create` and `update` variants. Tests and stories are colocated in `Buttons/`.
+- **IconButton (`src/components/IconButtons/IconButton.tsx`)**: one shared icon-only button with edit, delete, back, and theme variants. Tests and stories are colocated in `IconButtons/`.
+- **Dialog (`src/components/Dialog/Dialog.tsx`)**: thin wrapper around MUI `Dialog` that forwards `children` and `props`. Use this for all dialogs instead of importing MUI `Dialog` directly.
+- **ConfirmDialog (`src/components/ConfirmDialog/ConfirmDialog.tsx`)**: shared confirm dialog with `title`, `message`, `onClose`, `onConfirm` props. Button labels come from next-intl `common` namespace (`common.yes`, `common.no`). Use for all destructive actions instead of `window.confirm`.
 - **Snackbar / Toast (`src/providers/SnackbarProvider.tsx`)**: shared toast stack rendered as a fixed bottom-right container (`z-[1400]`, `aria-live="polite"`). Max 5 simultaneous toasts. Auto-close: error 10s, success/info 6s. Each toast is a MUI `Alert` with `role="alert"` and a close button. Exposed via `useSnackbar()`: `showSnackbar(message, severity)` where severity is `error`|`info`|`success`, plus `showError(err, fallback?)`.
 
 ## 6. Strict Anti-Patterns (DO NOT USE)

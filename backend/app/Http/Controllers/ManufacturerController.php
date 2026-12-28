@@ -59,21 +59,23 @@ class ManufacturerController extends Controller
             return $manufacturer;
         });
 
-        return response()->json($manufacturer->load('dealers'), 201);
+        return (new ManufacturerResource($manufacturer->load('dealers')->loadCount(['cars', 'dealers'])))
+            ->response()
+            ->setStatusCode(201);
     }
 
     /**
      * Display the specified resource.
      */
-    public function show(Manufacturer $manufacturer): JsonResponse
+    public function show(Manufacturer $manufacturer): ManufacturerResource
     {
-        return response()->json($manufacturer->load('dealers')->loadCount(['cars', 'dealers']));
+        return new ManufacturerResource($manufacturer->load('dealers')->loadCount(['cars', 'dealers']));
     }
 
     /**
      * Update the specified resource in storage.
      */
-    public function update(ManufacturerRequest $request, Manufacturer $manufacturer): JsonResponse
+    public function update(ManufacturerRequest $request, Manufacturer $manufacturer): ManufacturerResource
     {
         $data = $request->validated();
 
@@ -85,7 +87,7 @@ class ManufacturerController extends Controller
             $manufacturer->dealers()->sync($dealerIds);
         });
 
-        return response()->json($manufacturer->load('dealers'));
+        return new ManufacturerResource($manufacturer->load('dealers')->loadCount(['cars', 'dealers']));
     }
 
     /**
