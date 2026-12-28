@@ -1,309 +1,309 @@
 {
-    "enum": {
-        "body_type": {
-            "sedan": "Седан",
-            "hatchback": "Хетчбек",
-            "liftback": "Ліфтбек",
-            "wagon": "Універсал",
-            "coupe": "Купе",
-            "convertible": "Кабріолет",
-            "suv": "Позашляховик",
-            "crossover": "Кросовер",
-            "minivan": "Мінівен",
-            "pickup": "Пікап",
-            "van": "Фургон"
-        },
-        "car_condition": {
-            "new": "Новий",
-            "used": "Вживаний",
-            "refurbished": "Відновлений"
-        },
-        "car_status": {
-            "in_transit": "В дорозі",
-            "in_stock": "В наявності",
-            "reserved": "Зарезервовано",
-            "sold": "Продано",
-            "withdrawn": "Знято з продажу"
-        },
-        "car_trim": {
-            "base": "Базова",
-            "comfort": "Комфорт",
-            "business": "Бізнес",
-            "premium": "Преміум",
-            "sport": "Спорт"
-        },
-        "drive_type": {
-            "fwd": "Передній привід",
-            "rwd": "Задній привід",
-            "awd": "Повний привід (AWD)",
-            "4wd": "Повний привід (4WD)"
-        },
-        "employee_status": {
-            "active": "Активний",
-            "inactive": "Неактивний"
-        },
-        "fuel_type": {
-            "petrol": "Бензин",
-            "diesel": "Дизель",
-            "hybrid": "Гібрид",
-            "plug_in_hybrid": "Плагін-гібрид",
-            "electric": "Електро",
-            "lpg": "Газ (LPG)"
-        },
-        "transmission": {
-            "manual": "Механічна",
-            "automatic": "Автоматична",
-            "cvt": "Варіатор (CVT)",
-            "dual_clutch": "Робот з подвійним зчепленням",
-            "amt": "Роботизована (AMT)"
-        }
+  "enum": {
+    "body_type": {
+      "sedan": "Седан",
+      "hatchback": "Хетчбек",
+      "liftback": "Ліфтбек",
+      "wagon": "Універсал",
+      "coupe": "Купе",
+      "convertible": "Кабріолет",
+      "suv": "Позашляховик",
+      "crossover": "Кросовер",
+      "minivan": "Мінівен",
+      "pickup": "Пікап",
+      "van": "Фургон"
     },
-    "common": {
-        "yes": "Так",
-        "no": "Ні",
-        "all": "Усі"
+    "car_condition": {
+      "new": "Новий",
+      "used": "Вживаний",
+      "refurbished": "Відновлений"
     },
-    "frontend": {
-        "toast": {
-            "created": "Створено успішно.",
-            "updated": "Оновлено успішно.",
-            "deleted": "Видалено успішно."
-        },
-        "navbar": {
-            "home": "Головна",
-            "cars": "Авто",
-            "dealers": "Дилери",
-            "manufacturers": "Виробники",
-            "employees": "Працівники",
-            "sales": "Продажі",
-            "users": "Користувачі",
-            "translates": "Переклади",
-            "logout": "Вийти",
-            "user": "Користувач",
-            "language": "Мова"
-        },
-        "cars": {
-            "error": {
-                "delete": "Не можна видалити авто! Можливо, у нього є зв'язки."
-            },
-            "page": {
-                "list": "Авто",
-                "create": "Створити авто",
-                "edit": "Редагувати авто: {id}"
-            },
-            "fields": {
-                "model": "Модель",
-                "color": "Колір",
-                "VIN": "VIN",
-                "body_type": "Тип кузова",
-                "condition": "Стан",
-                "drive_type": "Привід",
-                "engine_volume": "Об'єм двигуна",
-                "fuel_type": "Тип палива",
-                "transmission": "Коробка передач",
-                "trim_level": "Комплектація",
-                "manufacturer": "Виробник",
-                "dealer": "Дилер",
-                "year": "Рік",
-                "price": "Ціна (USD)",
-                "status": "Статус",
-                "actions": "Дії"
-            }
-        },
-        "confirm": {
-            "delete_car": {
-                "title": "Видалити авто?",
-                "message": "Ви впевнені, що хочете видалити це авто?"
-            },
-            "delete_dealer": {
-                "title": "Видалити дилера?",
-                "message": "Ви впевнені, що хочете видалити цього дилера?"
-            },
-            "delete_manufacturer": {
-                "title": "Видалити виробника?",
-                "message": "Ви впевнені, що хочете видалити цього виробника?"
-            },
-            "delete_employee": {
-                "title": "Видалити працівника?",
-                "message": "Ви впевнені, що хочете видалити цього працівника?"
-            },
-            "delete_sale": {
-                "title": "Видалити продаж?",
-                "message": "Ви впевнені, що хочете видалити цей продаж?"
-            },
-            "delete_user": {
-                "title": "Видалити",
-                "message": "Ви впевнені, що хочете видалити цього користувача?"
-            }
-        },
-        "dealers": {
-            "error": {
-                "delete": "Не можна видалити дилера! Можливо, у нього є зв'язки."
-            },
-            "page": {
-                "list": "Дилери",
-                "create": "Створити дилера",
-                "edit": "Редагувати дилера: {id}"
-            },
-            "fields": {
-                "name": "Назва",
-                "country": "Країна",
-                "city": "Місто",
-                "cars": "Авто",
-                "employees": "Працівники",
-                "actions": "Дії",
-                "manufacturers": "Виробники"
-            }
-        },
-        "manufacturers": {
-            "error": {
-                "delete": "Не можна видалити виробника! Можливо, у нього є зв'язки."
-            },
-            "page": {
-                "list": "Виробники",
-                "create": "Створити виробника",
-                "edit": "Редагувати виробника: {id}"
-            },
-            "fields": {
-                "name": "Назва",
-                "country": "Країна",
-                "cars": "Авто",
-                "dealers": "Дилери",
-                "actions": "Дії"
-            }
-        },
-        "employees": {
-            "page": {
-                "list": "Працівники",
-                "create": "Створити працівника",
-                "edit": "Редагувати працівника: {id}"
-            },
-            "fields": {
-                "first_name": "Ім'я",
-                "last_name": "Прізвище",
-                "email": "Email",
-                "dealer": "Дилер",
-                "status": "Статус",
-                "actions": "Дії",
-                "phone": "Телефон",
-                "position": "Посада",
-                "department": "Відділ",
-                "salary": "Зарплата",
-                "hire_date": "Дата найму",
-                "fire_date": "Дата звільнення"
-            }
-        },
-        "sales": {
-            "page": {
-                "list": "Продажі",
-                "create": "Створити продаж",
-                "edit": "Редагувати продаж"
-            },
-            "fields": {
-                "car": "Авто",
-                "dealer": "Дилер",
-                "employee": "Працівник",
-                "list_price": "Ціна за прайсом",
-                "sold_price": "Ціна продажу",
-                "sold_date": "Дата продажу"
-            }
-        },
-        "users": {
-            "title": "Користувачі",
-            "list": "Користувачі",
-            "create": "Створити користувача",
-            "edit": "Редагувати користувача",
-            "page": {
-                "list": "Користувачі",
-                "create": "Створити користувача",
-                "update": "Оновити користувача: {id}"
-            },
-            "fields": {
-                "name": "Ім'я",
-                "email": "Email",
-                "employee": "Працівник",
-                "created_at": "Створено",
-                "updated_at": "Оновлено",
-                "actions": "Дії",
-                "password": "Пароль",
-                "confirm_password": "Підтвердити пароль"
-            },
-            "form": {
-                "name": "Ім'я",
-                "email": "Email",
-                "password": "Пароль",
-                "new_password": "Новий пароль",
-                "confirm_password": "Підтвердити пароль",
-                "employee": "Працівник",
-                "no_employee": "Без працівника",
-                "generate_password": "Згенерувати пароль",
-                "password_strength": "Надійність пароля",
-                "password_mismatch": "Паролі не збігаються."
-            }
-        },
-        "datagrid": {
-            "header": {
-                "id": "ID",
-                "name": "Ім'я",
-                "email": "Email",
-                "employee_id": "ID працівника",
-                "color": "Колір",
-                "vin": "VIN",
-                "created_at": "Створено",
-                "updated_at": "Оновлено",
-                "actions": "Дії"
-            }
-        },
-        "error": {
-            "not_found": "Не знайдено.",
-            "server_error": "Сталася помилка.",
-            "login_failed": "Не вдалося увійти. Спробуйте ще раз."
-        },
-        "translates": {
-            "page": {
-                "list": "Переклади"
-            }
-        },
-        "auth": {
-            "login": {
-                "title": "Вхід",
-                "email": "Електронна пошта",
-                "password": "Пароль",
-                "submit": "Увійти"
-            }
-        }
+    "car_status": {
+      "in_transit": "В дорозі",
+      "in_stock": "В наявності",
+      "reserved": "Зарезервовано",
+      "sold": "Продано",
+      "withdrawn": "Знято з продажу"
     },
-    "validation": {
-        "required": "Поле :attribute обов'язкове.",
-        "string": "Поле :attribute має бути рядком.",
-        "email": "Поле :attribute має бути дійсною адресою електронної пошти.",
-        "integer": "Поле :attribute має бути цілим числом.",
-        "numeric": "Поле :attribute має бути числом.",
-        "decimal": "Поле :attribute має мати :places знаків після коми.",
-        "min": {
-            "string": "Поле :attribute має містити принаймні :min символів.",
-            "numeric": "Поле :attribute має бути не менше :min."
-        },
-        "max": {
-            "string": "Поле :attribute не має перевищувати :max символів.",
-            "numeric": "Поле :attribute не має перевищувати :max."
-        },
-        "date": "Поле :attribute не є дійсною датою.",
-        "after": "Поле :attribute має бути датою після :date.",
-        "array": "Поле :attribute має бути масивом.",
-        "distinct": "Поле :attribute містить дубльоване значення.",
-        "exists": "Обране значення :attribute недійсне.",
-        "unique": "Значення :attribute вже зайняте.",
-        "in": "Обране значення :attribute недійсне."
+    "car_trim": {
+      "base": "Базова",
+      "comfort": "Комфорт",
+      "business": "Бізнес",
+      "premium": "Преміум",
+      "sport": "Спорт"
     },
-    "button": {
-        "create": "Створити",
-        "update": "Оновити",
-        "edit": "Редагувати",
-        "delete": "Видалити",
-        "back": "Назад",
-        "theme_light": "Світла тема",
-        "theme_dark": "Темна тема",
-        "theme_system": "Системна тема"
+    "drive_type": {
+      "fwd": "Передній привід",
+      "rwd": "Задній привід",
+      "awd": "Повний привід (AWD)",
+      "4wd": "Повний привід (4WD)"
+    },
+    "employee_status": {
+      "active": "Активний",
+      "inactive": "Неактивний"
+    },
+    "fuel_type": {
+      "petrol": "Бензин",
+      "diesel": "Дизель",
+      "hybrid": "Гібрид",
+      "plug_in_hybrid": "Плагін-гібрид",
+      "electric": "Електро",
+      "lpg": "Газ (LPG)"
+    },
+    "transmission": {
+      "manual": "Механічна",
+      "automatic": "Автоматична",
+      "cvt": "Варіатор (CVT)",
+      "dual_clutch": "Робот з подвійним зчепленням",
+      "amt": "Роботизована (AMT)"
     }
+  },
+  "common": {
+    "yes": "Так",
+    "no": "Ні",
+    "all": "Усі"
+  },
+  "frontend": {
+    "toast": {
+      "created": "Створено успішно.",
+      "updated": "Оновлено успішно.",
+      "deleted": "Видалено успішно."
+    },
+    "navbar": {
+      "home": "Головна",
+      "cars": "Авто",
+      "dealers": "Дилери",
+      "manufacturers": "Виробники",
+      "employees": "Працівники",
+      "sales": "Продажі",
+      "users": "Користувачі",
+      "translates": "Переклади",
+      "logout": "Вийти",
+      "user": "Користувач",
+      "language": "Мова"
+    },
+    "cars": {
+      "error": {
+        "delete": "Не можна видалити авто! Можливо, у нього є зв'язки."
+      },
+      "page": {
+        "list": "Авто",
+        "create": "Створити авто",
+        "edit": "Редагувати авто: {id}"
+      },
+      "fields": {
+        "model": "Модель",
+        "color": "Колір",
+        "VIN": "VIN",
+        "body_type": "Тип кузова",
+        "condition": "Стан",
+        "drive_type": "Привід",
+        "engine_volume": "Об'єм двигуна",
+        "fuel_type": "Тип палива",
+        "transmission": "Коробка передач",
+        "trim_level": "Комплектація",
+        "manufacturer": "Виробник",
+        "dealer": "Дилер",
+        "year": "Рік",
+        "price": "Ціна (USD)",
+        "status": "Статус",
+        "actions": "Дії"
+      }
+    },
+    "confirm": {
+      "delete_car": {
+        "title": "Видалити авто?",
+        "message": "Ви впевнені, що хочете видалити це авто?"
+      },
+      "delete_dealer": {
+        "title": "Видалити дилера?",
+        "message": "Ви впевнені, що хочете видалити цього дилера?"
+      },
+      "delete_manufacturer": {
+        "title": "Видалити виробника?",
+        "message": "Ви впевнені, що хочете видалити цього виробника?"
+      },
+      "delete_employee": {
+        "title": "Видалити працівника?",
+        "message": "Ви впевнені, що хочете видалити цього працівника?"
+      },
+      "delete_sale": {
+        "title": "Видалити продаж?",
+        "message": "Ви впевнені, що хочете видалити цей продаж?"
+      },
+      "delete_user": {
+        "title": "Видалити",
+        "message": "Ви впевнені, що хочете видалити цього користувача?"
+      }
+    },
+    "dealers": {
+      "error": {
+        "delete": "Не можна видалити дилера! Можливо, у нього є зв'язки."
+      },
+      "page": {
+        "list": "Дилери",
+        "create": "Створити дилера",
+        "edit": "Редагувати дилера: {id}"
+      },
+      "fields": {
+        "name": "Назва",
+        "country": "Країна",
+        "city": "Місто",
+        "cars": "Авто",
+        "employees": "Працівники",
+        "actions": "Дії",
+        "manufacturers": "Виробники"
+      }
+    },
+    "manufacturers": {
+      "error": {
+        "delete": "Не можна видалити виробника! Можливо, у нього є зв'язки."
+      },
+      "page": {
+        "list": "Виробники",
+        "create": "Створити виробника",
+        "edit": "Редагувати виробника: {id}"
+      },
+      "fields": {
+        "name": "Назва",
+        "country": "Країна",
+        "cars": "Авто",
+        "dealers": "Дилери",
+        "actions": "Дії"
+      }
+    },
+    "employees": {
+      "page": {
+        "list": "Працівники",
+        "create": "Створити працівника",
+        "edit": "Редагувати працівника: {id}"
+      },
+      "fields": {
+        "first_name": "Ім'я",
+        "last_name": "Прізвище",
+        "email": "Email",
+        "dealer": "Дилер",
+        "status": "Статус",
+        "actions": "Дії",
+        "phone": "Телефон",
+        "position": "Посада",
+        "department": "Відділ",
+        "salary": "Зарплата",
+        "hire_date": "Дата найму",
+        "fire_date": "Дата звільнення"
+      }
+    },
+    "sales": {
+      "page": {
+        "list": "Продажі",
+        "create": "Створити продаж",
+        "edit": "Редагувати продаж"
+      },
+      "fields": {
+        "car": "Авто",
+        "dealer": "Дилер",
+        "employee": "Працівник",
+        "list_price": "Ціна за прайсом",
+        "sold_price": "Ціна продажу",
+        "sold_date": "Дата продажу"
+      }
+    },
+    "users": {
+      "title": "Користувачі",
+      "list": "Користувачі",
+      "create": "Створити користувача",
+      "edit": "Редагувати користувача",
+      "page": {
+        "list": "Користувачі",
+        "create": "Створити користувача",
+        "update": "Оновити користувача: {id}"
+      },
+      "fields": {
+        "name": "Ім'я",
+        "email": "Email",
+        "employee": "Працівник",
+        "created_at": "Створено",
+        "updated_at": "Оновлено",
+        "actions": "Дії",
+        "password": "Пароль",
+        "confirm_password": "Підтвердити пароль"
+      },
+      "form": {
+        "name": "Ім'я",
+        "email": "Email",
+        "password": "Пароль",
+        "new_password": "Новий пароль",
+        "confirm_password": "Підтвердити пароль",
+        "employee": "Працівник",
+        "no_employee": "Без працівника",
+        "generate_password": "Згенерувати пароль",
+        "password_strength": "Надійність пароля",
+        "password_mismatch": "Паролі не збігаються."
+      }
+    },
+    "datagrid": {
+      "header": {
+        "id": "ID",
+        "name": "Ім'я",
+        "email": "Email",
+        "employee_id": "ID працівника",
+        "color": "Колір",
+        "vin": "VIN",
+        "created_at": "Створено",
+        "updated_at": "Оновлено",
+        "actions": "Дії"
+      }
+    },
+    "error": {
+      "not_found": "Не знайдено.",
+      "server_error": "Сталася помилка.",
+      "login_failed": "Не вдалося увійти. Спробуйте ще раз."
+    },
+    "translates": {
+      "page": {
+        "list": "Переклади"
+      }
+    },
+    "auth": {
+      "login": {
+        "title": "Вхід",
+        "email": "Електронна пошта",
+        "password": "Пароль",
+        "submit": "Увійти"
+      }
+    }
+  },
+  "validation": {
+    "required": "Поле :attribute обов'язкове.",
+    "string": "Поле :attribute має бути рядком.",
+    "email": "Поле :attribute має бути дійсною адресою електронної пошти.",
+    "integer": "Поле :attribute має бути цілим числом.",
+    "numeric": "Поле :attribute має бути числом.",
+    "decimal": "Поле :attribute має мати :places знаків після коми.",
+    "min": {
+      "string": "Поле :attribute має містити принаймні :min символів.",
+      "numeric": "Поле :attribute має бути не менше :min."
+    },
+    "max": {
+      "string": "Поле :attribute не має перевищувати :max символів.",
+      "numeric": "Поле :attribute не має перевищувати :max."
+    },
+    "date": "Поле :attribute не є дійсною датою.",
+    "after": "Поле :attribute має бути датою після :date.",
+    "array": "Поле :attribute має бути масивом.",
+    "distinct": "Поле :attribute містить дубльоване значення.",
+    "exists": "Обране значення :attribute недійсне.",
+    "unique": "Значення :attribute вже зайняте.",
+    "in": "Обране значення :attribute недійсне."
+  },
+  "button": {
+    "create": "Створити",
+    "update": "Оновити",
+    "edit": "Редагувати",
+    "delete": "Видалити",
+    "back": "Назад",
+    "theme_light": "Світла тема",
+    "theme_dark": "Темна тема",
+    "theme_system": "Системна тема"
+  }
 }

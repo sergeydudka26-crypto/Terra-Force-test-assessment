@@ -1,309 +1,309 @@
 {
-    "enum": {
-        "body_type": {
-            "sedan": "Sedan",
-            "hatchback": "Hatchback",
-            "liftback": "Liftback",
-            "wagon": "Wagon",
-            "coupe": "Coupe",
-            "convertible": "Convertible",
-            "suv": "SUV",
-            "crossover": "Crossover",
-            "minivan": "Minivan",
-            "pickup": "Pickup",
-            "van": "Van"
-        },
-        "car_condition": {
-            "new": "New",
-            "used": "Used",
-            "refurbished": "Refurbished"
-        },
-        "car_status": {
-            "in_transit": "In Transit",
-            "in_stock": "In Stock",
-            "reserved": "Reserved",
-            "sold": "Sold",
-            "withdrawn": "Withdrawn"
-        },
-        "car_trim": {
-            "base": "Base",
-            "comfort": "Comfort",
-            "business": "Business",
-            "premium": "Premium",
-            "sport": "Sport"
-        },
-        "drive_type": {
-            "fwd": "FWD",
-            "rwd": "RWD",
-            "awd": "AWD",
-            "4wd": "4WD"
-        },
-        "employee_status": {
-            "active": "Active",
-            "inactive": "Inactive"
-        },
-        "fuel_type": {
-            "petrol": "Petrol",
-            "diesel": "Diesel",
-            "hybrid": "Hybrid",
-            "plug_in_hybrid": "Plug-in Hybrid",
-            "electric": "Electric",
-            "lpg": "LPG"
-        },
-        "transmission": {
-            "manual": "Manual",
-            "automatic": "Automatic",
-            "cvt": "CVT",
-            "dual_clutch": "Dual Clutch",
-            "amt": "AMT"
-        }
+  "enum": {
+    "body_type": {
+      "sedan": "Sedan",
+      "hatchback": "Hatchback",
+      "liftback": "Liftback",
+      "wagon": "Wagon",
+      "coupe": "Coupe",
+      "convertible": "Convertible",
+      "suv": "SUV",
+      "crossover": "Crossover",
+      "minivan": "Minivan",
+      "pickup": "Pickup",
+      "van": "Van"
     },
-    "common": {
-        "yes": "Yes",
-        "no": "No",
-        "all": "All"
+    "car_condition": {
+      "new": "New",
+      "used": "Used",
+      "refurbished": "Refurbished"
     },
-    "frontend": {
-        "toast": {
-            "created": "Created successfully.",
-            "updated": "Updated successfully.",
-            "deleted": "Deleted successfully."
-        },
-        "navbar": {
-            "home": "Home",
-            "cars": "Cars",
-            "dealers": "Dealers",
-            "manufacturers": "Manufacturers",
-            "employees": "Employees",
-            "sales": "Sales",
-            "users": "Users",
-            "translates": "Translations",
-            "logout": "Logout",
-            "user": "User",
-            "language": "Language"
-        },
-        "cars": {
-            "error": {
-                "delete": "Can't delete car! Maybe it has relations."
-            },
-            "page": {
-                "list": "Cars",
-                "create": "Create Car",
-                "edit": "Edit Car: {id}"
-            },
-            "fields": {
-                "model": "Model",
-                "color": "Color",
-                "VIN": "VIN",
-                "body_type": "Body Type",
-                "condition": "Condition",
-                "drive_type": "Drive Type",
-                "engine_volume": "Engine Volume",
-                "fuel_type": "Fuel Type",
-                "transmission": "Transmission",
-                "trim_level": "Trim Level",
-                "manufacturer": "Manufacturer",
-                "dealer": "Dealer",
-                "year": "Year",
-                "price": "Price (USD)",
-                "status": "Status",
-                "actions": "Actions"
-            }
-        },
-        "confirm": {
-            "delete_car": {
-                "title": "Delete car?",
-                "message": "Are you sure you want to delete this car?"
-            },
-            "delete_dealer": {
-                "title": "Delete dealer?",
-                "message": "Are you sure you want to delete this dealer?"
-            },
-            "delete_manufacturer": {
-                "title": "Delete manufacturer?",
-                "message": "Are you sure you want to delete this manufacturer?"
-            },
-            "delete_employee": {
-                "title": "Delete employee?",
-                "message": "Are you sure you want to delete this employee?"
-            },
-            "delete_sale": {
-                "title": "Delete sale?",
-                "message": "Are you sure you want to delete this sale?"
-            },
-            "delete_user": {
-                "title": "Delete",
-                "message": "Are you sure you want to delete this user?"
-            }
-        },
-        "dealers": {
-            "error": {
-                "delete": "Can't delete dealer! Maybe it has relations."
-            },
-            "page": {
-                "list": "Dealers",
-                "create": "Create Dealer",
-                "edit": "Edit Dealer: {id}"
-            },
-            "fields": {
-                "name": "Name",
-                "country": "Country",
-                "city": "City",
-                "cars": "Cars",
-                "employees": "Employees",
-                "actions": "Actions",
-                "manufacturers": "Manufacturers"
-            }
-        },
-        "manufacturers": {
-            "error": {
-                "delete": "Can't delete manufacturer! Maybe it has relations."
-            },
-            "page": {
-                "list": "Manufacturers",
-                "create": "Create Manufacturer",
-                "edit": "Edit Manufacturer: {id}"
-            },
-            "fields": {
-                "name": "Name",
-                "country": "Country",
-                "cars": "Cars",
-                "dealers": "Dealers",
-                "actions": "Actions"
-            }
-        },
-        "employees": {
-            "page": {
-                "list": "Employees",
-                "create": "Create Employee",
-                "edit": "Edit Employee: {id}"
-            },
-            "fields": {
-                "first_name": "First Name",
-                "last_name": "Last Name",
-                "email": "Email",
-                "dealer": "Dealer",
-                "status": "Status",
-                "actions": "Actions",
-                "phone": "Phone",
-                "position": "Position",
-                "department": "Department",
-                "salary": "Salary",
-                "hire_date": "Hire Date",
-                "fire_date": "Fire Date"
-            }
-        },
-        "sales": {
-            "page": {
-                "list": "Sales",
-                "create": "Create Sale",
-                "edit": "Edit Sale"
-            },
-            "fields": {
-                "car": "Car",
-                "dealer": "Dealer",
-                "employee": "Employee",
-                "list_price": "List Price",
-                "sold_price": "Sold Price",
-                "sold_date": "Sold Date"
-            }
-        },
-        "users": {
-            "title": "Users",
-            "list": "Users",
-            "create": "Create User",
-            "edit": "Edit User",
-            "page": {
-                "list": "Users",
-                "create": "Create User",
-                "update": "Update User: {id}"
-            },
-            "fields": {
-                "name": "Name",
-                "email": "Email",
-                "employee": "Employee",
-                "created_at": "Created At",
-                "updated_at": "Updated At",
-                "actions": "Actions",
-                "password": "Password",
-                "confirm_password": "Confirm Password"
-            },
-            "form": {
-                "name": "Name",
-                "email": "Email",
-                "password": "Password",
-                "new_password": "New Password",
-                "confirm_password": "Confirm Password",
-                "employee": "Employee",
-                "no_employee": "No employee",
-                "generate_password": "Generate password",
-                "password_strength": "Password strength",
-                "password_mismatch": "Passwords do not match."
-            }
-        },
-        "datagrid": {
-            "header": {
-                "id": "ID",
-                "name": "Name",
-                "email": "Email",
-                "employee_id": "Employee ID",
-                "color": "Color",
-                "vin": "VIN",
-                "created_at": "Created At",
-                "updated_at": "Updated At",
-                "actions": "Actions"
-            }
-        },
-        "error": {
-            "not_found": "Not found.",
-            "server_error": "An error occurred.",
-            "login_failed": "We could not sign you in. Please try again."
-        },
-        "translates": {
-            "page": {
-                "list": "Translations"
-            }
-        },
-        "auth": {
-            "login": {
-                "title": "Sign in",
-                "email": "Email Address",
-                "password": "Password",
-                "submit": "Sign in"
-            }
-        }
+    "car_status": {
+      "in_transit": "In Transit",
+      "in_stock": "In Stock",
+      "reserved": "Reserved",
+      "sold": "Sold",
+      "withdrawn": "Withdrawn"
     },
-    "validation": {
-        "required": "The :attribute field is required.",
-        "string": "The :attribute must be a string.",
-        "email": "The :attribute must be a valid email address.",
-        "integer": "The :attribute must be an integer.",
-        "numeric": "The :attribute must be a number.",
-        "decimal": "The :attribute must have :places decimal places.",
-        "min": {
-            "string": "The :attribute must be at least :min characters.",
-            "numeric": "The :attribute must be at least :min."
-        },
-        "max": {
-            "string": "The :attribute must not be greater than :max characters.",
-            "numeric": "The :attribute must not be greater than :max."
-        },
-        "date": "The :attribute is not a valid date.",
-        "after": "The :attribute must be a date after :date.",
-        "array": "The :attribute must be an array.",
-        "distinct": "The :attribute field has a duplicate value.",
-        "exists": "The selected :attribute is invalid.",
-        "unique": "The :attribute has already been taken.",
-        "in": "The selected :attribute is invalid."
+    "car_trim": {
+      "base": "Base",
+      "comfort": "Comfort",
+      "business": "Business",
+      "premium": "Premium",
+      "sport": "Sport"
     },
-    "button": {
-        "create": "Create",
-        "update": "Update",
-        "edit": "Edit",
-        "delete": "Delete",
-        "back": "Back",
-        "theme_light": "Light theme",
-        "theme_dark": "Dark theme",
-        "theme_system": "System theme"
+    "drive_type": {
+      "fwd": "FWD",
+      "rwd": "RWD",
+      "awd": "AWD",
+      "4wd": "4WD"
+    },
+    "employee_status": {
+      "active": "Active",
+      "inactive": "Inactive"
+    },
+    "fuel_type": {
+      "petrol": "Petrol",
+      "diesel": "Diesel",
+      "hybrid": "Hybrid",
+      "plug_in_hybrid": "Plug-in Hybrid",
+      "electric": "Electric",
+      "lpg": "LPG"
+    },
+    "transmission": {
+      "manual": "Manual",
+      "automatic": "Automatic",
+      "cvt": "CVT",
+      "dual_clutch": "Dual Clutch",
+      "amt": "AMT"
     }
+  },
+  "common": {
+    "yes": "Yes",
+    "no": "No",
+    "all": "All"
+  },
+  "frontend": {
+    "toast": {
+      "created": "Created successfully.",
+      "updated": "Updated successfully.",
+      "deleted": "Deleted successfully."
+    },
+    "navbar": {
+      "home": "Home",
+      "cars": "Cars",
+      "dealers": "Dealers",
+      "manufacturers": "Manufacturers",
+      "employees": "Employees",
+      "sales": "Sales",
+      "users": "Users",
+      "translates": "Translations",
+      "logout": "Logout",
+      "user": "User",
+      "language": "Language"
+    },
+    "cars": {
+      "error": {
+        "delete": "Can't delete car! Maybe it has relations."
+      },
+      "page": {
+        "list": "Cars",
+        "create": "Create Car",
+        "edit": "Edit Car: {id}"
+      },
+      "fields": {
+        "model": "Model",
+        "color": "Color",
+        "VIN": "VIN",
+        "body_type": "Body Type",
+        "condition": "Condition",
+        "drive_type": "Drive Type",
+        "engine_volume": "Engine Volume",
+        "fuel_type": "Fuel Type",
+        "transmission": "Transmission",
+        "trim_level": "Trim Level",
+        "manufacturer": "Manufacturer",
+        "dealer": "Dealer",
+        "year": "Year",
+        "price": "Price (USD)",
+        "status": "Status",
+        "actions": "Actions"
+      }
+    },
+    "confirm": {
+      "delete_car": {
+        "title": "Delete car?",
+        "message": "Are you sure you want to delete this car?"
+      },
+      "delete_dealer": {
+        "title": "Delete dealer?",
+        "message": "Are you sure you want to delete this dealer?"
+      },
+      "delete_manufacturer": {
+        "title": "Delete manufacturer?",
+        "message": "Are you sure you want to delete this manufacturer?"
+      },
+      "delete_employee": {
+        "title": "Delete employee?",
+        "message": "Are you sure you want to delete this employee?"
+      },
+      "delete_sale": {
+        "title": "Delete sale?",
+        "message": "Are you sure you want to delete this sale?"
+      },
+      "delete_user": {
+        "title": "Delete",
+        "message": "Are you sure you want to delete this user?"
+      }
+    },
+    "dealers": {
+      "error": {
+        "delete": "Can't delete dealer! Maybe it has relations."
+      },
+      "page": {
+        "list": "Dealers",
+        "create": "Create Dealer",
+        "edit": "Edit Dealer: {id}"
+      },
+      "fields": {
+        "name": "Name",
+        "country": "Country",
+        "city": "City",
+        "cars": "Cars",
+        "employees": "Employees",
+        "actions": "Actions",
+        "manufacturers": "Manufacturers"
+      }
+    },
+    "manufacturers": {
+      "error": {
+        "delete": "Can't delete manufacturer! Maybe it has relations."
+      },
+      "page": {
+        "list": "Manufacturers",
+        "create": "Create Manufacturer",
+        "edit": "Edit Manufacturer: {id}"
+      },
+      "fields": {
+        "name": "Name",
+        "country": "Country",
+        "cars": "Cars",
+        "dealers": "Dealers",
+        "actions": "Actions"
+      }
+    },
+    "employees": {
+      "page": {
+        "list": "Employees",
+        "create": "Create Employee",
+        "edit": "Edit Employee: {id}"
+      },
+      "fields": {
+        "first_name": "First Name",
+        "last_name": "Last Name",
+        "email": "Email",
+        "dealer": "Dealer",
+        "status": "Status",
+        "actions": "Actions",
+        "phone": "Phone",
+        "position": "Position",
+        "department": "Department",
+        "salary": "Salary",
+        "hire_date": "Hire Date",
+        "fire_date": "Fire Date"
+      }
+    },
+    "sales": {
+      "page": {
+        "list": "Sales",
+        "create": "Create Sale",
+        "edit": "Edit Sale"
+      },
+      "fields": {
+        "car": "Car",
+        "dealer": "Dealer",
+        "employee": "Employee",
+        "list_price": "List Price",
+        "sold_price": "Sold Price",
+        "sold_date": "Sold Date"
+      }
+    },
+    "users": {
+      "title": "Users",
+      "list": "Users",
+      "create": "Create User",
+      "edit": "Edit User",
+      "page": {
+        "list": "Users",
+        "create": "Create User",
+        "update": "Update User: {id}"
+      },
+      "fields": {
+        "name": "Name",
+        "email": "Email",
+        "employee": "Employee",
+        "created_at": "Created At",
+        "updated_at": "Updated At",
+        "actions": "Actions",
+        "password": "Password",
+        "confirm_password": "Confirm Password"
+      },
+      "form": {
+        "name": "Name",
+        "email": "Email",
+        "password": "Password",
+        "new_password": "New Password",
+        "confirm_password": "Confirm Password",
+        "employee": "Employee",
+        "no_employee": "No employee",
+        "generate_password": "Generate password",
+        "password_strength": "Password strength",
+        "password_mismatch": "Passwords do not match."
+      }
+    },
+    "datagrid": {
+      "header": {
+        "id": "ID",
+        "name": "Name",
+        "email": "Email",
+        "employee_id": "Employee ID",
+        "color": "Color",
+        "vin": "VIN",
+        "created_at": "Created At",
+        "updated_at": "Updated At",
+        "actions": "Actions"
+      }
+    },
+    "error": {
+      "not_found": "Not found.",
+      "server_error": "An error occurred.",
+      "login_failed": "We could not sign you in. Please try again."
+    },
+    "translates": {
+      "page": {
+        "list": "Translations"
+      }
+    },
+    "auth": {
+      "login": {
+        "title": "Sign in",
+        "email": "Email Address",
+        "password": "Password",
+        "submit": "Sign in"
+      }
+    }
+  },
+  "validation": {
+    "required": "The :attribute field is required.",
+    "string": "The :attribute must be a string.",
+    "email": "The :attribute must be a valid email address.",
+    "integer": "The :attribute must be an integer.",
+    "numeric": "The :attribute must be a number.",
+    "decimal": "The :attribute must have :places decimal places.",
+    "min": {
+      "string": "The :attribute must be at least :min characters.",
+      "numeric": "The :attribute must be at least :min."
+    },
+    "max": {
+      "string": "The :attribute must not be greater than :max characters.",
+      "numeric": "The :attribute must not be greater than :max."
+    },
+    "date": "The :attribute is not a valid date.",
+    "after": "The :attribute must be a date after :date.",
+    "array": "The :attribute must be an array.",
+    "distinct": "The :attribute field has a duplicate value.",
+    "exists": "The selected :attribute is invalid.",
+    "unique": "The :attribute has already been taken.",
+    "in": "The selected :attribute is invalid."
+  },
+  "button": {
+    "create": "Create",
+    "update": "Update",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "theme_light": "Light theme",
+    "theme_dark": "Dark theme",
+    "theme_system": "System theme"
+  }
 }

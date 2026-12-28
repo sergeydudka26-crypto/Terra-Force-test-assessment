@@ -1,309 +1,309 @@
 {
-    "enum": {
-        "body_type": {
-            "sedan": "Limousine",
-            "hatchback": "Schrägheck",
-            "liftback": "Liftback",
-            "wagon": "Kombi",
-            "coupe": "Coupé",
-            "convertible": "Cabriolet",
-            "suv": "SUV",
-            "crossover": "Crossover",
-            "minivan": "Van",
-            "pickup": "Pickup",
-            "van": "Transporter"
-        },
-        "car_condition": {
-            "new": "Neu",
-            "used": "Gebraucht",
-            "refurbished": "Generalüberholt"
-        },
-        "car_status": {
-            "in_transit": "Unterwegs",
-            "in_stock": "Auf Lager",
-            "reserved": "Reserviert",
-            "sold": "Verkauft",
-            "withdrawn": "Zurückgezogen"
-        },
-        "car_trim": {
-            "base": "Basis",
-            "comfort": "Komfort",
-            "business": "Business",
-            "premium": "Premium",
-            "sport": "Sport"
-        },
-        "drive_type": {
-            "fwd": "Frontantrieb",
-            "rwd": "Hinterradantrieb",
-            "awd": "Allradantrieb (AWD)",
-            "4wd": "Allradantrieb (4WD)"
-        },
-        "employee_status": {
-            "active": "Aktiv",
-            "inactive": "Inaktiv"
-        },
-        "fuel_type": {
-            "petrol": "Benzin",
-            "diesel": "Diesel",
-            "hybrid": "Hybrid",
-            "plug_in_hybrid": "Plug-in-Hybrid",
-            "electric": "Elektro",
-            "lpg": "Autogas (LPG)"
-        },
-        "transmission": {
-            "manual": "Schaltgetriebe",
-            "automatic": "Automatik",
-            "cvt": "Stufenloses Getriebe (CVT)",
-            "dual_clutch": "Doppelkupplungsgetriebe",
-            "amt": "Automatisiertes Schaltgetriebe (AMT)"
-        }
+  "enum": {
+    "body_type": {
+      "sedan": "Limousine",
+      "hatchback": "Schrägheck",
+      "liftback": "Liftback",
+      "wagon": "Kombi",
+      "coupe": "Coupé",
+      "convertible": "Cabriolet",
+      "suv": "SUV",
+      "crossover": "Crossover",
+      "minivan": "Van",
+      "pickup": "Pickup",
+      "van": "Transporter"
     },
-    "common": {
-        "yes": "Ja",
-        "no": "Nein",
-        "all": "Alle"
+    "car_condition": {
+      "new": "Neu",
+      "used": "Gebraucht",
+      "refurbished": "Generalüberholt"
     },
-    "frontend": {
-        "toast": {
-            "created": "Erfolgreich erstellt.",
-            "updated": "Erfolgreich aktualisiert.",
-            "deleted": "Erfolgreich gelöscht."
-        },
-        "navbar": {
-            "home": "Startseite",
-            "cars": "Autos",
-            "dealers": "Händler",
-            "manufacturers": "Hersteller",
-            "employees": "Mitarbeiter",
-            "sales": "Verkäufe",
-            "users": "Benutzer",
-            "translates": "Übersetzungen",
-            "logout": "Abmelden",
-            "user": "Benutzer",
-            "language": "Sprache"
-        },
-        "cars": {
-            "error": {
-                "delete": "Auto kann nicht gelöscht werden! Möglicherweise hat es Beziehungen."
-            },
-            "page": {
-                "list": "Autos",
-                "create": "Auto erstellen",
-                "edit": "Auto bearbeiten: {id}"
-            },
-            "fields": {
-                "model": "Modell",
-                "color": "Farbe",
-                "VIN": "FIN",
-                "body_type": "Karosserieform",
-                "condition": "Zustand",
-                "drive_type": "Antrieb",
-                "engine_volume": "Hubraum",
-                "fuel_type": "Kraftstoffart",
-                "transmission": "Getriebe",
-                "trim_level": "Ausstattungslinie",
-                "manufacturer": "Hersteller",
-                "dealer": "Händler",
-                "year": "Jahr",
-                "price": "Preis (USD)",
-                "status": "Status",
-                "actions": "Aktionen"
-            }
-        },
-        "confirm": {
-            "delete_car": {
-                "title": "Auto löschen?",
-                "message": "Sind Sie sicher, dass Sie dieses Auto löschen möchten?"
-            },
-            "delete_dealer": {
-                "title": "Händler löschen?",
-                "message": "Sind Sie sicher, dass Sie diesen Händler löschen möchten?"
-            },
-            "delete_manufacturer": {
-                "title": "Hersteller löschen?",
-                "message": "Sind Sie sicher, dass Sie diesen Hersteller löschen möchten?"
-            },
-            "delete_employee": {
-                "title": "Mitarbeiter löschen?",
-                "message": "Sind Sie sicher, dass Sie diesen Mitarbeiter löschen möchten?"
-            },
-            "delete_sale": {
-                "title": "Verkauf löschen?",
-                "message": "Sind Sie sicher, dass Sie diesen Verkauf löschen möchten?"
-            },
-            "delete_user": {
-                "title": "Löschen",
-                "message": "Sind Sie sicher, dass Sie diesen Benutzer löschen möchten?"
-            }
-        },
-        "dealers": {
-            "error": {
-                "delete": "Händler kann nicht gelöscht werden! Möglicherweise hat er Beziehungen."
-            },
-            "page": {
-                "list": "Händler",
-                "create": "Händler erstellen",
-                "edit": "Händler bearbeiten: {id}"
-            },
-            "fields": {
-                "name": "Name",
-                "country": "Land",
-                "city": "Stadt",
-                "cars": "Autos",
-                "employees": "Mitarbeiter",
-                "actions": "Aktionen",
-                "manufacturers": "Hersteller"
-            }
-        },
-        "manufacturers": {
-            "error": {
-                "delete": "Hersteller kann nicht gelöscht werden! Möglicherweise hat er Beziehungen."
-            },
-            "page": {
-                "list": "Hersteller",
-                "create": "Hersteller erstellen",
-                "edit": "Hersteller bearbeiten: {id}"
-            },
-            "fields": {
-                "name": "Name",
-                "country": "Land",
-                "cars": "Autos",
-                "dealers": "Händler",
-                "actions": "Aktionen"
-            }
-        },
-        "employees": {
-            "page": {
-                "list": "Mitarbeiter",
-                "create": "Mitarbeiter erstellen",
-                "edit": "Mitarbeiter bearbeiten: {id}"
-            },
-            "fields": {
-                "first_name": "Vorname",
-                "last_name": "Nachname",
-                "email": "E-Mail",
-                "dealer": "Händler",
-                "status": "Status",
-                "actions": "Aktionen",
-                "phone": "Telefon",
-                "position": "Position",
-                "department": "Abteilung",
-                "salary": "Gehalt",
-                "hire_date": "Einstellungsdatum",
-                "fire_date": "Austrittsdatum"
-            }
-        },
-        "sales": {
-            "page": {
-                "list": "Verkäufe",
-                "create": "Verkauf erstellen",
-                "edit": "Verkauf bearbeiten"
-            },
-            "fields": {
-                "car": "Auto",
-                "dealer": "Händler",
-                "employee": "Mitarbeiter",
-                "list_price": "Listenpreis",
-                "sold_price": "Verkaufspreis",
-                "sold_date": "Verkaufsdatum"
-            }
-        },
-        "users": {
-            "title": "Benutzer",
-            "list": "Benutzer",
-            "create": "Benutzer erstellen",
-            "edit": "Benutzer bearbeiten",
-            "page": {
-                "list": "Benutzer",
-                "create": "Benutzer erstellen",
-                "update": "Benutzer aktualisieren: {id}"
-            },
-            "fields": {
-                "name": "Name",
-                "email": "E-Mail",
-                "employee": "Mitarbeiter",
-                "created_at": "Erstellt am",
-                "updated_at": "Aktualisiert am",
-                "actions": "Aktionen",
-                "password": "Passwort",
-                "confirm_password": "Passwort bestätigen"
-            },
-            "form": {
-                "name": "Name",
-                "email": "E-Mail",
-                "password": "Passwort",
-                "new_password": "Neues Passwort",
-                "confirm_password": "Passwort bestätigen",
-                "employee": "Mitarbeiter",
-                "no_employee": "Kein Mitarbeiter",
-                "generate_password": "Passwort generieren",
-                "password_strength": "Passwortstärke",
-                "password_mismatch": "Passwörter stimmen nicht überein."
-            }
-        },
-        "datagrid": {
-            "header": {
-                "id": "ID",
-                "name": "Name",
-                "email": "E-Mail",
-                "employee_id": "Mitarbeiter-ID",
-                "color": "Farbe",
-                "vin": "FIN",
-                "created_at": "Erstellt am",
-                "updated_at": "Aktualisiert am",
-                "actions": "Aktionen"
-            }
-        },
-        "error": {
-            "not_found": "Nicht gefunden.",
-            "server_error": "Ein Fehler ist aufgetreten.",
-            "login_failed": "Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut."
-        },
-        "translates": {
-            "page": {
-                "list": "Übersetzungen"
-            }
-        },
-        "auth": {
-            "login": {
-                "title": "Anmelden",
-                "email": "E-Mail-Adresse",
-                "password": "Passwort",
-                "submit": "Anmelden"
-            }
-        }
+    "car_status": {
+      "in_transit": "Unterwegs",
+      "in_stock": "Auf Lager",
+      "reserved": "Reserviert",
+      "sold": "Verkauft",
+      "withdrawn": "Zurückgezogen"
     },
-    "validation": {
-        "required": "Das Feld :attribute ist erforderlich.",
-        "string": "Das Feld :attribute muss ein String sein.",
-        "email": "Das Feld :attribute muss eine gültige E-Mail-Adresse sein.",
-        "integer": "Das Feld :attribute muss eine ganze Zahl sein.",
-        "numeric": "Das Feld :attribute muss eine Zahl sein.",
-        "decimal": "Das Feld :attribute muss :places Dezimalstellen haben.",
-        "min": {
-            "string": "Das Feld :attribute muss mindestens :min Zeichen enthalten.",
-            "numeric": "Das Feld :attribute muss mindestens :min betragen."
-        },
-        "max": {
-            "string": "Das Feld :attribute darf nicht mehr als :max Zeichen haben.",
-            "numeric": "Das Feld :attribute darf nicht größer als :max sein."
-        },
-        "date": "Das Feld :attribute ist kein gültiges Datum.",
-        "after": "Das Feld :attribute muss ein Datum nach :date sein.",
-        "array": "Das Feld :attribute muss ein Array sein.",
-        "distinct": "Das Feld :attribute enthält einen doppelten Wert.",
-        "exists": "Der ausgewählte Wert für :attribute ist ungültig.",
-        "unique": "Der Wert für :attribute ist bereits vergeben.",
-        "in": "Der ausgewählte Wert für :attribute ist ungültig."
+    "car_trim": {
+      "base": "Basis",
+      "comfort": "Komfort",
+      "business": "Business",
+      "premium": "Premium",
+      "sport": "Sport"
     },
-    "button": {
-        "create": "Erstellen",
-        "update": "Aktualisieren",
-        "edit": "Bearbeiten",
-        "delete": "Löschen",
-        "back": "Zurück",
-        "theme_light": "Helles Design",
-        "theme_dark": "Dunkles Design",
-        "theme_system": "Systemdesign"
+    "drive_type": {
+      "fwd": "Frontantrieb",
+      "rwd": "Hinterradantrieb",
+      "awd": "Allradantrieb (AWD)",
+      "4wd": "Allradantrieb (4WD)"
+    },
+    "employee_status": {
+      "active": "Aktiv",
+      "inactive": "Inaktiv"
+    },
+    "fuel_type": {
+      "petrol": "Benzin",
+      "diesel": "Diesel",
+      "hybrid": "Hybrid",
+      "plug_in_hybrid": "Plug-in-Hybrid",
+      "electric": "Elektro",
+      "lpg": "Autogas (LPG)"
+    },
+    "transmission": {
+      "manual": "Schaltgetriebe",
+      "automatic": "Automatik",
+      "cvt": "Stufenloses Getriebe (CVT)",
+      "dual_clutch": "Doppelkupplungsgetriebe",
+      "amt": "Automatisiertes Schaltgetriebe (AMT)"
     }
+  },
+  "common": {
+    "yes": "Ja",
+    "no": "Nein",
+    "all": "Alle"
+  },
+  "frontend": {
+    "toast": {
+      "created": "Erfolgreich erstellt.",
+      "updated": "Erfolgreich aktualisiert.",
+      "deleted": "Erfolgreich gelöscht."
+    },
+    "navbar": {
+      "home": "Startseite",
+      "cars": "Autos",
+      "dealers": "Händler",
+      "manufacturers": "Hersteller",
+      "employees": "Mitarbeiter",
+      "sales": "Verkäufe",
+      "users": "Benutzer",
+      "translates": "Übersetzungen",
+      "logout": "Abmelden",
+      "user": "Benutzer",
+      "language": "Sprache"
+    },
+    "cars": {
+      "error": {
+        "delete": "Auto kann nicht gelöscht werden! Möglicherweise hat es Beziehungen."
+      },
+      "page": {
+        "list": "Autos",
+        "create": "Auto erstellen",
+        "edit": "Auto bearbeiten: {id}"
+      },
+      "fields": {
+        "model": "Modell",
+        "color": "Farbe",
+        "VIN": "FIN",
+        "body_type": "Karosserieform",
+        "condition": "Zustand",
+        "drive_type": "Antrieb",
+        "engine_volume": "Hubraum",
+        "fuel_type": "Kraftstoffart",
+        "transmission": "Getriebe",
+        "trim_level": "Ausstattungslinie",
+        "manufacturer": "Hersteller",
+        "dealer": "Händler",
+        "year": "Jahr",
+        "price": "Preis (USD)",
+        "status": "Status",
+        "actions": "Aktionen"
+      }
+    },
+    "confirm": {
+      "delete_car": {
+        "title": "Auto löschen?",
+        "message": "Sind Sie sicher, dass Sie dieses Auto löschen möchten?"
+      },
+      "delete_dealer": {
+        "title": "Händler löschen?",
+        "message": "Sind Sie sicher, dass Sie diesen Händler löschen möchten?"
+      },
+      "delete_manufacturer": {
+        "title": "Hersteller löschen?",
+        "message": "Sind Sie sicher, dass Sie diesen Hersteller löschen möchten?"
+      },
+      "delete_employee": {
+        "title": "Mitarbeiter löschen?",
+        "message": "Sind Sie sicher, dass Sie diesen Mitarbeiter löschen möchten?"
+      },
+      "delete_sale": {
+        "title": "Verkauf löschen?",
+        "message": "Sind Sie sicher, dass Sie diesen Verkauf löschen möchten?"
+      },
+      "delete_user": {
+        "title": "Löschen",
+        "message": "Sind Sie sicher, dass Sie diesen Benutzer löschen möchten?"
+      }
+    },
+    "dealers": {
+      "error": {
+        "delete": "Händler kann nicht gelöscht werden! Möglicherweise hat er Beziehungen."
+      },
+      "page": {
+        "list": "Händler",
+        "create": "Händler erstellen",
+        "edit": "Händler bearbeiten: {id}"
+      },
+      "fields": {
+        "name": "Name",
+        "country": "Land",
+        "city": "Stadt",
+        "cars": "Autos",
+        "employees": "Mitarbeiter",
+        "actions": "Aktionen",
+        "manufacturers": "Hersteller"
+      }
+    },
+    "manufacturers": {
+      "error": {
+        "delete": "Hersteller kann nicht gelöscht werden! Möglicherweise hat er Beziehungen."
+      },
+      "page": {
+        "list": "Hersteller",
+        "create": "Hersteller erstellen",
+        "edit": "Hersteller bearbeiten: {id}"
+      },
+      "fields": {
+        "name": "Name",
+        "country": "Land",
+        "cars": "Autos",
+        "dealers": "Händler",
+        "actions": "Aktionen"
+      }
+    },
+    "employees": {
+      "page": {
+        "list": "Mitarbeiter",
+        "create": "Mitarbeiter erstellen",
+        "edit": "Mitarbeiter bearbeiten: {id}"
+      },
+      "fields": {
+        "first_name": "Vorname",
+        "last_name": "Nachname",
+        "email": "E-Mail",
+        "dealer": "Händler",
+        "status": "Status",
+        "actions": "Aktionen",
+        "phone": "Telefon",
+        "position": "Position",
+        "department": "Abteilung",
+        "salary": "Gehalt",
+        "hire_date": "Einstellungsdatum",
+        "fire_date": "Austrittsdatum"
+      }
+    },
+    "sales": {
+      "page": {
+        "list": "Verkäufe",
+        "create": "Verkauf erstellen",
+        "edit": "Verkauf bearbeiten"
+      },
+      "fields": {
+        "car": "Auto",
+        "dealer": "Händler",
+        "employee": "Mitarbeiter",
+        "list_price": "Listenpreis",
+        "sold_price": "Verkaufspreis",
+        "sold_date": "Verkaufsdatum"
+      }
+    },
+    "users": {
+      "title": "Benutzer",
+      "list": "Benutzer",
+      "create": "Benutzer erstellen",
+      "edit": "Benutzer bearbeiten",
+      "page": {
+        "list": "Benutzer",
+        "create": "Benutzer erstellen",
+        "update": "Benutzer aktualisieren: {id}"
+      },
+      "fields": {
+        "name": "Name",
+        "email": "E-Mail",
+        "employee": "Mitarbeiter",
+        "created_at": "Erstellt am",
+        "updated_at": "Aktualisiert am",
+        "actions": "Aktionen",
+        "password": "Passwort",
+        "confirm_password": "Passwort bestätigen"
+      },
+      "form": {
+        "name": "Name",
+        "email": "E-Mail",
+        "password": "Passwort",
+        "new_password": "Neues Passwort",
+        "confirm_password": "Passwort bestätigen",
+        "employee": "Mitarbeiter",
+        "no_employee": "Kein Mitarbeiter",
+        "generate_password": "Passwort generieren",
+        "password_strength": "Passwortstärke",
+        "password_mismatch": "Passwörter stimmen nicht überein."
+      }
+    },
+    "datagrid": {
+      "header": {
+        "id": "ID",
+        "name": "Name",
+        "email": "E-Mail",
+        "employee_id": "Mitarbeiter-ID",
+        "color": "Farbe",
+        "vin": "FIN",
+        "created_at": "Erstellt am",
+        "updated_at": "Aktualisiert am",
+        "actions": "Aktionen"
+      }
+    },
+    "error": {
+      "not_found": "Nicht gefunden.",
+      "server_error": "Ein Fehler ist aufgetreten.",
+      "login_failed": "Anmeldung fehlgeschlagen. Bitte versuchen Sie es erneut."
+    },
+    "translates": {
+      "page": {
+        "list": "Übersetzungen"
+      }
+    },
+    "auth": {
+      "login": {
+        "title": "Anmelden",
+        "email": "E-Mail-Adresse",
+        "password": "Passwort",
+        "submit": "Anmelden"
+      }
+    }
+  },
+  "validation": {
+    "required": "Das Feld :attribute ist erforderlich.",
+    "string": "Das Feld :attribute muss ein String sein.",
+    "email": "Das Feld :attribute muss eine gültige E-Mail-Adresse sein.",
+    "integer": "Das Feld :attribute muss eine ganze Zahl sein.",
+    "numeric": "Das Feld :attribute muss eine Zahl sein.",
+    "decimal": "Das Feld :attribute muss :places Dezimalstellen haben.",
+    "min": {
+      "string": "Das Feld :attribute muss mindestens :min Zeichen enthalten.",
+      "numeric": "Das Feld :attribute muss mindestens :min betragen."
+    },
+    "max": {
+      "string": "Das Feld :attribute darf nicht mehr als :max Zeichen haben.",
+      "numeric": "Das Feld :attribute darf nicht größer als :max sein."
+    },
+    "date": "Das Feld :attribute ist kein gültiges Datum.",
+    "after": "Das Feld :attribute muss ein Datum nach :date sein.",
+    "array": "Das Feld :attribute muss ein Array sein.",
+    "distinct": "Das Feld :attribute enthält einen doppelten Wert.",
+    "exists": "Der ausgewählte Wert für :attribute ist ungültig.",
+    "unique": "Der Wert für :attribute ist bereits vergeben.",
+    "in": "Der ausgewählte Wert für :attribute ist ungültig."
+  },
+  "button": {
+    "create": "Erstellen",
+    "update": "Aktualisieren",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "back": "Zurück",
+    "theme_light": "Helles Design",
+    "theme_dark": "Dunkles Design",
+    "theme_system": "Systemdesign"
+  }
 }

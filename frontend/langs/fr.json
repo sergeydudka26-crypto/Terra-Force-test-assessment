@@ -1,309 +1,309 @@
 {
-    "enum": {
-        "body_type": {
-            "sedan": "Berline",
-            "hatchback": "Hayon",
-            "liftback": "Hayon relevable",
-            "wagon": "Break",
-            "coupe": "Coupé",
-            "convertible": "Cabriolet",
-            "suv": "SUV",
-            "crossover": "Crossover",
-            "minivan": "Monospace",
-            "pickup": "Pick-up",
-            "van": "Fourgon"
-        },
-        "car_condition": {
-            "new": "Neuf",
-            "used": "Occasion",
-            "refurbished": "Reconditionné"
-        },
-        "car_status": {
-            "in_transit": "En transit",
-            "in_stock": "En stock",
-            "reserved": "Réservé",
-            "sold": "Vendu",
-            "withdrawn": "Retiré"
-        },
-        "car_trim": {
-            "base": "De base",
-            "comfort": "Confort",
-            "business": "Business",
-            "premium": "Premium",
-            "sport": "Sport"
-        },
-        "drive_type": {
-            "fwd": "Traction avant",
-            "rwd": "Propulsion",
-            "awd": "Transmission intégrale (AWD)",
-            "4wd": "Quatre roues motrices (4WD)"
-        },
-        "employee_status": {
-            "active": "Actif",
-            "inactive": "Inactif"
-        },
-        "fuel_type": {
-            "petrol": "Essence",
-            "diesel": "Diesel",
-            "hybrid": "Hybride",
-            "plug_in_hybrid": "Hybride rechargeable",
-            "electric": "Électrique",
-            "lpg": "GPL"
-        },
-        "transmission": {
-            "manual": "Manuelle",
-            "automatic": "Automatique",
-            "cvt": "CVT",
-            "dual_clutch": "Double embrayage",
-            "amt": "Robotisée (AMT)"
-        }
+  "enum": {
+    "body_type": {
+      "sedan": "Berline",
+      "hatchback": "Hayon",
+      "liftback": "Hayon relevable",
+      "wagon": "Break",
+      "coupe": "Coupé",
+      "convertible": "Cabriolet",
+      "suv": "SUV",
+      "crossover": "Crossover",
+      "minivan": "Monospace",
+      "pickup": "Pick-up",
+      "van": "Fourgon"
     },
-    "common": {
-        "yes": "Oui",
-        "no": "Non",
-        "all": "Tous"
+    "car_condition": {
+      "new": "Neuf",
+      "used": "Occasion",
+      "refurbished": "Reconditionné"
     },
-    "frontend": {
-        "toast": {
-            "created": "Créé avec succès.",
-            "updated": "Mis à jour avec succès.",
-            "deleted": "Supprimé avec succès."
-        },
-        "navbar": {
-            "home": "Accueil",
-            "cars": "Voitures",
-            "dealers": "Concessionnaires",
-            "manufacturers": "Fabricants",
-            "employees": "Employés",
-            "sales": "Ventes",
-            "users": "Utilisateurs",
-            "translates": "Traductions",
-            "logout": "Déconnexion",
-            "user": "Utilisateur",
-            "language": "Langue"
-        },
-        "cars": {
-            "error": {
-                "delete": "Impossible de supprimer la voiture ! Elle a peut-être des relations."
-            },
-            "page": {
-                "list": "Voitures",
-                "create": "Créer une voiture",
-                "edit": "Modifier la voiture: {id}"
-            },
-            "fields": {
-                "model": "Modèle",
-                "color": "Couleur",
-                "VIN": "VIN",
-                "body_type": "Type de carrosserie",
-                "condition": "État",
-                "drive_type": "Transmission",
-                "engine_volume": "Cylindrée",
-                "fuel_type": "Type de carburant",
-                "transmission": "Boîte de vitesses",
-                "trim_level": "Finition",
-                "manufacturer": "Fabricant",
-                "dealer": "Concessionnaire",
-                "year": "Année",
-                "price": "Prix (USD)",
-                "status": "Statut",
-                "actions": "Actions"
-            }
-        },
-        "confirm": {
-            "delete_car": {
-                "title": "Supprimer la voiture ?",
-                "message": "Êtes-vous sûr de vouloir supprimer cette voiture ?"
-            },
-            "delete_dealer": {
-                "title": "Supprimer le concessionnaire ?",
-                "message": "Êtes-vous sûr de vouloir supprimer ce concessionnaire ?"
-            },
-            "delete_manufacturer": {
-                "title": "Supprimer le fabricant ?",
-                "message": "Êtes-vous sûr de vouloir supprimer ce fabricant ?"
-            },
-            "delete_employee": {
-                "title": "Supprimer l'employé ?",
-                "message": "Êtes-vous sûr de vouloir supprimer cet employé ?"
-            },
-            "delete_sale": {
-                "title": "Supprimer la vente ?",
-                "message": "Êtes-vous sûr de vouloir supprimer cette vente ?"
-            },
-            "delete_user": {
-                "title": "Supprimer",
-                "message": "Êtes-vous sûr de vouloir supprimer cet utilisateur ?"
-            }
-        },
-        "dealers": {
-            "error": {
-                "delete": "Impossible de supprimer le concessionnaire ! Il a peut-être des relations."
-            },
-            "page": {
-                "list": "Concessionnaires",
-                "create": "Créer un concessionnaire",
-                "edit": "Modifier le concessionnaire: {id}"
-            },
-            "fields": {
-                "name": "Nom",
-                "country": "Pays",
-                "city": "Ville",
-                "cars": "Voitures",
-                "employees": "Employés",
-                "actions": "Actions",
-                "manufacturers": "Fabricants"
-            }
-        },
-        "manufacturers": {
-            "error": {
-                "delete": "Impossible de supprimer le fabricant ! Il a peut-être des relations."
-            },
-            "page": {
-                "list": "Fabricants",
-                "create": "Créer un fabricant",
-                "edit": "Modifier le fabricant: {id}"
-            },
-            "fields": {
-                "name": "Nom",
-                "country": "Pays",
-                "cars": "Voitures",
-                "dealers": "Concessionnaires",
-                "actions": "Actions"
-            }
-        },
-        "employees": {
-            "page": {
-                "list": "Employés",
-                "create": "Créer un employé",
-                "edit": "Modifier l'employé: {id}"
-            },
-            "fields": {
-                "first_name": "Prénom",
-                "last_name": "Nom",
-                "email": "E-mail",
-                "dealer": "Concessionnaire",
-                "status": "Statut",
-                "actions": "Actions",
-                "phone": "Téléphone",
-                "position": "Poste",
-                "department": "Département",
-                "salary": "Salaire",
-                "hire_date": "Date d'embauche",
-                "fire_date": "Date de départ"
-            }
-        },
-        "sales": {
-            "page": {
-                "list": "Ventes",
-                "create": "Créer une vente",
-                "edit": "Modifier la vente"
-            },
-            "fields": {
-                "car": "Voiture",
-                "dealer": "Concessionnaire",
-                "employee": "Employé",
-                "list_price": "Prix catalogue",
-                "sold_price": "Prix de vente",
-                "sold_date": "Date de vente"
-            }
-        },
-        "users": {
-            "title": "Utilisateurs",
-            "list": "Utilisateurs",
-            "create": "Créer un utilisateur",
-            "edit": "Modifier l'utilisateur",
-            "page": {
-                "list": "Utilisateurs",
-                "create": "Créer un utilisateur",
-                "update": "Mettre à jour l'utilisateur: {id}"
-            },
-            "fields": {
-                "name": "Nom",
-                "email": "E-mail",
-                "employee": "Employé",
-                "created_at": "Créé le",
-                "updated_at": "Mis à jour le",
-                "actions": "Actions",
-                "password": "Mot de passe",
-                "confirm_password": "Confirmer le mot de passe"
-            },
-            "form": {
-                "name": "Nom",
-                "email": "E-mail",
-                "password": "Mot de passe",
-                "new_password": "Nouveau mot de passe",
-                "confirm_password": "Confirmer le mot de passe",
-                "employee": "Employé",
-                "no_employee": "Aucun employé",
-                "generate_password": "Générer un mot de passe",
-                "password_strength": "Robustesse du mot de passe",
-                "password_mismatch": "Les mots de passe ne correspondent pas."
-            }
-        },
-        "datagrid": {
-            "header": {
-                "id": "ID",
-                "name": "Nom",
-                "email": "E-mail",
-                "employee_id": "ID employé",
-                "color": "Couleur",
-                "vin": "VIN",
-                "created_at": "Créé le",
-                "updated_at": "Mis à jour le",
-                "actions": "Actions"
-            }
-        },
-        "error": {
-            "not_found": "Introuvable.",
-            "server_error": "Une erreur est survenue.",
-            "login_failed": "Échec de la connexion. Veuillez réessayer."
-        },
-        "translates": {
-            "page": {
-                "list": "Traductions"
-            }
-        },
-        "auth": {
-            "login": {
-                "title": "Connexion",
-                "email": "Adresse e-mail",
-                "password": "Mot de passe",
-                "submit": "Se connecter"
-            }
-        }
+    "car_status": {
+      "in_transit": "En transit",
+      "in_stock": "En stock",
+      "reserved": "Réservé",
+      "sold": "Vendu",
+      "withdrawn": "Retiré"
     },
-    "validation": {
-        "required": "Le champ :attribute est requis.",
-        "string": "Le champ :attribute doit être une chaîne.",
-        "email": "Le champ :attribute doit être une adresse e-mail valide.",
-        "integer": "Le champ :attribute doit être un entier.",
-        "numeric": "Le champ :attribute doit être un nombre.",
-        "decimal": "Le champ :attribute doit avoir :places décimales.",
-        "min": {
-            "string": "Le champ :attribute doit contenir au moins :min caractères.",
-            "numeric": "Le champ :attribute doit être d'au moins :min."
-        },
-        "max": {
-            "string": "Le champ :attribute ne doit pas dépasser :max caractères.",
-            "numeric": "Le champ :attribute ne doit pas dépasser :max."
-        },
-        "date": "Le champ :attribute n'est pas une date valide.",
-        "after": "Le champ :attribute doit être une date postérieure à :date.",
-        "array": "Le champ :attribute doit être un tableau.",
-        "distinct": "Le champ :attribute contient une valeur en double.",
-        "exists": "Le :attribute sélectionné est invalide.",
-        "unique": "Le :attribute est déjà pris.",
-        "in": "Le :attribute sélectionné est invalide."
+    "car_trim": {
+      "base": "De base",
+      "comfort": "Confort",
+      "business": "Business",
+      "premium": "Premium",
+      "sport": "Sport"
     },
-    "button": {
-        "create": "Créer",
-        "update": "Mettre à jour",
-        "edit": "Modifier",
-        "delete": "Supprimer",
-        "back": "Retour",
-        "theme_light": "Thème clair",
-        "theme_dark": "Thème sombre",
-        "theme_system": "Thème système"
+    "drive_type": {
+      "fwd": "Traction avant",
+      "rwd": "Propulsion",
+      "awd": "Transmission intégrale (AWD)",
+      "4wd": "Quatre roues motrices (4WD)"
+    },
+    "employee_status": {
+      "active": "Actif",
+      "inactive": "Inactif"
+    },
+    "fuel_type": {
+      "petrol": "Essence",
+      "diesel": "Diesel",
+      "hybrid": "Hybride",
+      "plug_in_hybrid": "Hybride rechargeable",
+      "electric": "Électrique",
+      "lpg": "GPL"
+    },
+    "transmission": {
+      "manual": "Manuelle",
+      "automatic": "Automatique",
+      "cvt": "CVT",
+      "dual_clutch": "Double embrayage",
+      "amt": "Robotisée (AMT)"
     }
+  },
+  "common": {
+    "yes": "Oui",
+    "no": "Non",
+    "all": "Tous"
+  },
+  "frontend": {
+    "toast": {
+      "created": "Créé avec succès.",
+      "updated": "Mis à jour avec succès.",
+      "deleted": "Supprimé avec succès."
+    },
+    "navbar": {
+      "home": "Accueil",
+      "cars": "Voitures",
+      "dealers": "Concessionnaires",
+      "manufacturers": "Fabricants",
+      "employees": "Employés",
+      "sales": "Ventes",
+      "users": "Utilisateurs",
+      "translates": "Traductions",
+      "logout": "Déconnexion",
+      "user": "Utilisateur",
+      "language": "Langue"
+    },
+    "cars": {
+      "error": {
+        "delete": "Impossible de supprimer la voiture ! Elle a peut-être des relations."
+      },
+      "page": {
+        "list": "Voitures",
+        "create": "Créer une voiture",
+        "edit": "Modifier la voiture: {id}"
+      },
+      "fields": {
+        "model": "Modèle",
+        "color": "Couleur",
+        "VIN": "VIN",
+        "body_type": "Type de carrosserie",
+        "condition": "État",
+        "drive_type": "Transmission",
+        "engine_volume": "Cylindrée",
+        "fuel_type": "Type de carburant",
+        "transmission": "Boîte de vitesses",
+        "trim_level": "Finition",
+        "manufacturer": "Fabricant",
+        "dealer": "Concessionnaire",
+        "year": "Année",
+        "price": "Prix (USD)",
+        "status": "Statut",
+        "actions": "Actions"
+      }
+    },
+    "confirm": {
+      "delete_car": {
+        "title": "Supprimer la voiture ?",
+        "message": "Êtes-vous sûr de vouloir supprimer cette voiture ?"
+      },
+      "delete_dealer": {
+        "title": "Supprimer le concessionnaire ?",
+        "message": "Êtes-vous sûr de vouloir supprimer ce concessionnaire ?"
+      },
+      "delete_manufacturer": {
+        "title": "Supprimer le fabricant ?",
+        "message": "Êtes-vous sûr de vouloir supprimer ce fabricant ?"
+      },
+      "delete_employee": {
+        "title": "Supprimer l'employé ?",
+        "message": "Êtes-vous sûr de vouloir supprimer cet employé ?"
+      },
+      "delete_sale": {
+        "title": "Supprimer la vente ?",
+        "message": "Êtes-vous sûr de vouloir supprimer cette vente ?"
+      },
+      "delete_user": {
+        "title": "Supprimer",
+        "message": "Êtes-vous sûr de vouloir supprimer cet utilisateur ?"
+      }
+    },
+    "dealers": {
+      "error": {
+        "delete": "Impossible de supprimer le concessionnaire ! Il a peut-être des relations."
+      },
+      "page": {
+        "list": "Concessionnaires",
+        "create": "Créer un concessionnaire",
+        "edit": "Modifier le concessionnaire: {id}"
+      },
+      "fields": {
+        "name": "Nom",
+        "country": "Pays",
+        "city": "Ville",
+        "cars": "Voitures",
+        "employees": "Employés",
+        "actions": "Actions",
+        "manufacturers": "Fabricants"
+      }
+    },
+    "manufacturers": {
+      "error": {
+        "delete": "Impossible de supprimer le fabricant ! Il a peut-être des relations."
+      },
+      "page": {
+        "list": "Fabricants",
+        "create": "Créer un fabricant",
+        "edit": "Modifier le fabricant: {id}"
+      },
+      "fields": {
+        "name": "Nom",
+        "country": "Pays",
+        "cars": "Voitures",
+        "dealers": "Concessionnaires",
+        "actions": "Actions"
+      }
+    },
+    "employees": {
+      "page": {
+        "list": "Employés",
+        "create": "Créer un employé",
+        "edit": "Modifier l'employé: {id}"
+      },
+      "fields": {
+        "first_name": "Prénom",
+        "last_name": "Nom",
+        "email": "E-mail",
+        "dealer": "Concessionnaire",
+        "status": "Statut",
+        "actions": "Actions",
+        "phone": "Téléphone",
+        "position": "Poste",
+        "department": "Département",
+        "salary": "Salaire",
+        "hire_date": "Date d'embauche",
+        "fire_date": "Date de départ"
+      }
+    },
+    "sales": {
+      "page": {
+        "list": "Ventes",
+        "create": "Créer une vente",
+        "edit": "Modifier la vente"
+      },
+      "fields": {
+        "car": "Voiture",
+        "dealer": "Concessionnaire",
+        "employee": "Employé",
+        "list_price": "Prix catalogue",
+        "sold_price": "Prix de vente",
+        "sold_date": "Date de vente"
+      }
+    },
+    "users": {
+      "title": "Utilisateurs",
+      "list": "Utilisateurs",
+      "create": "Créer un utilisateur",
+      "edit": "Modifier l'utilisateur",
+      "page": {
+        "list": "Utilisateurs",
+        "create": "Créer un utilisateur",
+        "update": "Mettre à jour l'utilisateur: {id}"
+      },
+      "fields": {
+        "name": "Nom",
+        "email": "E-mail",
+        "employee": "Employé",
+        "created_at": "Créé le",
+        "updated_at": "Mis à jour le",
+        "actions": "Actions",
+        "password": "Mot de passe",
+        "confirm_password": "Confirmer le mot de passe"
+      },
+      "form": {
+        "name": "Nom",
+        "email": "E-mail",
+        "password": "Mot de passe",
+        "new_password": "Nouveau mot de passe",
+        "confirm_password": "Confirmer le mot de passe",
+        "employee": "Employé",
+        "no_employee": "Aucun employé",
+        "generate_password": "Générer un mot de passe",
+        "password_strength": "Robustesse du mot de passe",
+        "password_mismatch": "Les mots de passe ne correspondent pas."
+      }
+    },
+    "datagrid": {
+      "header": {
+        "id": "ID",
+        "name": "Nom",
+        "email": "E-mail",
+        "employee_id": "ID employé",
+        "color": "Couleur",
+        "vin": "VIN",
+        "created_at": "Créé le",
+        "updated_at": "Mis à jour le",
+        "actions": "Actions"
+      }
+    },
+    "error": {
+      "not_found": "Introuvable.",
+      "server_error": "Une erreur est survenue.",
+      "login_failed": "Échec de la connexion. Veuillez réessayer."
+    },
+    "translates": {
+      "page": {
+        "list": "Traductions"
+      }
+    },
+    "auth": {
+      "login": {
+        "title": "Connexion",
+        "email": "Adresse e-mail",
+        "password": "Mot de passe",
+        "submit": "Se connecter"
+      }
+    }
+  },
+  "validation": {
+    "required": "Le champ :attribute est requis.",
+    "string": "Le champ :attribute doit être une chaîne.",
+    "email": "Le champ :attribute doit être une adresse e-mail valide.",
+    "integer": "Le champ :attribute doit être un entier.",
+    "numeric": "Le champ :attribute doit être un nombre.",
+    "decimal": "Le champ :attribute doit avoir :places décimales.",
+    "min": {
+      "string": "Le champ :attribute doit contenir au moins :min caractères.",
+      "numeric": "Le champ :attribute doit être d'au moins :min."
+    },
+    "max": {
+      "string": "Le champ :attribute ne doit pas dépasser :max caractères.",
+      "numeric": "Le champ :attribute ne doit pas dépasser :max."
+    },
+    "date": "Le champ :attribute n'est pas une date valide.",
+    "after": "Le champ :attribute doit être une date postérieure à :date.",
+    "array": "Le champ :attribute doit être un tableau.",
+    "distinct": "Le champ :attribute contient une valeur en double.",
+    "exists": "Le :attribute sélectionné est invalide.",
+    "unique": "Le :attribute est déjà pris.",
+    "in": "Le :attribute sélectionné est invalide."
+  },
+  "button": {
+    "create": "Créer",
+    "update": "Mettre à jour",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "back": "Retour",
+    "theme_light": "Thème clair",
+    "theme_dark": "Thème sombre",
+    "theme_system": "Thème système"
+  }
 }
